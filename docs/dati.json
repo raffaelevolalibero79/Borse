@@ -1,0 +1,606 @@
+{
+  "fonti_attive": [
+    "Yahoo",
+    "CNBC"
+  ],
+  "fonti_non_attive": [
+    "Stooq (manca STOOQ_APIKEY)",
+    "FMP (manca FMP_APIKEY)"
+  ],
+  "indici": [
+    {
+      "indice": "S&P 500 (USA)",
+      "data": "2026-12-15",
+      "inizio_anno": 6845.5,
+      "massimo_anno": 7818.93017578125,
+      "attuale": 6893.4599609375,
+      "massimo_storico": 7818.93017578125,
+      "data_massimo_storico": "2026-10-06",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 0.7,
+      "dal_massimo_anno_pct": -11.84,
+      "dal_massimo_storico_pct": -11.84,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 6893.4599609375
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 6893.46
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 6845.5
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 7818.93017578125
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 7818.93017578125
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Nasdaq Comp. (USA)",
+      "data": "2026-12-15",
+      "inizio_anno": 23241.990234375,
+      "massimo_anno": 27599.7890625,
+      "attuale": 23106.4296875,
+      "massimo_storico": 27599.7890625,
+      "data_massimo_storico": "2026-10-06",
+      "serie_completa": true,
+      "da_inizio_anno_pct": -0.58,
+      "dal_massimo_anno_pct": -16.28,
+      "dal_massimo_storico_pct": -16.28,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 23106.4296875
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 23106.427
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 23241.990234375
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 27599.7890625
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 27599.7890625
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Dow Jones (USA)",
+      "data": "2026-12-15",
+      "inizio_anno": 48063.2890625,
+      "massimo_anno": 54349.12109375,
+      "attuale": 47713.51171875,
+      "massimo_storico": 54349.12109375,
+      "data_massimo_storico": "2026-08-05",
+      "serie_completa": true,
+      "da_inizio_anno_pct": -0.73,
+      "dal_massimo_anno_pct": -12.21,
+      "dal_massimo_storico_pct": -12.21,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 47713.51171875
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 47713.51
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 48063.2890625
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 54349.12109375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 54349.12109375
+          }
+        ]
+      }
+    },
+    {
+      "indice": "FTSE 100 (UK)",
+      "data": "2026-12-16",
+      "inizio_anno": 9931.400390625,
+      "massimo_anno": 10978.2001953125,
+      "attuale": 10525.1396484375,
+      "massimo_storico": 10978.2001953125,
+      "data_massimo_storico": "2026-12-09",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 5.98,
+      "dal_massimo_anno_pct": -4.13,
+      "dal_massimo_storico_pct": -4.13,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 10525.1396484375
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 10525.11
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 9931.400390625
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 10978.2001953125
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 10978.2001953125
+          }
+        ]
+      }
+    },
+    {
+      "indice": "DAX (Germania)",
+      "data": "2026-12-16",
+      "inizio_anno": 24490.41015625,
+      "massimo_anno": 26771.880859375,
+      "attuale": 24942.75,
+      "massimo_storico": 26771.880859375,
+      "data_massimo_storico": "2026-11-12",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 1.85,
+      "dal_massimo_anno_pct": -6.83,
+      "dal_massimo_storico_pct": -6.83,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 24942.75
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 24941.95
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 24490.41015625
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 26771.880859375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 26771.880859375
+          }
+        ]
+      }
+    },
+    {
+      "indice": "CAC 40 (Francia)",
+      "data": "2026-12-16",
+      "inizio_anno": 8149.5,
+      "massimo_anno": 8726.0302734375,
+      "attuale": 8034.240234375,
+      "massimo_storico": 8726.0302734375,
+      "data_massimo_storico": "2026-08-10",
+      "serie_completa": true,
+      "da_inizio_anno_pct": -1.41,
+      "dal_massimo_anno_pct": -7.93,
+      "dal_massimo_storico_pct": -7.93,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 8034.240234375
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 8034.24
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 8149.5
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 8726.0302734375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 8726.0302734375
+          }
+        ]
+      }
+    },
+    {
+      "indice": "FTSE MIB (Italia)",
+      "data": "2026-12-16",
+      "inizio_anno": 44945.0,
+      "massimo_anno": 53717.0,
+      "attuale": 48485.44921875,
+      "massimo_storico": 53717.0,
+      "data_massimo_storico": "2026-08-07",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 7.88,
+      "dal_massimo_anno_pct": -9.74,
+      "dal_massimo_storico_pct": -9.74,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 48485.44921875
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 48487.42
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 44945.0
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 53717.0
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 53717.0
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Nikkei 225 (Giappone)",
+      "data": "2026-12-16",
+      "inizio_anno": 50339.48046875,
+      "massimo_anno": 72366.34375,
+      "attuale": 58033.109375,
+      "massimo_storico": 72366.34375,
+      "data_massimo_storico": "2026-06-25",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 15.28,
+      "dal_massimo_anno_pct": -19.81,
+      "dal_massimo_storico_pct": -19.81,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 58033.109375
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 58033.11
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 50339.48046875
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 72366.34375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 72366.34375
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Kospi (Corea)",
+      "data": "2026-12-16",
+      "inizio_anno": 4214.169921875,
+      "massimo_anno": 9114.5498046875,
+      "attuale": 5039.68994140625,
+      "massimo_storico": 9114.5498046875,
+      "data_massimo_storico": "2026-06-22",
+      "serie_completa": true,
+      "da_inizio_anno_pct": 19.59,
+      "dal_massimo_anno_pct": -44.71,
+      "dal_massimo_storico_pct": -44.71,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 5039.68994140625
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 5039.69
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 4214.169921875
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 9114.5498046875
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 9114.5498046875
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Hang Seng (Hong Kong)",
+      "data": "2026-12-16",
+      "inizio_anno": 25630.5390625,
+      "massimo_anno": 27968.08984375,
+      "attuale": 21956.810546875,
+      "massimo_storico": 33154.12109375,
+      "data_massimo_storico": "2018-01-26",
+      "serie_completa": true,
+      "da_inizio_anno_pct": -14.33,
+      "dal_massimo_anno_pct": -21.49,
+      "dal_massimo_storico_pct": -33.77,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 21956.810546875
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 21956.81
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 25630.5390625
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 27968.08984375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 33154.12109375
+          }
+        ]
+      }
+    },
+    {
+      "indice": "Shanghai Comp. (Cina)",
+      "data": "2026-12-16",
+      "inizio_anno": 3968.840087890625,
+      "massimo_anno": 4242.57177734375,
+      "attuale": 3622.138916015625,
+      "massimo_storico": 6092.05712890625,
+      "data_massimo_storico": "2007-10-16",
+      "serie_completa": true,
+      "da_inizio_anno_pct": -8.74,
+      "dal_massimo_anno_pct": -14.62,
+      "dal_massimo_storico_pct": -40.54,
+      "verifica": "singola",
+      "fonti": [
+        "Yahoo",
+        "CNBC"
+      ],
+      "note": [
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
+      ],
+      "fonti_senza_dati": [],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 3622.138916015625
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 3622.139
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "Yahoo",
+            "valore": 3968.840087890625
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "Yahoo",
+            "valore": 4242.57177734375
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "Yahoo",
+            "valore": 6092.05712890625
+          }
+        ]
+      }
+    }
+  ]
+}
