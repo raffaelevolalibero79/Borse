@@ -117,11 +117,19 @@ def estrai_serie_yahoo(js):
     scarto = r["meta"].get("gmtoffset", 0)
     chiusure = r["indicators"]["quote"][0]["close"]
     serie = []
+    ultimo_giorno = None
     for t, c in zip(r["timestamp"], chiusure):
+        giorno = datetime.fromtimestamp(t + scarto, tz=timezone.utc).date()
+        ultimo_giorno = giorno
         if not valore_valido(c):
             continue
-        giorno = datetime.fromtimestamp(t + scarto, tz=timezone.utc).date()
         serie.append((giorno, float(c)))
+    # Se l'ultimo giorno ha la chiusura vuota, ma Yahoo indica per quello stesso giorno il prezzo
+    # di mercato, si usa quello (dato di Yahoo, non una stima).
+    prezzo, istante = r["meta"].get("regularMarketPrice"), r["meta"].get("regularMarketTime")
+    if ultimo_giorno and valore_valido(prezzo) and istante and (not serie or serie[-1][0] < ultimo_giorno):
+        if datetime.fromtimestamp(istante + scarto, tz=timezone.utc).date() == ultimo_giorno:
+            serie.append((ultimo_giorno, float(prezzo)))
     return serie
 
 
@@ -335,6 +343,18 @@ def elabora(voce, fonti):
     if not serie_fonti:
         raise RuntimeError("nessuna fonte con serie storica")
 
+    # giorno precedente (ultima chiusura prima della data di riferimento)
+    prec_giorno = []
+    for fn, serie, _ in serie_fonti:
+        p_ = [(d, c) for d, c in serie if d < data_rif]
+        if p_:
+            prec_giorno.append((fn, p_[-1][0], p_[-1][1]))
+    precedente, data_precedente = None, None
+    if prec_giorno:
+        data_precedente = data_piu_comune([d for _, d, _ in prec_giorno])
+        precedente = consenso([(fn, v) for fn, d, v in prec_giorno if d == data_precedente], tol_prezzo)
+        controlli["giorno precedente"] = precedente
+
     # inizio anno
     inizi = []
     for fn, serie, _ in serie_fonti:
@@ -391,6 +411,8 @@ def elabora(voce, fonti):
         "nome": voce["nome"],
         "dec": voce.get("dec", 0),
         "unita": voce.get("unita", ""),
+        "precedente": precedente["valore"] if precedente else None,
+        "data_precedente": data_precedente.isoformat() if data_precedente else None,
         "inizio": inizio["valore"],
         "massimo": massimo["valore"],
         "attuale": attuale["valore"],
@@ -421,6 +443,9 @@ def raccogli():
                 continue
             except Exception as e:
                 falliti.append("%s (%s)" % (fn, e))
+        print("      ultimo dato:", "; ".join(
+            "%s %s" % (fn, (r["serie"][-1] if r.get("serie") else r["ultimo"])[0].strftime("%d/%m"))
+            for fn, r in ottenute))
         for x in falliti:
             print("AVVISO", nome, "- fonte senza dati:", x, file=sys.stderr)
         try:
@@ -485,9 +510,14 @@ def scheda(r):
         )
 
     unita = ' <small>%s</small>' % esc(r["unita"]) if r.get("unita") else ""
+    if r.get("precedente"):
+        giorno = (attuale / r["precedente"] - 1) * 100
+        riga_giorno = '<div class="s">Rispetto al giorno precedente: <b>%s</b></div>' % f_pct(giorno)
+    else:
+        riga_giorno = ""
     return (
         '<section class="c"><div class="t"><span>%s%s</span><b style="color:%s">%s</b></div>%s%s%s%s'
-        '<div class="s">Dal massimo annuale: <b>%s</b></div>'
+        '%s<div class="s">Dal massimo annuale: <b>%s</b></div>'
         '<div class="s">%s (%s): <b>%s</b></div>'
         '<div class="s">Dati al %s</div></section>'
         % (
@@ -495,7 +525,7 @@ def scheda(r):
             riga("Inizio anno", inizio, "#9c9c9c"),
             riga("Max anno", massimo, "#c2c2c2"),
             riga(etichetta_storico, storico, "#b8a4f0"),
-            riga("Attuale", attuale, colore),
+            riga("Attuale", attuale, colore), riga_giorno,
             f_pct(dal_max), testo_storico, data_it(r["data_storico"], True), f_pct(dal_storico),
             data_it(r["data"]),
         )
@@ -572,6 +602,9 @@ def main():
             "inizio_anno": r["inizio"], "massimo_anno": r["massimo"], "attuale": r["attuale"],
             "massimo_storico": r["storico"], "data_massimo_storico": r["data_storico"],
             "serie_completa": r["completo"],
+            "giorno_precedente": r.get("precedente"), "data_giorno_precedente": r.get("data_precedente"),
+            "da_giorno_precedente_pct": (round((r["attuale"] / r["precedente"] - 1) * 100, 2)
+                                         if r.get("precedente") else None),
             "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
             "dal_massimo_anno_pct": round((r["attuale"] / r["massimo"] - 1) * 100, 2),
             "dal_massimo_storico_pct": round((r["attuale"] / r["storico"] - 1) * 100, 2),
