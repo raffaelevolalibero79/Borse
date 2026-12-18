@@ -61,6 +61,8 @@ INDICI = [
     dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", stooq="^shc", fmp="000001.SS", cnbc=".SSEC"),
     dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", stooq=None, fmp="^NSEI", cnbc=None),
     dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", stooq=None, fmp=None, cnbc=None, moex="IMOEX"),
+    dict(nome="Nvidia (azioni)", yahoo="NVDA", stooq="nvda.us", fmp="NVDA", cnbc="NVDA", dec=2, unita="USD"),
+    dict(nome="SpaceX (azioni)", yahoo="SPCX", stooq="spcx.us", fmp="SPCX", cnbc="SPCX", dec=2, unita="USD"),
     dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
     dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
     dict(nome="Petrolio Brent", yahoo="BZ=F", stooq="cb.f", fmp=None, cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
@@ -361,6 +363,13 @@ def elabora(voce, fonti):
         prec = [(d, c) for d, c in serie if d.year < anno]
         if prec:
             inizi.append((fn, prec[-1][0], prec[-1][1]))
+    da_quotazione = False
+    if not inizi:
+        # Titolo quotato nell'anno in corso: si parte dalla chiusura del primo giorno di quotazione.
+        da_quotazione = True
+        for fn, serie, _ in serie_fonti:
+            if serie:
+                inizi.append((fn, serie[0][0], serie[0][1]))
     if not inizi:
         raise RuntimeError("storico insufficiente")
     data_inizio = data_piu_comune([d for _, d, _ in inizi])
@@ -414,6 +423,8 @@ def elabora(voce, fonti):
         "precedente": precedente["valore"] if precedente else None,
         "data_precedente": data_precedente.isoformat() if data_precedente else None,
         "inizio": inizio["valore"],
+        "data_inizio": data_inizio.isoformat(),
+        "da_quotazione": da_quotazione,
         "massimo": massimo["valore"],
         "attuale": attuale["valore"],
         "data": data_rif.isoformat(),
@@ -510,6 +521,10 @@ def scheda(r):
         )
 
     unita = ' <small>%s</small>' % esc(r["unita"]) if r.get("unita") else ""
+    nota_quot = ""
+    if r.get("da_quotazione"):
+        nota_quot = ('<div class="s">Quotata dal %s: la variazione e\' calcolata dalla chiusura del primo '
+                     'giorno di quotazione</div>' % data_it(r["data_inizio"], True))
     if r.get("precedente"):
         giorno = (attuale / r["precedente"] - 1) * 100
         riga_giorno = '<div class="s">Rispetto al giorno precedente: <b>%s</b></div>' % f_pct(giorno)
@@ -519,15 +534,15 @@ def scheda(r):
         '<section class="c"><div class="t"><span>%s%s</span><b style="color:%s">%s</b></div>%s%s%s%s'
         '%s<div class="s">Dal massimo annuale: <b>%s</b></div>'
         '<div class="s">%s (%s): <b>%s</b></div>'
-        '<div class="s">Dati al %s</div></section>'
+        '<div class="s">Dati al %s</div>%s</section>'
         % (
             esc(r["nome"]), unita, colore, f_pct(ytd),
-            riga("Inizio anno", inizio, "#9c9c9c"),
+            riga("1° giorno" if r.get("da_quotazione") else "Inizio anno", inizio, "#9c9c9c"),
             riga("Max anno", massimo, "#c2c2c2"),
             riga(etichetta_storico, storico, "#b8a4f0"),
             riga("Attuale", attuale, colore), riga_giorno,
             f_pct(dal_max), testo_storico, data_it(r["data_storico"], True), f_pct(dal_storico),
-            data_it(r["data"]),
+            data_it(r["data"]), nota_quot,
         )
     )
 
@@ -598,7 +613,7 @@ def main():
     dati = []
     for r in risultati:
         dati.append({
-            "indice": r["nome"], "data": r["data"],
+            "indice": r["nome"], "data": r["data"], "da_quotazione": r.get("da_quotazione", False),
             "inizio_anno": r["inizio"], "massimo_anno": r["massimo"], "attuale": r["attuale"],
             "massimo_storico": r["storico"], "data_massimo_storico": r["data_storico"],
             "serie_completa": r["completo"],
