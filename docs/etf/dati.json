@@ -73,16 +73,16 @@
       "da_quotazione": false,
       "inizio_anno": 1243.18994140625,
       "massimo_anno": 1597.8800048828125,
-      "attuale": 1468.7099609375,
+      "attuale": 1481.449951171875,
       "massimo_storico": 1597.8800048828125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
       "giorno_precedente": 1461.22998046875,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 0.51,
-      "da_inizio_anno_pct": 18.14,
-      "dal_massimo_anno_pct": -8.08,
-      "dal_massimo_storico_pct": -8.08,
+      "da_giorno_precedente_pct": 1.38,
+      "da_inizio_anno_pct": 19.17,
+      "dal_massimo_anno_pct": -7.29,
+      "dal_massimo_storico_pct": -7.29,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -95,7 +95,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 1468.7099609375
+            "valore": 1481.449951171875
           }
         ],
         "giorno precedente": [
@@ -130,16 +130,16 @@
       "da_quotazione": false,
       "inizio_anno": 164.25999450683594,
       "massimo_anno": 170.99000549316406,
-      "attuale": 154.05999755859375,
+      "attuale": 153.80999755859375,
       "massimo_storico": 293.3999938964844,
       "data_massimo_storico": "2020-12-11",
       "serie_completa": true,
       "giorno_precedente": 154.10000610351562,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.03,
-      "da_inizio_anno_pct": -6.21,
-      "dal_massimo_anno_pct": -9.9,
-      "dal_massimo_storico_pct": -47.49,
+      "da_giorno_precedente_pct": -0.19,
+      "da_inizio_anno_pct": -6.36,
+      "dal_massimo_anno_pct": -10.05,
+      "dal_massimo_storico_pct": -47.58,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -152,7 +152,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 154.05999755859375
+            "valore": 153.80999755859375
           }
         ],
         "giorno precedente": [
@@ -187,16 +187,16 @@
       "da_quotazione": false,
       "inizio_anno": 111.80999755859375,
       "massimo_anno": 132.27000427246094,
-      "attuale": 128.50999450683594,
+      "attuale": 129.5800018310547,
       "massimo_storico": 132.27000427246094,
       "data_massimo_storico": "2026-10-12",
       "serie_completa": true,
       "giorno_precedente": 127.69999694824219,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 0.63,
-      "da_inizio_anno_pct": 14.94,
-      "dal_massimo_anno_pct": -2.84,
-      "dal_massimo_storico_pct": -2.84,
+      "da_giorno_precedente_pct": 1.47,
+      "da_inizio_anno_pct": 15.89,
+      "dal_massimo_anno_pct": -2.03,
+      "dal_massimo_storico_pct": -2.03,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -209,7 +209,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 128.50999450683594
+            "valore": 129.5800018310547
           }
         ],
         "giorno precedente": [
@@ -244,16 +244,16 @@
       "da_quotazione": false,
       "inizio_anno": 38.40999984741211,
       "massimo_anno": 50.72999954223633,
-      "attuale": 44.28499984741211,
+      "attuale": 44.400001525878906,
       "massimo_storico": 50.72999954223633,
       "data_massimo_storico": "2026-06-22",
       "serie_completa": true,
       "giorno_precedente": 44.689998626708984,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.91,
-      "da_inizio_anno_pct": 15.3,
-      "dal_massimo_anno_pct": -12.7,
-      "dal_massimo_storico_pct": -12.7,
+      "da_giorno_precedente_pct": -0.65,
+      "da_inizio_anno_pct": 15.59,
+      "dal_massimo_anno_pct": -12.48,
+      "dal_massimo_storico_pct": -12.48,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -266,7 +266,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 44.28499984741211
+            "valore": 44.400001525878906
           }
         ],
         "giorno precedente": [
@@ -301,16 +301,16 @@
       "da_quotazione": false,
       "inizio_anno": 285.79998779296875,
       "massimo_anno": 328.29998779296875,
-      "attuale": 317.25,
+      "attuale": 318.29998779296875,
       "massimo_storico": 328.29998779296875,
       "data_massimo_storico": "2026-11-12",
       "serie_completa": true,
       "giorno_precedente": 315.29998779296875,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 0.62,
-      "da_inizio_anno_pct": 11.0,
-      "dal_massimo_anno_pct": -3.37,
-      "dal_massimo_storico_pct": -3.37,
+      "da_giorno_precedente_pct": 0.95,
+      "da_inizio_anno_pct": 11.37,
+      "dal_massimo_anno_pct": -3.05,
+      "dal_massimo_storico_pct": -3.05,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -323,7 +323,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 317.25
+            "valore": 318.29998779296875
           }
         ],
         "giorno precedente": [
@@ -358,16 +358,16 @@
       "da_quotazione": false,
       "inizio_anno": 73.0999984741211,
       "massimo_anno": 76.72200012207031,
-      "attuale": 70.7300033569336,
+      "attuale": 70.6500015258789,
       "massimo_storico": 86.74299621582031,
       "data_massimo_storico": "2024-12-06",
       "serie_completa": true,
       "giorno_precedente": 70.94999694824219,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.31,
-      "da_inizio_anno_pct": -3.24,
-      "dal_massimo_anno_pct": -7.81,
-      "dal_massimo_storico_pct": -18.46,
+      "da_giorno_precedente_pct": -0.42,
+      "da_inizio_anno_pct": -3.35,
+      "dal_massimo_anno_pct": -7.91,
+      "dal_massimo_storico_pct": -18.55,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -380,7 +380,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 70.7300033569336
+            "valore": 70.6500015258789
           }
         ],
         "giorno precedente": [
