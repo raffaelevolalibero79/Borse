@@ -4,12 +4,13 @@ on:
   schedule:
     # GitHub usa l'ora UTC e non conosce l'ora legale. Ogni orario e' quindi messo due volte
     # (ora solare e ora legale) e il passo "Controlla l'ora" lascia correre solo quello giusto.
-    #   ~11:00 italiane  = due ore dopo l'apertura delle borse europee (9:00)
-    #   ~17:45 italiane  = dopo la chiusura delle borse europee (17:30)
-    #   ~22:30 italiane  = dopo la chiusura di Wall Street (22:00 italiane)
-    - cron: "0 9,10 * * 1-5"
-    - cron: "45 15,16 * * 1-5"
-    - cron: "30 20,21 * * 1-5"
+    # Borsa italiana (aperta 9:00-17:30), un aggiornamento ogni ora e mezza, ora italiana:
+    #   10:07  11:37  13:07  14:37  16:07  17:37 (subito dopo la chiusura delle 17:30)
+    - cron: "7 8,9,11,12,14,15 * * 1-5"
+    - cron: "37 9,10,12,13,15,16 * * 1-5"
+    # Wall Street: 16:37 a New York, mezz'ora dopo la chiusura delle 16:00
+    # (22:37 italiane, ma 21:37 nelle poche settimane in cui USA e Italia cambiano ora in date diverse)
+    - cron: "37 20,21 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -29,22 +30,25 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "vai=si" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          m=$(( 10#$(TZ=Europe/Rome date +%H) * 60 + 10#$(TZ=Europe/Rome date +%M) ))
-          echo "Ora italiana: $(TZ=Europe/Rome date +%H:%M) (minuti dalla mezzanotte: $m)"
-          # finestre: 10:50-11:50, 17:30-18:30, 22:20-23:20 (ora italiana)
-          if { [ $m -ge 650 ] && [ $m -le 710 ]; } || { [ $m -ge 1050 ] && [ $m -le 1110 ]; } || { [ $m -ge 1340 ] && [ $m -le 1400 ]; }; then
-            echo "vai=si" >> "$GITHUB_OUTPUT"
-          else
-            echo "vai=no" >> "$GITHUB_OUTPUT"
-            echo "Fuori dalle tre finestre di aggiornamento: salto."
-          fi
+          it=$(( 10#$(TZ=Europe/Rome date +%H) * 60 + 10#$(TZ=Europe/Rome date +%M) ))
+          us=$(( 10#$(TZ=America/New_York date +%H) * 60 + 10#$(TZ=America/New_York date +%M) ))
+          echo "Ora italiana: $(TZ=Europe/Rome date +%H:%M) - New York: $(TZ=America/New_York date +%H:%M)"
+          vai=no
+          # Italia: 10:07 11:37 13:07 14:37 16:07 17:37, accettati da 5 minuti prima a 25 dopo (ritardi di GitHub)
+          for s in 607 697 787 877 967 1057; do
+            if [ $it -ge $((s-5)) ] && [ $it -le $((s+25)) ]; then vai=si; fi
+          done
+          # New York: 16:37, stessa tolleranza
+          if [ $us -ge 992 ] && [ $us -le 1022 ]; then vai=si; fi
+          echo "vai=$vai" >> "$GITHUB_OUTPUT"
+          [ "$vai" = "si" ] || echo "Fuori dagli orari di aggiornamento: salto."
       - uses: actions/checkout@v4
         if: steps.ora.outputs.vai == 'si'
       - uses: actions/setup-python@v5
         if: steps.ora.outputs.vai == 'si'
         with:
           python-version: "3.12"
-      - name: Genera la pagina
+      - name: Genera le pagine (borse ed ETF)
         if: steps.ora.outputs.vai == 'si'
         env:
           # Chiavi gratuite, facoltative: si salvano in Settings > Secrets and variables > Actions.
@@ -59,9 +63,4 @@ jobs:
           git add docs
           git commit -m "Aggiornamento borse" || echo "Nessuna modifica"
           git pull --rebase
-          git push
-
-          git config user.email "borse-bot@users.noreply.github.com"
-          git add docs
-          git commit -m "Aggiornamento borse" || echo "Nessuna modifica"
           git push
