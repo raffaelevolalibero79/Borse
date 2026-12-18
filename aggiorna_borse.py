@@ -27,9 +27,16 @@ CONFRONTO
 
 Usa solo la libreria standard di Python.
 
+DUE PAGINE PARALLELE (stesso programma, stesse fonti, stessi controlli)
+  docs/index.html       borse e materie prime        (+ docs/dati.json)
+  docs/etf/index.html   ETF                          (+ docs/etf/dati.json)
+  Gli ETF europei hanno in pratica solo Yahoo come fonte con storico: il confronto tra fonti
+  resta, ma di solito si ferma a "una sola fonte".
+
 Uso:
-  python aggiorna_borse.py                      scrive docs/index.html e docs/dati.json
-  python aggiorna_borse.py --out pagina.html    sceglie il file di uscita
+  python aggiorna_borse.py                      scrive docs/index.html e docs/etf/index.html
+  python aggiorna_borse.py --out pagina.html    sceglie il file delle borse (gli ETF vanno in etf/index.html accanto)
+  python aggiorna_borse.py --etf-out etf.html   sceglie anche il file degli ETF
 """
 import argparse
 import csv
@@ -67,6 +74,20 @@ INDICI = [
     dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
     dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
     dict(nome="Petrolio Brent", yahoo="BZ=F", stooq="cb.f", fmp=None, cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
+]
+
+# ETF. Solo Yahoo (le altre fonti non coprono bene le borse europee): stooq/fmp/cnbc assenti = saltate.
+# yahoo = simbolo Yahoo (.MI Milano, .PA Parigi, .F Francoforte). isin = se manca il simbolo,
+# Yahoo lo cerca a partire dal codice ISIN.
+ETF = [
+    dict(nome="Fineco AM Passive Underlyings 9", isin="IE000D52GPT0", dec=2, unita="EUR"),
+    dict(nome="iShares Nasdaq 100 (CSNDX)", yahoo="CSNDX.MI", dec=2, unita="EUR"),
+    dict(nome="iShares Euro Govt 15-30 anni (IBGL)", yahoo="IBGL.MI", dec=2, unita="EUR"),
+    dict(nome="iShares Core MSCI World (SWDA)", yahoo="SWDA.MI", dec=2, unita="EUR"),
+    dict(nome="iShares Core MSCI EM IMI (EIMI)", yahoo="EIMI.MI", dec=2, unita="EUR"),
+    dict(nome="Amundi Stoxx Europe 600 (MEUD)", yahoo="MEUD.MI", dec=2, unita="EUR"),
+    dict(nome="Amundi Euro Govt 25+ anni (MTH)", yahoo="MTH.PA", dec=2, unita="EUR"),
+    dict(nome="iShares MSCI World Small Cap (IUSN)", yahoo="IUSN.F", dec=2, unita="EUR"),
 ]
 
 TOL_PREZZO = 0.0025   # prezzo attuale e inizio anno
@@ -136,10 +157,27 @@ def estrai_serie_yahoo(js):
     return serie
 
 
+def simbolo_da_isin(isin, ctx):
+    """Chiede a Yahoo il simbolo che corrisponde a un codice ISIN."""
+    cache = ctx.setdefault("isin", {})
+    if isin not in cache:
+        urls = ["https://%s/v1/finance/search?q=%s&quotesCount=10&newsCount=0" % (h, quote(isin))
+                for h in YAHOO_HOSTS]
+        # Solo fondi/ETF: un'azione o un altro strumento con lo stesso testo non e' il prodotto cercato.
+        trovati = [q for q in json.loads(scarica_testo(urls)).get("quotes", [])
+                   if q.get("symbol") and q.get("quoteType") in ("ETF", "MUTUALFUND")]
+        if not trovati:
+            raise RuntimeError("ISIN %s: nessun ETF o fondo trovato su Yahoo" % isin)
+        cache[isin] = trovati[0]["symbol"]
+        print("      ISIN %s -> Yahoo %s (%s): controlla che sia il prodotto giusto"
+              % (isin, trovati[0]["symbol"], trovati[0].get("longname") or trovati[0].get("shortname") or "?"))
+    return cache[isin]
+
+
 def fonte_yahoo(voce, ctx):
-    if not voce.get("yahoo"):
+    if not voce.get("yahoo") and not voce.get("isin"):
         raise Salta()
-    simbolo = quote(voce["yahoo"])
+    simbolo = quote(voce.get("yahoo") or simbolo_da_isin(voce["isin"], ctx))
     fine = int(time.time()) + 86400
     completo = "period1=-2208988800&period2=%d&interval=1d" % fine
     breve = "range=2y&interval=1d"
@@ -410,7 +448,10 @@ def elabora(voce, fonti):
         s = stato(c)
         if GRAVITA[s] > GRAVITA[esito]:
             esito = s
-        if s == "singola":
+        if s == "singola" and len(fonti) == 1:
+            if not any(n.startswith("una sola fonte") for n in note):
+                note.append("una sola fonte (%s)" % c["fonte"])
+        elif s == "singola":
             note.append("%s: una sola fonte (%s)" % (etichetta, c["fonte"]))
         elif s == "parziale":
             note.append("%s: %s diverge, usato %s" % (etichetta, ", ".join(c["discordi"]), c["fonte"]))
@@ -439,13 +480,9 @@ def elabora(voce, fonti):
     }
 
 
-def raccogli():
-    ctx, attive, mancanti = prepara_fonti()
-    print("Fonti attive:", ", ".join(n for n, _ in attive))
-    for m in mancanti:
-        print("Fonte non attiva:", m, file=sys.stderr)
+def raccogli(elenco, ctx, attive):
     risultati, errori = [], []
-    for voce in INDICI:
+    for voce in elenco:
         nome = voce["nome"]
         ottenute, falliti = [], []
         for fn, funzione in attive:
@@ -470,7 +507,7 @@ def raccogli():
         except Exception as e:  # uno strumento che fallisce non ferma gli altri
             errori.append((nome, str(e)))
             print("ERRORE", nome, "-", e, file=sys.stderr)
-    return risultati, errori, {"attive": [n for n, _ in attive], "mancanti": mancanti}
+    return risultati, errori
 
 
 # ------------------------------------------------------------------------ pagina
@@ -568,10 +605,33 @@ h1{font-size:20px;font-weight:500;margin:0 0 4px}
 .s{font-size:12px;color:var(--ink2);margin-top:6px}
 .s b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .n{font-size:12px;color:var(--ink2);margin-top:16px}
+a{color:#257de0}
 """
 
 
-def pagina(risultati, errori, info):
+NOTA_BORSE = (
+    "Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
+    "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
+    "(dove la serie e' piu' corta si parla di massimo del periodo). Oro, argento e Brent sono contratti "
+    "futures a scadenza piu' vicina. Durante la seduta il prezzo attuale e' l'ultimo disponibile, non "
+    "ancora la chiusura. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo."
+)
+NOTA_ETF = (
+    "Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
+    "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
+    "(dove la serie e' piu' corta si parla di massimo del periodo). Prezzi di borsa nella valuta di "
+    "quotazione, sulla borsa indicata dal simbolo. Durante la seduta il prezzo attuale e' l'ultimo "
+    "disponibile, non ancora la chiusura. Variazioni sul prezzo: negli ETF a distribuzione non "
+    "comprendono i proventi incassati, in quelli ad accumulazione sono gia' nel prezzo. "
+    "Solo a scopo informativo."
+)
+PAGINA_BORSE = dict(titolo="Borse e materie prime da inizio anno", nota=NOTA_BORSE,
+                    link=('etf/index.html', "Vai agli ETF"))
+PAGINA_ETF = dict(titolo="ETF da inizio anno", nota=NOTA_ETF,
+                  link=('../index.html', "Torna a borse e materie prime"))
+
+
+def pagina(risultati, errori, info, cfg):
     ordinati = sorted(risultati, key=lambda r: r["attuale"] / r["inizio"], reverse=True)
     ora = adesso_italia().strftime("%d/%m/%Y %H:%M")
     schede = "".join(scheda(r) for r in ordinati)
@@ -584,33 +644,24 @@ def pagina(risultati, errori, info):
     return (
         '<!doctype html><html lang="it"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Borse e materie prime da inizio anno</title><style>%s</style></head><body><main>"
-        "<h1>Borse e materie prime da inizio anno</h1>"
-        '<p class="sub">Aggiornato il %s (ora italiana). Ordinati dalla performance migliore alla peggiore.</p>'
+        "<title>%s</title><style>%s</style></head><body><main>"
+        "<h1>%s</h1>"
+        '<p class="sub">Aggiornato il %s (ora italiana). Ordinati dalla performance migliore alla peggiore. '
+        '<a href="%s">%s</a></p>'
         "%s%s"
-        '<p class="n">Inizio anno = ultima chiusura dell\'anno precedente. Massimo annuale = massima chiusura '
-        "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
-        "(dove la serie e' piu' corta si parla di massimo del periodo). Oro, argento e Brent sono contratti "
-        "futures a scadenza piu' vicina. Durante la seduta il prezzo attuale e' l'ultimo disponibile, non "
-        "ancora la chiusura. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo.</p>"
-        "</main></body></html>" % (CSS, ora, schede, avvisi)
+        '<p class="n">%s</p>'
+        "</main></body></html>" % (
+            esc(cfg["titolo"]), CSS, esc(cfg["titolo"]), ora, cfg["link"][0], esc(cfg["link"][1]),
+            schede, avvisi, esc(cfg["nota"]))
     )
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join("docs", "index.html"))
-    a = ap.parse_args()
-
-    risultati, errori, info = raccogli()
-    if not risultati:
-        print("Nessun dato scaricato: pagina non aggiornata.", file=sys.stderr)
-        sys.exit(1)
-
-    cartella = os.path.dirname(os.path.abspath(a.out))
+def scrivi_pagina(percorso, risultati, errori, info, cfg):
+    """Scrive la pagina HTML e, nella stessa cartella, dati.json."""
+    cartella = os.path.dirname(os.path.abspath(percorso))
     os.makedirs(cartella, exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as fh:
-        fh.write(pagina(risultati, errori, info))
+    with open(percorso, "w", encoding="utf-8") as fh:
+        fh.write(pagina(risultati, errori, info, cfg))
     dati = []
     for r in risultati:
         dati.append({
@@ -631,7 +682,38 @@ def main():
         json.dump({"fonti_attive": info["attive"], "fonti_non_attive": info["mancanti"],
                    "non_disponibili": [n for n, _ in errori], "indici": dati},
                   fh, ensure_ascii=False, indent=2)
-    print("Scritto", a.out)
+    print("Scritto", percorso)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join("docs", "index.html"), help="pagina delle borse")
+    ap.add_argument("--etf-out", default=None, help="pagina degli ETF (default: etf/index.html accanto a --out)")
+    a = ap.parse_args()
+    etf_out = a.etf_out or os.path.join(os.path.dirname(os.path.abspath(a.out)), "etf", "index.html")
+
+    ctx, attive, mancanti = prepara_fonti()
+    info = {"attive": [n for n, _ in attive], "mancanti": mancanti}
+    print("Fonti attive:", ", ".join(info["attive"]))
+    for m in mancanti:
+        print("Fonte non attiva:", m, file=sys.stderr)
+
+    print("=== Borse e materie prime ===")
+    risultati, errori = raccogli(INDICI, ctx, attive)
+    print("=== ETF ===")
+    risultati_etf, errori_etf = raccogli(ETF, ctx, attive)
+
+    # Una pagina senza dati non sovrascrive la precedente; si esce con errore solo se mancano entrambe.
+    if risultati:
+        scrivi_pagina(a.out, risultati, errori, info, PAGINA_BORSE)
+    else:
+        print("Nessun dato per le borse: pagina non aggiornata.", file=sys.stderr)
+    if risultati_etf:
+        scrivi_pagina(etf_out, risultati_etf, errori_etf, info, PAGINA_ETF)
+    else:
+        print("Nessun dato per gli ETF: pagina non aggiornata.", file=sys.stderr)
+    if not risultati and not risultati_etf:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
