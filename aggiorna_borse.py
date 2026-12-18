@@ -62,6 +62,7 @@ INDICI = [
     dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", stooq=None, fmp="^NSEI", cnbc=None),
     dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", stooq=None, fmp=None, cnbc=None, moex="IMOEX"),
     dict(nome="Nvidia (azioni)", yahoo="NVDA", stooq="nvda.us", fmp="NVDA", cnbc="NVDA", dec=2, unita="USD"),
+    dict(nome="Anthropic (azioni)", yahoo="ANT", stooq="ant.us", fmp="ANT", cnbc="ANT", dec=2, unita="USD"),
     dict(nome="SpaceX (azioni)", yahoo="SPCX", stooq="spcx.us", fmp="SPCX", cnbc="SPCX", dec=2, unita="USD"),
     dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
     dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
