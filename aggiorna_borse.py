@@ -27,26 +27,28 @@ CONFRONTO
 
 Usa solo la libreria standard di Python.
 
-DUE PAGINE PARALLELE (stesso programma, stesse fonti, stessi controlli)
-  docs/index.html       borse e materie prime        (+ docs/dati.json)
-  docs/etf/index.html   ETF                          (+ docs/etf/dati.json)
+QUATTRO PAGINE (stesso programma, stesse fonti, stessi controlli)
+  docs/index.html          borse, materie prime ed Euribor 3 mesi   (+ docs/dati.json)
+  docs/azioni/index.html   azioni                                   (+ docs/azioni/dati.json)
+  docs/etf/index.html      ETF                                      (+ docs/etf/dati.json)
+  docs/energia/index.html  PUN luce                                 (+ docs/energia/dati.json)
+  In alto ogni pagina ha le schede per passare dall'una all'altra.
   Gli ETF europei hanno in pratica solo Yahoo come fonte con storico: il confronto tra fonti
   resta, ma di solito si ferma a "una sola fonte".
 
-TERZA PAGINA, ENERGIA E TASSI (PUN luce, PSV gas, Euribor 3 mesi)
-  docs/energia/index.html   (+ docs/energia/dati.json)
-  PUN e PSV: le pagine di Segugio.it, che riportano le medie MENSILI dei dati GME. Non esiste una serie
-  giornaliera: la scheda usa l'ultimo mese completo.
-  Euribor 3 mesi: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
+EURIBOR 3 MESI: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
   ritardo), confrontata con euribor-rates.eu sui giorni in comune.
-  Se una pagina cambia struttura o i numeri non tornano tra loro, la scheda non compare (niente valori
-  di ripiego).
+PUN: ultimo valore giornaliero (media GME) letto dagli articoli quotidiani di ComparaSemplice.it,
+  con controlli di coerenza tra i numeri. Nessun inizio anno o massimo: la fonte non li pubblica.
+PSV: nessuna fonte affidabile accessibile (Segugio blocca le richieste automatiche, ComparaSemplice
+  lo ricava dal TTF): non e' mostrato.
+Se una pagina cambia struttura o i numeri non tornano tra loro, la scheda non compare (niente valori
+di ripiego).
 
 Uso:
-  python aggiorna_borse.py                      scrive docs/index.html, docs/etf/index.html e docs/energia/index.html
-  python aggiorna_borse.py --out pagina.html    sceglie il file delle borse (gli ETF vanno in etf/index.html accanto)
-  python aggiorna_borse.py --etf-out etf.html   sceglie anche il file degli ETF
-  python aggiorna_borse.py --energia-out en.html   sceglie il file della pagina energia
+  python aggiorna_borse.py                      scrive tutte le pagine dentro la cartella docs
+  python aggiorna_borse.py --out pagina.html    sceglie il file delle borse (le altre vanno nelle cartelle accanto)
+  python aggiorna_borse.py --azioni-out a.html --etf-out e.html --energia-out n.html
 """
 import argparse
 import csv
@@ -80,12 +82,15 @@ INDICI = [
     dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", stooq="^shc", fmp="000001.SS", cnbc=".SSEC"),
     dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", stooq=None, fmp="^NSEI", cnbc=None),
     dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", stooq=None, fmp=None, cnbc=None, moex="IMOEX"),
-    dict(nome="Nvidia (azioni)", yahoo="NVDA", stooq="nvda.us", fmp="NVDA", cnbc="NVDA", dec=2, unita="USD"),
-    dict(nome="Anthropic (azioni)", yahoo="ANT", stooq="ant.us", fmp="ANT", cnbc="ANT", dec=2, unita="USD"),
-    dict(nome="SpaceX (azioni)", yahoo="SPCX", stooq="spcx.us", fmp="SPCX", cnbc="SPCX", dec=2, unita="USD"),
     dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
     dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
     dict(nome="Petrolio Brent", yahoo="BZ=F", stooq="cb.f", fmp=None, cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
+]
+
+AZIONI = [
+    dict(nome="Nvidia (azioni)", yahoo="NVDA", stooq="nvda.us", fmp="NVDA", cnbc="NVDA", dec=2, unita="USD"),
+    dict(nome="Anthropic (azioni)", yahoo="ANT", stooq="ant.us", fmp="ANT", cnbc="ANT", dec=2, unita="USD"),
+    dict(nome="SpaceX (azioni)", yahoo="SPCX", stooq="spcx.us", fmp="SPCX", cnbc="SPCX", dec=2, unita="USD"),
 ]
 
 # ETF. Solo Yahoo (le altre fonti non coprono bene le borse europee): stooq/fmp/cnbc assenti = saltate.
@@ -604,14 +609,7 @@ def scheda(r):
 
 # --------------------------------------------------------------------------- energia (PUN e PSV)
 
-URL_PUN = "https://tariffe.segugio.it/guide-e-strumenti/domande-frequenti/pun-luce-oggi-qual-e-il-valore.aspx"
-URL_PSV = "https://tariffe.segugio.it/guide-e-strumenti/domande-frequenti/psv-gas-oggi-qual-e-il-valore.aspx"
-MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
-           "settembre", "ottobre", "novembre", "dicembre"]
 MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
-_RE_MESI = "(" + "|".join(m.capitalize() for m in MESI_IT) + ")"
-_RE_NUM_MWH = r"(\d{1,3}(?:\.\d{3})*,\d{2})"      # 263,25   1.234,56
-_RE_QUANTITA = r"(\d{1,3}(?:\.\d{3})+)"            # 8.268.594
 
 
 class ErroreEnergia(Exception):
@@ -629,235 +627,6 @@ def testo_pagina(codice_html):
 
 def num_it(testo):
     return float(testo.replace(".", "").replace(",", "."))
-
-
-def mese_da_nome(nome):
-    return MESI_IT.index(nome.lower()) + 1
-
-
-def leggi_pun(testo):
-    """Ritorna (mesi_mwh, mesi_kwh, riga_oggi): mesi_* = {(anno, mese): valore}."""
-    mwh = {}
-    for m, a, v, q in re.findall(r"PUN " + _RE_MESI + r" (\d{4}) " + _RE_NUM_MWH + " " + _RE_QUANTITA, testo):
-        mwh[(int(a), mese_da_nome(m))] = num_it(v)
-    kwh = {}
-    for m, a, v in re.findall(r"PUN " + _RE_MESI + r" (\d{4}) (\d,\d{3,5}) ?€/kWh", testo):
-        kwh[(int(a), mese_da_nome(m))] = num_it(v)
-    oggi = re.search(r"PUN luce oggi, (\d{1,2} \w+ \d{4}), \S+ (\d,\d{3,5}) ?€/kWh", testo)
-    agg = re.search(r"aggiornato al (\d{2}/\d{2}/\d{4})", testo)
-    return mwh, kwh, (num_it(oggi.group(2)) if oggi else None), (agg.group(1) if agg else None)
-
-
-def leggi_psv(testo):
-    smc = {}
-    for m, a, v in re.findall(r"PSV " + _RE_MESI + r" (\d{4}) (\d,\d{3})(?!\d)", testo):
-        smc[(int(a), mese_da_nome(m))] = num_it(v)
-    oggi = re.search(r"prezzo del PSV oggi (\d{1,2}) (\w+) (\d{4}) \S+ (\d,\d{3,5}) ?€/Smc", testo)
-    if oggi and oggi.group(2).lower() in MESI_IT:
-        iso = "%s-%02d-%02d" % (oggi.group(3), mese_da_nome(oggi.group(2)), int(oggi.group(1)))
-        return smc, (iso, num_it(oggi.group(4)))
-    return smc, None
-
-
-URL_PSV_INDICE = "https://tariffe.segugio.it/indice-psv-gas/"
-
-
-def leggi_psv_giornaliero(testo):
-    """Tabella 'Giorno / Media PSV / Variazione' della pagina indice: {'2026-12-18': 0.78512, ...}."""
-    serie = {}
-    for g, m, a, v in re.findall(r"(\d{2})/(\d{2})/(\d{4}) (\d,\d{5}) ?€/Smc", testo):
-        serie["%s-%s-%s" % (a, m, g)] = num_it(v)
-    return serie
-
-
-def controlla_serie(nome, serie, minimo, vmin, vmax):
-    if len(serie) < minimo:
-        raise ErroreEnergia("%s: trovati solo %d mesi (ne servono almeno %d): la pagina e' cambiata?"
-                            % (nome, len(serie), minimo))
-    for k, v in serie.items():
-        if not (vmin <= v <= vmax):
-            raise ErroreEnergia("%s: valore fuori scala per %02d/%d: %s" % (nome, k[1], k[0], v))
-    # niente buchi: ogni mese tra il primo e l'ultimo deve esserci
-    ks = sorted(serie)
-    n_attesi = (ks[-1][0] - ks[0][0]) * 12 + ks[-1][1] - ks[0][1] + 1
-    if n_attesi != len(ks):
-        raise ErroreEnergia("%s: mancano mesi nella serie (%d letti, %d attesi)" % (nome, len(ks), n_attesi))
-
-
-def costruisci_scheda_energia(nome, unita, dec, serie, oggi_anno_mese, note_extra, controllo=None):
-    """serie: {(anno, mese): valore}. Il mese in corso e' parziale e non entra nei calcoli."""
-    anno, mese = oggi_anno_mese
-    complete = {k: v for k, v in serie.items() if k < (anno, mese)}
-    if not complete:
-        raise ErroreEnergia("%s: nessun mese completo" % nome)
-    ultimo = max(complete)
-    base = (anno - 1, 12)
-    if base not in complete:
-        raise ErroreEnergia("%s: manca dicembre %d, che serve come inizio anno" % (nome, anno - 1))
-    dell_anno = {k: v for k, v in complete.items() if k[0] == anno}
-    if not dell_anno:
-        raise ErroreEnergia("%s: nessun mese completo del %d" % (nome, anno))
-    k_max_anno = max(dell_anno, key=dell_anno.get)
-    k_max = max(complete, key=complete.get)
-    if controllo:
-        for k in {base, ultimo, k_max_anno, k_max}:
-            esito = controllo(k)
-            if esito:
-                raise ErroreEnergia("%s: %s" % (nome, esito))
-    prec = (ultimo[0] - (1 if ultimo[1] == 1 else 0), 12 if ultimo[1] == 1 else ultimo[1] - 1)
-    return dict(
-        tipo="mensile", nome=nome, unita=unita, dec=dec, inizio=complete[base], k_inizio=base,
-        massimo=dell_anno[k_max_anno], k_massimo=k_max_anno,
-        storico=complete[k_max], k_storico=k_max, primo=min(complete),
-        attuale=complete[ultimo], k_attuale=ultimo, mensile_attuale=complete[ultimo], anno=anno,
-        precedente=complete.get(prec), k_precedente=prec, note=note_extra,
-        etich_attuale=etichetta_mese(ultimo), etich_precedente=etichetta_mese(prec),
-        riga_attuale="Media mensile: ultimo mese completo, %s %d" % (MESI_IT[ultimo[1] - 1], ultimo[0]),
-        data_attuale=None,
-    )
-
-
-def passa_a_valore_giornaliero(r, data_iso, valore, prec=None):
-    """L'attuale diventa il valore del giorno; inizio anno e massimi restano medie mensili."""
-    r["data_attuale"] = data_iso
-    r["dec_attuale"] = 5          # il valore del giorno ha 5 decimali, le medie mensili 3
-    r["attuale"] = valore
-    r["etich_attuale"] = data_it(data_iso)
-    r["riga_attuale"] = "Valore giornaliero del %s. Inizio anno e massimi sono medie mensili." % data_it(data_iso, True)
-    if prec:
-        r["precedente"] = prec[1]
-        r["etich_precedente"] = data_it(prec[0])
-    else:
-        r["precedente"] = r["mensile_attuale"]
-        r["etich_precedente"] = "%s (media mensile)" % etichetta_mese(r["k_attuale"])
-
-
-def etichetta_mese(k, con_anno=True):
-    return "%s %d" % (MESI_BREVI[k[1] - 1], k[0]) if con_anno else MESI_BREVI[k[1] - 1]
-
-
-def scheda_energia(r):
-    inizio, massimo, attuale, storico = r["inizio"], r["massimo"], r["attuale"], r["storico"]
-    dec = r["dec"]
-    ytd = (attuale / inizio - 1) * 100
-    colore = "#257de0" if ytd >= 0 else "#ec4647"
-    scala = max(inizio, massimo, attuale, storico)
-
-    def riga(etichetta, valore, col, d=dec):
-        return ('<div class="r"><span class="l">%s</span>'
-                '<span class="b"><i style="width:%.1f%%;background:%s"></i></span>'
-                '<span class="v">%s</span></div>' % (esc(etichetta), valore / scala * 100, col, f_num(valore, d)))
-
-    righe = (
-        riga(etichetta_mese(r["k_inizio"]), inizio, "#9c9c9c"),
-        riga("Max " + str(r["anno"]), massimo, "#c2c2c2"),
-        riga("Max periodo", storico, "#b8a4f0"),
-        riga(r["etich_attuale"], attuale, colore, r.get("dec_attuale", dec)),
-    )
-    testi = []
-    if r.get("precedente"):
-        testi.append("Rispetto a %s: <b>%s</b>" % (esc(r["etich_precedente"]),
-                                                  f_pct((attuale / r["precedente"] - 1) * 100)))
-    testi.append("Dal massimo del %d (%s): <b>%s</b>" % (r["anno"], esc(etichetta_mese(r["k_massimo"])),
-                                                       f_pct((attuale / massimo - 1) * 100)))
-    testi.append("Dal massimo del periodo (%s): <b>%s</b>" % (esc(etichetta_mese(r["k_storico"])),
-                                                             f_pct((attuale / storico - 1) * 100)))
-    testi.append(r["riga_attuale"])
-    testi.extend(esc(n) for n in r["note"])
-    return ('<section class="c"><div class="t"><span>%s <small>%s</small></span><b style="color:%s">%s</b></div>'
-            '%s%s</section>' % (
-                esc(r["nome"]), esc(r["unita"]), colore, f_pct(ytd), "".join(righe),
-                "".join('<div class="s">%s</div>' % t for t in testi)))
-
-
-def raccogli_energia():
-    """Scarica le due pagine e costruisce le schede. Ritorna (schede, errori)."""
-    ora = adesso_italia()
-    anno_mese = (ora.year, ora.month)
-    schede, errori = [], []
-
-    try:
-        testo = testo_pagina(scarica_testo([URL_PUN]))
-        mwh, kwh, oggi_kwh, agg = leggi_pun(testo)
-        controlla_serie("PUN", mwh, 24, 20, 1500)
-        note = []
-        parziale = mwh.get(anno_mese)
-        mese_nome = MESI_IT[anno_mese[1] - 1].capitalize()
-        if parziale is not None and oggi_kwh is not None:
-            if abs(parziale / 1000 - oggi_kwh) > 0.0011:
-                note.append("%s parziale%s: la pagina riporta due valori diversi, %s €/kWh (%s €/MWh) nella "
-                            "tabella e %s €/kWh nel testo. Non li uso."
-                            % (mese_nome, (" (al %s)" % agg) if agg else "",
-                               f_num(parziale / 1000, 5), f_num(parziale, 2), f_num(oggi_kwh, 5)))
-            else:
-                note.append("%s parziale%s: %s €/kWh (non entra nei calcoli)."
-                            % (mese_nome, (" (al %s)" % agg) if agg else "", f_num(parziale / 1000, 5)))
-
-        def controllo_pun(k):
-            if k in kwh and abs(mwh[k] / 1000 - kwh[k]) > 0.0011:
-                return "per %s la pagina riporta valori diversi (%s €/MWh e %s €/kWh)" % (
-                    etichetta_mese(k), f_num(mwh[k], 2), f_num(kwh[k], 3))
-            return None
-
-        # €/kWh = €/MWh / 1000: la tabella in €/MWh ha 2 decimali, quella in €/kWh solo 3
-        serie_kwh = {k: v / 1000 for k, v in mwh.items()}
-        schede.append(costruisci_scheda_energia("PUN Index GME (luce)", "€/kWh", 5, serie_kwh, anno_mese, note,
-                                                controllo_pun))
-    except (ErroreEnergia, RuntimeError) as e:
-        errori.append(("PUN", str(e)))
-        print("ERRORE PUN -", e, file=sys.stderr)
-
-    try:
-        testo = testo_pagina(scarica_testo([URL_PSV]))
-        smc, oggi = leggi_psv(testo)
-        controlla_serie("PSV", smc, 24, 0.05, 6)
-        note = []
-        r = costruisci_scheda_energia("PSV gas", "€/Smc", 3, smc, anno_mese, note)
-        try:
-            giorn = leggi_psv_giornaliero(testo_pagina(scarica_testo([URL_PSV_INDICE])))
-        except RuntimeError as e:
-            print("AVVISO PSV - tabella giornaliera non disponibile:", e, file=sys.stderr)
-            giorn = {}
-        oggi_iso = ora.strftime("%Y-%m-%d")
-
-        def recente(d):
-            return 0 <= (datetime.strptime(oggi_iso, "%Y-%m-%d") - datetime.strptime(d, "%Y-%m-%d")).days <= 7
-
-        scelto = None
-        if oggi and recente(oggi[0]):
-            scelto = oggi
-        elif giorn and recente(max(giorn)):
-            scelto = (max(giorn), giorn[max(giorn)])
-        if scelto:
-            d, v = scelto
-            if not (0.05 <= v <= 6):
-                raise ErroreEnergia("PSV: valore giornaliero fuori scala (%s)" % v)
-            if d in giorn and abs(giorn[d] - v) > 0.00002:
-                raise ErroreEnergia("PSV: per il %s la pagina riporta %s e la tabella giornaliera %s" % (
-                    data_it(d, True), f_num(v, 5), f_num(giorn[d], 5)))
-            prec_d = max((x for x in giorn if x < d), default=None)
-            passa_a_valore_giornaliero(r, d, v, (prec_d, giorn[prec_d]) if prec_d else None)
-            if d in giorn:
-                note.append("Valore del giorno confermato dalla tabella giornaliera.")
-        else:
-            note.append("Nessun valore giornaliero recente sulla pagina: uso l'ultimo mese completo.")
-        schede.append(r)
-    except (ErroreEnergia, RuntimeError) as e:
-        errori.append(("PSV", str(e)))
-        print("ERRORE PSV -", e, file=sys.stderr)
-
-    try:
-        serie_bof = leggi_euribor_bof(scarica_testo([URL_EURIBOR_BOF]))
-        try:
-            serie_sito = leggi_euribor_sito(testo_pagina(scarica_testo([URL_EURIBOR_SITO])))
-        except RuntimeError as e:
-            print("AVVISO Euribor - euribor-rates.eu non disponibile:", e, file=sys.stderr)
-            serie_sito = {}
-        schede.append(costruisci_scheda_tasso(serie_bof, serie_sito, ora.year, ora.strftime("%Y-%m-%d")))
-    except (ErroreEnergia, RuntimeError) as e:
-        errori.append(("Euribor 3 mesi", str(e)))
-        print("ERRORE Euribor -", e, file=sys.stderr)
-    return schede, errori
 
 
 URL_EURIBOR_BOF = ("https://reports.suomenpankki.fi/WebForms/ReportViewerPage.aspx?report="
@@ -976,67 +745,6 @@ def scheda_tasso(r):
                 "".join('<div class="s">%s</div>' % t for t in testi)))
 
 
-def pagina_energia(schede, errori):
-    ora = adesso_italia().strftime("%d/%m/%Y %H:%M")
-    avvisi = ""
-    if errori:
-        avvisi += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
-            "; ".join("%s (%s)" % (nome, str(motivo)[:200]) for nome, motivo in errori))
-    avvisi += ('<p class="n">PUN: medie mensili dei dati GME, riportate da Segugio.it; i valori in €/kWh sono la tabella '
-               'in €/MWh divisa per 1000 (piu\' precisa di quella in €/kWh, che ha solo 3 decimali). '
-               'PSV: inizio anno e massimi sono medie mensili, l\'attuale e\' il valore del giorno. '
-               'Inizio anno = dicembre dell\'anno prima. Il mese in corso e\' parziale e non e\' usato. Serie '
-               'mensile da agosto 2022: il massimo e\' quello del periodo. Un controllo confronta i valori mostrati '
-               'con la seconda tabella della pagina e, se non coincidono, la scheda non compare. '
-               'Euribor 3 mesi: serie giornaliera della Banca di Finlandia (dati EMMI, pubblicati con un giorno di '
-               'ritardo), confrontata con euribor-rates.eu. Dati EMMI: solo uso personale e informativo. '
-               'Solo a scopo informativo.</p>')
-    return (
-        '<!doctype html><html lang="it"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Energia e tassi</title><style>%s</style></head><body><main>"
-        "<h1>Energia e tassi</h1>"
-        '<p class="sub">Aggiornato il %s (ora italiana). PUN: media mensile; PSV ed Euribor: dato giornaliero. '
-        '<a href="../index.html">Borse</a> \u00b7 <a href="../etf/index.html">ETF</a></p>'
-        "%s%s</main></body></html>" % (CSS, ora, "".join(scheda_energia(r) if r["tipo"] == "mensile" else scheda_tasso(r) for r in schede), avvisi)
-    )
-
-
-def scrivi_energia(percorso, schede, errori):
-    cartella = os.path.dirname(os.path.abspath(percorso))
-    os.makedirs(cartella, exist_ok=True)
-    with open(percorso, "w", encoding="utf-8") as fh:
-        fh.write(pagina_energia(schede, errori))
-    dati = []
-    for r in schede:
-        if r["tipo"] == "mensile":
-            dati.append({
-                "nome": r["nome"], "unita": r["unita"], "frequenza": "media mensile (Segugio.it, dati GME)",
-                "inizio_anno": {"mese": "%d-%02d" % r["k_inizio"], "valore": r["inizio"]},
-                "massimo_anno": {"mese": "%d-%02d" % r["k_massimo"], "valore": r["massimo"]},
-                "massimo_periodo": {"mese": "%d-%02d" % r["k_storico"], "valore": r["storico"]},
-                "ultimo_mese_completo": {"mese": "%d-%02d" % r["k_attuale"], "valore": r["mensile_attuale"]},
-                "attuale_giornaliero": ({"data": r["data_attuale"], "valore": r["attuale"]}
-                                        if r.get("data_attuale") else None),
-                "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
-                "note": r["note"],
-            })
-        else:
-            dati.append({
-                "nome": r["nome"], "unita": r["unita"], "frequenza": "giornaliera (Banca di Finlandia, dati EMMI)",
-                "inizio_anno": {"data": r["d_inizio"], "valore": r["inizio"]},
-                "massimo_anno": {"data": r["d_massimo"], "valore": r["massimo"]},
-                "massimo_periodo": {"data": r["d_storico"], "valore": r["storico"], "serie_dal": r["primo"]},
-                "attuale": {"data": r["d_attuale"], "valore": r["attuale"]},
-                "da_inizio_anno_pp": round(r["attuale"] - r["inizio"], 3),
-                "note": r["note"],
-            })
-    with open(os.path.join(cartella, "dati.json"), "w", encoding="utf-8") as fh:
-        json.dump({"fonti": "Segugio.it (dati GME); Banca di Finlandia (dati EMMI) ed euribor-rates.eu",
-                   "non_disponibili": [n for n, _ in errori], "indici": dati}, fh, ensure_ascii=False, indent=2)
-    print("Scritto", percorso)
-
-
 CSS = """
 :root{--bg:#fff;--card:#fff;--ink:#1a1a1a;--ink2:#666;--line:rgba(11,11,11,.1)}
 @media(prefers-color-scheme:dark){:root{--bg:#191919;--card:#222;--ink:#efefef;--ink2:#9c9c9c;--line:rgba(255,255,255,.1)}}
@@ -1061,59 +769,209 @@ a{color:#257de0}
 """
 
 
-NOTA_BORSE = (
-    "Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
-    "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
-    "(dove la serie e' piu' corta si parla di massimo del periodo). Oro, argento e Brent sono contratti "
-    "futures a scadenza piu' vicina. Durante la seduta il prezzo attuale e' l'ultimo disponibile, non "
-    "ancora la chiusura. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo."
-)
-NOTA_ETF = (
-    "Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
-    "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
-    "(dove la serie e' piu' corta si parla di massimo del periodo). Prezzi di borsa nella valuta di "
-    "quotazione, sulla borsa indicata dal simbolo. Durante la seduta il prezzo attuale e' l'ultimo "
-    "disponibile, non ancora la chiusura. Variazioni sul prezzo: negli ETF a distribuzione non "
-    "comprendono i proventi incassati, in quelli ad accumulazione sono gia' nel prezzo. "
-    "Solo a scopo informativo."
-)
-PAGINA_BORSE = dict(titolo="Borse e materie prime da inizio anno", nota=NOTA_BORSE,
-                    link=('etf/index.html', "ETF"), link2=('energia/index.html', "Energia"))
-PAGINA_ETF = dict(titolo="ETF da inizio anno", nota=NOTA_ETF,
-                  link=('../index.html', "Borse"), link2=('../energia/index.html', "Energia"))
+
+# --------------------------------------------------------------------------- euribor e PUN (raccolta)
+
+def raccogli_euribor():
+    """Ritorna (scheda, errore): una delle due e' None."""
+    ora = adesso_italia()
+    try:
+        serie_bof = leggi_euribor_bof(scarica_testo([URL_EURIBOR_BOF]))
+        try:
+            serie_sito = leggi_euribor_sito(testo_pagina(scarica_testo([URL_EURIBOR_SITO])))
+        except RuntimeError as e:
+            print("AVVISO Euribor - euribor-rates.eu non disponibile:", e, file=sys.stderr)
+            serie_sito = {}
+        return costruisci_scheda_tasso(serie_bof, serie_sito, ora.year, ora.strftime("%Y-%m-%d")), None
+    except (ErroreEnergia, RuntimeError) as e:
+        print("ERRORE Euribor -", e, file=sys.stderr)
+        return None, ("Euribor 3 mesi", str(e))
 
 
-def pagina(risultati, errori, info, cfg):
-    ordinati = sorted(risultati, key=lambda r: r["attuale"] / r["inizio"], reverse=True)
+URL_PUN_ARTICOLO = "https://www.comparasemplice.it/informazioni/news/pun-aggiornamento-del-%s"
+
+
+def leggi_pun_articolo(testo):
+    """Dal testo dell'articolo giornaliero: valori e tabella 'Ultimi 7 giorni' (tutti in euro/kWh e euro/MWh)."""
+    m = re.search(r"PUN di ieri \((\d{2})/(\d{2})/(\d{4})\)\s*:?\s*(\d\.\d{5}) ?€/kWh", testo)
+    if not m:
+        raise ErroreEnergia("PUN: non trovo il valore del giorno nell'articolo")
+    data = "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
+    kwh = float(m.group(4))
+    mwh = re.search(r"€/kWh \(\s*(\d+\.\d{2}) ?€/MWh", testo[m.start():m.start() + 200])
+    righe = []
+    for g, mm, a, k, w, d in re.findall(r"(\d{2})/(\d{2})/(\d{4}) (\d\.\d{5}) (\d+\.\d{2}) ([+-]\d+\.\d{2})", testo):
+        righe.append(("%s-%s-%s" % (a, mm, g), float(k), float(w), float(d)))
+    mtd = re.search(r"Media MTD \(\d{4}-\d{2}\):\s*(\d\.\d{5}) ?€/kWh", testo)
+    m7 = re.search(r"Media 7 giorni[^:]*:\s*(\d\.\d{5}) ?€/kWh", testo)
+    return dict(data=data, kwh=kwh, mwh=float(mwh.group(1)) if mwh else None, righe=righe,
+                media_mese=float(mtd.group(1)) if mtd else None, media7=float(m7.group(1)) if m7 else None)
+
+
+def costruisci_scheda_pun(a):
+    righe = a["righe"]
+    if len(righe) < 5:
+        raise ErroreEnergia("PUN: la tabella degli ultimi giorni ha solo %d righe" % len(righe))
+    date_r = [r[0] for r in righe]
+    if date_r != sorted(date_r) or len(set(date_r)) != len(date_r):
+        raise ErroreEnergia("PUN: date della tabella non in ordine")
+    ultimo = righe[-1]
+    if ultimo[0] != a["data"] or abs(ultimo[1] - a["kwh"]) > 0.000015:
+        raise ErroreEnergia("PUN: il valore del giorno non coincide con l'ultima riga della tabella")
+    if a["mwh"] is not None and abs(a["mwh"] - a["kwh"] * 1000) > 0.011:
+        raise ErroreEnergia("PUN: €/MWh e €/kWh dell'articolo non coincidono")
+    for d, k, w, delta in righe:
+        if not (5 <= w <= 1500) or abs(k * 1000 - w) > 0.011:
+            raise ErroreEnergia("PUN: valore fuori scala o incoerente il %s" % data_it(d, True))
+    for prec, cur in zip(righe, righe[1:]):      # la variazione scritta deve essere la differenza dei due valori
+        if abs((cur[2] - prec[2]) - cur[3]) > 0.021:
+            raise ErroreEnergia("PUN: la variazione del %s non e' coerente con i valori" % data_it(cur[0], True))
+    return dict(tipo="pun", nome="PUN luce", unita="€/kWh", dec=5, righe=righe, ultimo=ultimo,
+                precedente=righe[-2], media_mese=a["media_mese"], media7=a["media7"])
+
+
+def raccogli_pun():
+    """Prova gli articoli di ieri e dei quattro giorni prima. Ritorna (scheda, errore)."""
+    oggi = adesso_italia().date()
+    ultimo_errore = "nessun articolo trovato negli ultimi 5 giorni"
+    for k in range(1, 6):
+        d = oggi - timedelta(days=k)
+        url = URL_PUN_ARTICOLO % d.strftime("%d-%m-%Y")
+        try:
+            testo = testo_pagina(scarica_testo([url]))
+        except RuntimeError as e:
+            ultimo_errore = str(e)
+            if "403" in ultimo_errore:      # bloccati: inutile provare gli altri giorni
+                break
+            continue
+        try:
+            art = leggi_pun_articolo(testo)
+            if art["data"] != d.isoformat():
+                raise ErroreEnergia("PUN: l'articolo di %s parla del %s" % (d.strftime("%d/%m/%Y"), data_it(art["data"], True)))
+            return costruisci_scheda_pun(art), None
+        except ErroreEnergia as e:
+            ultimo_errore = str(e)
+            break                           # l'articolo c'e' ma non torna: non ripiego su giorni piu' vecchi
+    print("ERRORE PUN -", ultimo_errore, file=sys.stderr)
+    return None, ("PUN", ultimo_errore)
+
+
+def scheda_pun(r):
+    righe = r["righe"][-7:]
+    scala = max(x[1] for x in righe)
+    ult, prec = r["ultimo"], r["precedente"]
+    var = (ult[1] / prec[1] - 1) * 100
+    colore = "#257de0" if var >= 0 else "#ec4647"
+    barre = []
+    for d, k, w, delta in righe:
+        col = colore if d == ult[0] else "#9c9c9c"
+        barre.append('<div class="r"><span class="l">%s</span><span class="b"><i style="width:%.1f%%;background:%s">'
+                     '</i></span><span class="v">%s</span></div>' % (data_it(d), k / scala * 100, col, f_num(k, 5)))
+    testi = ["Rispetto al %s: <b>%s</b>" % (data_it(prec[0]), f_pct(var))]
+    if r.get("media7"):
+        testi.append("Media degli ultimi 7 giorni: <b>%s</b> \u20ac/kWh" % f_num(r["media7"], 5))
+    if r.get("media_mese"):
+        testi.append("Media del mese finora: <b>%s</b> \u20ac/kWh" % f_num(r["media_mese"], 5))
+    testi.append("Dati al %s. Media giornaliera del GME (%s \u20ac/MWh)." % (data_it(ult[0], True), f_num(ult[2], 2)))
+    return ('<section class="c"><div class="t"><span>%s <small>%s</small></span><b style="color:%s">%s</b></div>%s%s</section>'
+            % (esc(r["nome"]), esc(r["unita"]), colore, f_pct(var), "".join(barre),
+               "".join('<div class="s">%s</div>' % t for t in testi)))
+
+
+# --------------------------------------------------------------------------- pagine
+
+TABS = [("borse", "Borse", "index.html"), ("azioni", "Azioni", "azioni/index.html"),
+        ("etf", "ETF", "etf/index.html"), ("energia", "Energia", "energia/index.html")]
+
+CSS_TABS = """
+.tabs{display:flex;overflow-x:auto;white-space:nowrap;background:var(--card);border-bottom:.5px solid var(--line);
+margin:-16px -16px 16px;padding:0 8px;position:sticky;top:0;z-index:5;-webkit-overflow-scrolling:touch}
+.tabs a{color:var(--ink2);text-decoration:none;font-size:15px;padding:14px 14px 11px;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:#f5c518}
+"""
+
+
+def tabs_html(attiva, prefisso):
+    voci = "".join('<a href="%s%s"%s>%s</a>' % (prefisso, url, ' class="on"' if k == attiva else "", esc(nome))
+                   for k, nome, url in TABS)
+    return '<nav class="tabs">%s</nav>' % voci
+
+
+def guscio(titolo, sottotitolo, corpo, nota, attiva, prefisso):
     ora = adesso_italia().strftime("%d/%m/%Y %H:%M")
-    schede = "".join(scheda(r) for r in ordinati)
-    avvisi = ""
-    if errori:
-        avvisi += '<p class="n">Non disponibili oggi: %s.</p>' % esc(", ".join(n for n, _ in errori))
-    avvisi += '<p class="n">Fonti usate: %s.</p>' % esc(", ".join(info["attive"]))
-    if info["mancanti"]:
-        avvisi += '<p class="n">Fonti non attive: %s.</p>' % esc("; ".join(info["mancanti"]))
     return (
         '<!doctype html><html lang="it"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>%s</title><style>%s</style></head><body><main>"
+        "<title>%s</title><style>%s%s</style></head><body>%s<main>"
         "<h1>%s</h1>"
-        '<p class="sub">Aggiornato il %s (ora italiana). Ordinati dalla performance migliore alla peggiore. '
-        '<a href="%s">%s</a> \u00b7 <a href="%s">%s</a></p>'
-        "%s%s"
+        '<p class="sub">Aggiornato il %s (ora italiana). %s</p>'
+        "%s"
         '<p class="n">%s</p>'
-        "</main></body></html>" % (
-            esc(cfg["titolo"]), CSS, esc(cfg["titolo"]), ora, cfg["link"][0], esc(cfg["link"][1]), cfg["link2"][0], esc(cfg["link2"][1]),
-            schede, avvisi, esc(cfg["nota"]))
+        "</main></body></html>" % (esc(titolo), CSS, CSS_TABS, tabs_html(attiva, prefisso), esc(titolo), ora,
+                                   esc(sottotitolo), corpo, esc(nota))
     )
 
 
-def scrivi_pagina(percorso, risultati, errori, info, cfg):
+NOTA_COMUNE = ("Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
+               "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
+               "(dove la serie e' piu' corta si parla di massimo del periodo). Durante la seduta il prezzo attuale "
+               "e' l'ultimo disponibile, non ancora la chiusura. ")
+NOTA_BORSE = (NOTA_COMUNE + "Oro, argento e Brent sono contratti futures a scadenza piu' vicina. Variazioni sul prezzo, "
+              "senza dividendi. Euribor 3 mesi: serie giornaliera della Banca di Finlandia (dati EMMI, pubblicati con "
+              "un giorno di ritardo), confrontata con euribor-rates.eu; variazioni in punti percentuali; dati EMMI: "
+              "solo uso personale e informativo. Solo a scopo informativo.")
+NOTA_AZIONI = (NOTA_COMUNE + "Per le societa' quotate da meno di un anno la variazione parte dalla chiusura del primo "
+               "giorno di quotazione. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo.")
+NOTA_ETF = (NOTA_COMUNE + "Prezzi di borsa nella valuta di quotazione, sulla borsa indicata dal simbolo. Variazioni sul "
+            "prezzo: negli ETF a distribuzione non comprendono i proventi incassati, in quelli ad accumulazione sono "
+            "gia' nel prezzo. Solo a scopo informativo.")
+NOTA_ENERGIA = ("PUN: media giornaliera dei prezzi del GME, riportata dagli articoli quotidiani di ComparaSemplice.it; "
+                "i valori in \u20ac/kWh sono quelli dell'articolo (\u20ac/MWh divisi per 1000). Il PUN di un giorno "
+                "esce il giorno dopo. Un controllo verifica che valori, tabella e variazioni dell'articolo tornino "
+                "tra loro. La fonte non pubblica inizio anno e massimi, quindi non ci sono. PSV: non mostrato, "
+                "perche' non ho trovato una fonte automatica affidabile (Segugio.it blocca le richieste "
+                "automatiche; ComparaSemplice lo ricava dal TTF). Solo a scopo informativo.")
+
+PAGINE = dict(
+    borse=dict(titolo="Borse e materie prime da inizio anno", nota=NOTA_BORSE, prefisso="",
+               sotto="Ordinati dalla performance migliore alla peggiore."),
+    azioni=dict(titolo="Azioni da inizio anno", nota=NOTA_AZIONI, prefisso="../",
+                sotto="Ordinate dalla performance migliore alla peggiore."),
+    etf=dict(titolo="ETF da inizio anno", nota=NOTA_ETF, prefisso="../",
+             sotto="Ordinati dalla performance migliore alla peggiore."),
+)
+
+
+def pagina(risultati, errori, info, chiave, extra_html=""):
+    cfg = PAGINE[chiave]
+    ordinati = sorted(risultati, key=lambda r: r["attuale"] / r["inizio"], reverse=True)
+    corpo = "".join(scheda(r) for r in ordinati) + extra_html
+    if errori:
+        corpo += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
+            "; ".join("%s (%s)" % (n, str(m)[:200]) for n, m in errori))
+    corpo += '<p class="n">Fonti usate: %s.</p>' % esc(", ".join(info["attive"]))
+    if info["mancanti"]:
+        corpo += '<p class="n">Fonti non attive: %s.</p>' % esc("; ".join(info["mancanti"]))
+    return guscio(cfg["titolo"], cfg["sotto"], corpo, cfg["nota"], chiave, cfg["prefisso"])
+
+
+def dati_tasso(r):
+    return {
+        "nome": r["nome"], "unita": r["unita"], "frequenza": "giornaliera (Banca di Finlandia, dati EMMI)",
+        "inizio_anno": {"data": r["d_inizio"], "valore": r["inizio"]},
+        "massimo_anno": {"data": r["d_massimo"], "valore": r["massimo"]},
+        "massimo_periodo": {"data": r["d_storico"], "valore": r["storico"], "serie_dal": r["primo"]},
+        "attuale": {"data": r["d_attuale"], "valore": r["attuale"]},
+        "da_inizio_anno_pp": round(r["attuale"] - r["inizio"], 3), "note": r["note"],
+    }
+
+
+def scrivi_pagina(percorso, risultati, errori, info, chiave, extra_html="", extra_json=None):
     """Scrive la pagina HTML e, nella stessa cartella, dati.json."""
     cartella = os.path.dirname(os.path.abspath(percorso))
     os.makedirs(cartella, exist_ok=True)
     with open(percorso, "w", encoding="utf-8") as fh:
-        fh.write(pagina(risultati, errori, info, cfg))
+        fh.write(pagina(risultati, errori, info, chiave, extra_html))
     dati = []
     for r in risultati:
         dati.append({
@@ -1130,22 +988,47 @@ def scrivi_pagina(percorso, risultati, errori, info, cfg):
             "verifica": r["verifica"], "fonti": r["fonti"], "note": r["note"],
             "fonti_senza_dati": r.get("falliti", []), "dettagli": r["dettagli"],
         })
+    contenuto = {"fonti_attive": info["attive"], "fonti_non_attive": info["mancanti"],
+                 "non_disponibili": [n for n, _ in errori], "indici": dati}
+    contenuto.update(extra_json or {})
     with open(os.path.join(cartella, "dati.json"), "w", encoding="utf-8") as fh:
-        json.dump({"fonti_attive": info["attive"], "fonti_non_attive": info["mancanti"],
-                   "non_disponibili": [n for n, _ in errori], "indici": dati},
-                  fh, ensure_ascii=False, indent=2)
+        json.dump(contenuto, fh, ensure_ascii=False, indent=2)
+    print("Scritto", percorso)
+
+
+def scrivi_energia(percorso, scheda_p, errori):
+    cartella = os.path.dirname(os.path.abspath(percorso))
+    os.makedirs(cartella, exist_ok=True)
+    corpo = scheda_pun(scheda_p) if scheda_p else ""
+    if errori:
+        corpo += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
+            "; ".join("%s (%s)" % (n, str(m)[:200]) for n, m in errori))
+    with open(percorso, "w", encoding="utf-8") as fh:
+        fh.write(guscio("Energia: PUN luce", "Dato giornaliero.", corpo, NOTA_ENERGIA, "energia", "../"))
+    dati = []
+    if scheda_p:
+        dati.append({"nome": scheda_p["nome"], "unita": scheda_p["unita"],
+                     "ultimo": {"data": scheda_p["ultimo"][0], "kwh": scheda_p["ultimo"][1], "mwh": scheda_p["ultimo"][2]},
+                     "ultimi_giorni": [{"data": d, "kwh": k, "mwh": w, "delta_mwh": x} for d, k, w, x in scheda_p["righe"]],
+                     "media_7_giorni_kwh": scheda_p["media7"], "media_mese_kwh": scheda_p["media_mese"],
+                     "fonte": "ComparaSemplice.it (media giornaliera GME)"})
+    with open(os.path.join(cartella, "dati.json"), "w", encoding="utf-8") as fh:
+        json.dump({"non_disponibili": [n for n, _ in errori], "psv": "non mostrato: nessuna fonte automatica affidabile",
+                   "indici": dati}, fh, ensure_ascii=False, indent=2)
     print("Scritto", percorso)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join("docs", "index.html"), help="pagina delle borse")
+    ap.add_argument("--azioni-out", default=None, help="pagina delle azioni (default: azioni/index.html accanto a --out)")
     ap.add_argument("--etf-out", default=None, help="pagina degli ETF (default: etf/index.html accanto a --out)")
-    ap.add_argument("--energia-out", default=None,
-                    help="pagina energia (default: energia/index.html accanto a --out)")
+    ap.add_argument("--energia-out", default=None, help="pagina energia (default: energia/index.html accanto a --out)")
     a = ap.parse_args()
-    energia_out = a.energia_out or os.path.join(os.path.dirname(os.path.abspath(a.out)), "energia", "index.html")
-    etf_out = a.etf_out or os.path.join(os.path.dirname(os.path.abspath(a.out)), "etf", "index.html")
+    base = os.path.dirname(os.path.abspath(a.out))
+    azioni_out = a.azioni_out or os.path.join(base, "azioni", "index.html")
+    etf_out = a.etf_out or os.path.join(base, "etf", "index.html")
+    energia_out = a.energia_out or os.path.join(base, "energia", "index.html")
 
     ctx, attive, mancanti = prepara_fonti()
     info = {"attive": [n for n, _ in attive], "mancanti": mancanti}
@@ -1155,25 +1038,40 @@ def main():
 
     print("=== Borse e materie prime ===")
     risultati, errori = raccogli(INDICI, ctx, attive)
+    print("=== Azioni ===")
+    risultati_az, errori_az = raccogli(AZIONI, ctx, attive)
     print("=== ETF ===")
     risultati_etf, errori_etf = raccogli(ETF, ctx, attive)
-    print("=== Energia (PUN e PSV) ===")
-    schede_en, errori_en = raccogli_energia()
+    print("=== Euribor 3 mesi ===")
+    scheda_eur, errore_eur = raccogli_euribor()
+    print("=== PUN ===")
+    scheda_p, errore_pun = raccogli_pun()
 
-    # Una pagina senza dati non sovrascrive la precedente; si esce con errore solo se mancano entrambe.
-    if risultati:
-        scrivi_pagina(a.out, risultati, errori, info, PAGINA_BORSE)
+    # Una pagina senza dati non sovrascrive la precedente; si esce con errore solo se manca tutto.
+    scritte = 0
+    if errore_eur:
+        errori = errori + [errore_eur]
+    if risultati or scheda_eur:
+        # se mancano le borse ma c'e' l'Euribor, la pagina esce comunque con la sola scheda dell'Euribor
+        scrivi_pagina(a.out, risultati, errori, info, "borse",
+                      extra_html=scheda_tasso(scheda_eur) if scheda_eur else "",
+                      extra_json={"tassi": [dati_tasso(scheda_eur)]} if scheda_eur else None)
+        scritte += 1
     else:
         print("Nessun dato per le borse: pagina non aggiornata.", file=sys.stderr)
-    if risultati_etf:
-        scrivi_pagina(etf_out, risultati_etf, errori_etf, info, PAGINA_ETF)
-    else:
-        print("Nessun dato per gli ETF: pagina non aggiornata.", file=sys.stderr)
-    if schede_en:
-        scrivi_energia(energia_out, schede_en, errori_en)
+    for nome, ris, err, out, chiave in (("azioni", risultati_az, errori_az, azioni_out, "azioni"),
+                                        ("ETF", risultati_etf, errori_etf, etf_out, "etf")):
+        if ris:
+            scrivi_pagina(out, ris, err, info, chiave)
+            scritte += 1
+        else:
+            print("Nessun dato per %s: pagina non aggiornata." % nome, file=sys.stderr)
+    if scheda_p:
+        scrivi_energia(energia_out, scheda_p, [])
+        scritte += 1
     else:
         print("Nessun dato per l'energia: pagina non aggiornata.", file=sys.stderr)
-    if not risultati and not risultati_etf and not schede_en:
+    if not scritte:
         sys.exit(1)
 
 
