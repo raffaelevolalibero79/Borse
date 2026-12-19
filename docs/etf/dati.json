@@ -411,20 +411,20 @@
     },
     {
       "indice": "iShares MSCI World Small Cap (IUSN)",
-      "data": "2026-12-17",
+      "data": "2026-12-18",
       "da_quotazione": false,
-      "inizio_anno": 7.770999908447266,
-      "massimo_anno": 9.331000328063965,
-      "attuale": 9.144000053405762,
-      "massimo_storico": 9.331000328063965,
-      "data_massimo_storico": "2026-08-17",
+      "inizio_anno": 7.78000020980835,
+      "massimo_anno": 9.357000350952148,
+      "attuale": 9.274,
+      "massimo_storico": 9.357000350952148,
+      "data_massimo_storico": "2026-12-04",
       "serie_completa": true,
-      "giorno_precedente": 8.986000061035156,
-      "data_giorno_precedente": "2026-12-16",
-      "da_giorno_precedente_pct": 1.76,
-      "da_inizio_anno_pct": 17.67,
-      "dal_massimo_anno_pct": -2.0,
-      "dal_massimo_storico_pct": -2.0,
+      "giorno_precedente": 9.140000343322754,
+      "data_giorno_precedente": "2026-12-17",
+      "da_giorno_precedente_pct": 1.47,
+      "da_inizio_anno_pct": 19.2,
+      "dal_massimo_anno_pct": -0.89,
+      "dal_massimo_storico_pct": -0.89,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -437,31 +437,31 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 9.144000053405762
+            "valore": 9.274
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 8.986000061035156
+            "valore": 9.140000343322754
           }
         ],
         "inizio anno": [
           {
             "fonte": "Yahoo",
-            "valore": 7.770999908447266
+            "valore": 7.78000020980835
           }
         ],
         "massimo annuale": [
           {
             "fonte": "Yahoo",
-            "valore": 9.331000328063965
+            "valore": 9.357000350952148
           }
         ],
         "massimo storico": [
           {
             "fonte": "Yahoo",
-            "valore": 9.331000328063965
+            "valore": 9.357000350952148
           }
         ]
       }
