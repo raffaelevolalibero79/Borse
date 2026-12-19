@@ -980,7 +980,8 @@ def pagina_energia(schede, errori):
     ora = adesso_italia().strftime("%d/%m/%Y %H:%M")
     avvisi = ""
     if errori:
-        avvisi += '<p class="n">Non disponibili oggi: %s.</p>' % esc(", ".join(n for n, _ in errori))
+        avvisi += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
+            "; ".join("%s (%s)" % (nome, str(motivo)[:200]) for nome, motivo in errori))
     avvisi += ('<p class="n">PUN: medie mensili dei dati GME, riportate da Segugio.it; i valori in €/kWh sono la tabella '
                'in €/MWh divisa per 1000 (piu\' precisa di quella in €/kWh, che ha solo 3 decimali). '
                'PSV: inizio anno e massimi sono medie mensili, l\'attuale e\' il valore del giorno. '
