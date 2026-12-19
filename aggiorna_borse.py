@@ -652,8 +652,22 @@ def leggi_psv(testo):
     smc = {}
     for m, a, v in re.findall(r"PSV " + _RE_MESI + r" (\d{4}) (\d,\d{3})(?!\d)", testo):
         smc[(int(a), mese_da_nome(m))] = num_it(v)
-    oggi = re.search(r"prezzo del PSV oggi (\d{1,2} \w+ \d{4}) \S+ (\d,\d{3,5}) ?€/Smc", testo)
-    return smc, ((oggi.group(1), num_it(oggi.group(2))) if oggi else None)
+    oggi = re.search(r"prezzo del PSV oggi (\d{1,2}) (\w+) (\d{4}) \S+ (\d,\d{3,5}) ?€/Smc", testo)
+    if oggi and oggi.group(2).lower() in MESI_IT:
+        iso = "%s-%02d-%02d" % (oggi.group(3), mese_da_nome(oggi.group(2)), int(oggi.group(1)))
+        return smc, (iso, num_it(oggi.group(4)))
+    return smc, None
+
+
+URL_PSV_INDICE = "https://tariffe.segugio.it/indice-psv-gas/"
+
+
+def leggi_psv_giornaliero(testo):
+    """Tabella 'Giorno / Media PSV / Variazione' della pagina indice: {'2026-12-18': 0.78512, ...}."""
+    serie = {}
+    for g, m, a, v in re.findall(r"(\d{2})/(\d{2})/(\d{4}) (\d,\d{5}) ?€/Smc", testo):
+        serie["%s-%s-%s" % (a, m, g)] = num_it(v)
+    return serie
 
 
 def controlla_serie(nome, serie, minimo, vmin, vmax):
@@ -695,9 +709,27 @@ def costruisci_scheda_energia(nome, unita, dec, serie, oggi_anno_mese, note_extr
         tipo="mensile", nome=nome, unita=unita, dec=dec, inizio=complete[base], k_inizio=base,
         massimo=dell_anno[k_max_anno], k_massimo=k_max_anno,
         storico=complete[k_max], k_storico=k_max, primo=min(complete),
-        attuale=complete[ultimo], k_attuale=ultimo,
+        attuale=complete[ultimo], k_attuale=ultimo, mensile_attuale=complete[ultimo], anno=anno,
         precedente=complete.get(prec), k_precedente=prec, note=note_extra,
+        etich_attuale=etichetta_mese(ultimo), etich_precedente=etichetta_mese(prec),
+        riga_attuale="Media mensile: ultimo mese completo, %s %d" % (MESI_IT[ultimo[1] - 1], ultimo[0]),
+        data_attuale=None,
     )
+
+
+def passa_a_valore_giornaliero(r, data_iso, valore, prec=None):
+    """L'attuale diventa il valore del giorno; inizio anno e massimi restano medie mensili."""
+    r["data_attuale"] = data_iso
+    r["dec_attuale"] = 5          # il valore del giorno ha 5 decimali, le medie mensili 3
+    r["attuale"] = valore
+    r["etich_attuale"] = data_it(data_iso)
+    r["riga_attuale"] = "Valore giornaliero del %s. Inizio anno e massimi sono medie mensili." % data_it(data_iso, True)
+    if prec:
+        r["precedente"] = prec[1]
+        r["etich_precedente"] = data_it(prec[0])
+    else:
+        r["precedente"] = r["mensile_attuale"]
+        r["etich_precedente"] = "%s (media mensile)" % etichetta_mese(r["k_attuale"])
 
 
 def etichetta_mese(k, con_anno=True):
@@ -711,26 +743,26 @@ def scheda_energia(r):
     colore = "#257de0" if ytd >= 0 else "#ec4647"
     scala = max(inizio, massimo, attuale, storico)
 
-    def riga(etichetta, valore, col):
+    def riga(etichetta, valore, col, d=dec):
         return ('<div class="r"><span class="l">%s</span>'
                 '<span class="b"><i style="width:%.1f%%;background:%s"></i></span>'
-                '<span class="v">%s</span></div>' % (esc(etichetta), valore / scala * 100, col, f_num(valore, dec)))
+                '<span class="v">%s</span></div>' % (esc(etichetta), valore / scala * 100, col, f_num(valore, d)))
 
     righe = (
         riga(etichetta_mese(r["k_inizio"]), inizio, "#9c9c9c"),
-        riga("Max " + str(r["k_attuale"][0]), massimo, "#c2c2c2"),
+        riga("Max " + str(r["anno"]), massimo, "#c2c2c2"),
         riga("Max periodo", storico, "#b8a4f0"),
-        riga(etichetta_mese(r["k_attuale"]), attuale, colore),
+        riga(r["etich_attuale"], attuale, colore, r.get("dec_attuale", dec)),
     )
     testi = []
     if r.get("precedente"):
-        testi.append("Rispetto a %s: <b>%s</b>" % (esc(etichetta_mese(r["k_precedente"])),
+        testi.append("Rispetto a %s: <b>%s</b>" % (esc(r["etich_precedente"]),
                                                   f_pct((attuale / r["precedente"] - 1) * 100)))
-    testi.append("Dal massimo del %d (%s): <b>%s</b>" % (r["k_attuale"][0], esc(etichetta_mese(r["k_massimo"])),
+    testi.append("Dal massimo del %d (%s): <b>%s</b>" % (r["anno"], esc(etichetta_mese(r["k_massimo"])),
                                                        f_pct((attuale / massimo - 1) * 100)))
     testi.append("Dal massimo del periodo (%s): <b>%s</b>" % (esc(etichetta_mese(r["k_storico"])),
                                                              f_pct((attuale / storico - 1) * 100)))
-    testi.append("Media mensile: ultimo mese completo, %s %d" % (MESI_IT[r["k_attuale"][1] - 1], r["k_attuale"][0]))
+    testi.append(r["riga_attuale"])
     testi.extend(esc(n) for n in r["note"])
     return ('<section class="c"><div class="t"><span>%s <small>%s</small></span><b style="color:%s">%s</b></div>'
             '%s%s</section>' % (
@@ -750,24 +782,27 @@ def raccogli_energia():
         controlla_serie("PUN", mwh, 24, 20, 1500)
         note = []
         parziale = mwh.get(anno_mese)
+        mese_nome = MESI_IT[anno_mese[1] - 1].capitalize()
         if parziale is not None and oggi_kwh is not None:
             if abs(parziale / 1000 - oggi_kwh) > 0.0011:
-                note.append("%s parziale%s: la pagina riporta due valori diversi, %s \u20ac/MWh nella tabella e %s "
-                            "\u20ac/kWh nel testo. Non li uso."
-                            % (MESI_IT[anno_mese[1] - 1].capitalize(), (" (al %s)" % agg) if agg else "",
-                               f_num(parziale, 2), f_num(oggi_kwh, 5)))
+                note.append("%s parziale%s: la pagina riporta due valori diversi, %s €/kWh (%s €/MWh) nella "
+                            "tabella e %s €/kWh nel testo. Non li uso."
+                            % (mese_nome, (" (al %s)" % agg) if agg else "",
+                               f_num(parziale / 1000, 5), f_num(parziale, 2), f_num(oggi_kwh, 5)))
             else:
-                note.append("%s parziale%s: %s \u20ac/MWh (non entra nei calcoli)."
-                            % (MESI_IT[anno_mese[1] - 1].capitalize(), (" (al %s)" % agg) if agg else "",
-                               f_num(parziale, 2)))
+                note.append("%s parziale%s: %s €/kWh (non entra nei calcoli)."
+                            % (mese_nome, (" (al %s)" % agg) if agg else "", f_num(parziale / 1000, 5)))
 
         def controllo_pun(k):
             if k in kwh and abs(mwh[k] / 1000 - kwh[k]) > 0.0011:
-                return "per %s la pagina riporta valori diversi (%s \u20ac/MWh e %s \u20ac/kWh)" % (
+                return "per %s la pagina riporta valori diversi (%s €/MWh e %s €/kWh)" % (
                     etichetta_mese(k), f_num(mwh[k], 2), f_num(kwh[k], 3))
             return None
 
-        schede.append(costruisci_scheda_energia("PUN Index GME (luce)", "\u20ac/MWh", 2, mwh, anno_mese, note, controllo_pun))
+        # €/kWh = €/MWh / 1000: la tabella in €/MWh ha 2 decimali, quella in €/kWh solo 3
+        serie_kwh = {k: v / 1000 for k, v in mwh.items()}
+        schede.append(costruisci_scheda_energia("PUN Index GME (luce)", "€/kWh", 5, serie_kwh, anno_mese, note,
+                                                controllo_pun))
     except (ErroreEnergia, RuntimeError) as e:
         errori.append(("PUN", str(e)))
         print("ERRORE PUN -", e, file=sys.stderr)
@@ -777,10 +812,36 @@ def raccogli_energia():
         smc, oggi = leggi_psv(testo)
         controlla_serie("PSV", smc, 24, 0.05, 6)
         note = []
-        if oggi:
-            note.append("Valore indicato dalla pagina per oggi (%s): %s \u20ac/Smc. Non specifica se sia "
-                        "giornaliero o la media del mese: non lo uso." % (oggi[0], f_num(oggi[1], 5)))
-        schede.append(costruisci_scheda_energia("PSV gas", "\u20ac/Smc", 3, smc, anno_mese, note))
+        r = costruisci_scheda_energia("PSV gas", "€/Smc", 3, smc, anno_mese, note)
+        try:
+            giorn = leggi_psv_giornaliero(testo_pagina(scarica_testo([URL_PSV_INDICE])))
+        except RuntimeError as e:
+            print("AVVISO PSV - tabella giornaliera non disponibile:", e, file=sys.stderr)
+            giorn = {}
+        oggi_iso = ora.strftime("%Y-%m-%d")
+
+        def recente(d):
+            return 0 <= (datetime.strptime(oggi_iso, "%Y-%m-%d") - datetime.strptime(d, "%Y-%m-%d")).days <= 7
+
+        scelto = None
+        if oggi and recente(oggi[0]):
+            scelto = oggi
+        elif giorn and recente(max(giorn)):
+            scelto = (max(giorn), giorn[max(giorn)])
+        if scelto:
+            d, v = scelto
+            if not (0.05 <= v <= 6):
+                raise ErroreEnergia("PSV: valore giornaliero fuori scala (%s)" % v)
+            if d in giorn and abs(giorn[d] - v) > 0.00002:
+                raise ErroreEnergia("PSV: per il %s la pagina riporta %s e la tabella giornaliera %s" % (
+                    data_it(d, True), f_num(v, 5), f_num(giorn[d], 5)))
+            prec_d = max((x for x in giorn if x < d), default=None)
+            passa_a_valore_giornaliero(r, d, v, (prec_d, giorn[prec_d]) if prec_d else None)
+            if d in giorn:
+                note.append("Valore del giorno confermato dalla tabella giornaliera.")
+        else:
+            note.append("Nessun valore giornaliero recente sulla pagina: uso l'ultimo mese completo.")
+        schede.append(r)
     except (ErroreEnergia, RuntimeError) as e:
         errori.append(("PSV", str(e)))
         print("ERRORE PSV -", e, file=sys.stderr)
@@ -920,19 +981,21 @@ def pagina_energia(schede, errori):
     avvisi = ""
     if errori:
         avvisi += '<p class="n">Non disponibili oggi: %s.</p>' % esc(", ".join(n for n, _ in errori))
-    avvisi += ('<p class="n">Fonte: pagine PUN e PSV di Segugio.it, che riportano le medie mensili dei dati del GME. '
-               'Inizio anno = media di dicembre dell\'anno prima. Il mese in corso e\' parziale e non e\' '
-               'usato. Serie disponibile da agosto 2022: il massimo e\' quello del periodo. Un controllo '
-               'confronta i valori mostrati con la seconda tabella della pagina (\u20ac/kWh) e, se non '
-               'coincidono, la scheda non compare. Euribor 3 mesi: serie giornaliera della Banca di Finlandia (dati EMMI, '
-               'pubblicati con un giorno di ritardo), confrontata con euribor-rates.eu. Dati EMMI: solo uso '
-               'personale e informativo. Solo a scopo informativo.</p>')
+    avvisi += ('<p class="n">PUN: medie mensili dei dati GME, riportate da Segugio.it; i valori in €/kWh sono la tabella '
+               'in €/MWh divisa per 1000 (piu\' precisa di quella in €/kWh, che ha solo 3 decimali). '
+               'PSV: inizio anno e massimi sono medie mensili, l\'attuale e\' il valore del giorno. '
+               'Inizio anno = dicembre dell\'anno prima. Il mese in corso e\' parziale e non e\' usato. Serie '
+               'mensile da agosto 2022: il massimo e\' quello del periodo. Un controllo confronta i valori mostrati '
+               'con la seconda tabella della pagina e, se non coincidono, la scheda non compare. '
+               'Euribor 3 mesi: serie giornaliera della Banca di Finlandia (dati EMMI, pubblicati con un giorno di '
+               'ritardo), confrontata con euribor-rates.eu. Dati EMMI: solo uso personale e informativo. '
+               'Solo a scopo informativo.</p>')
     return (
         '<!doctype html><html lang="it"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Energia e tassi</title><style>%s</style></head><body><main>"
         "<h1>Energia e tassi</h1>"
-        '<p class="sub">Aggiornato il %s (ora italiana). PUN e PSV: medie mensili; Euribor: dato giornaliero. '
+        '<p class="sub">Aggiornato il %s (ora italiana). PUN: media mensile; PSV ed Euribor: dato giornaliero. '
         '<a href="../index.html">Borse</a> \u00b7 <a href="../etf/index.html">ETF</a></p>'
         "%s%s</main></body></html>" % (CSS, ora, "".join(scheda_energia(r) if r["tipo"] == "mensile" else scheda_tasso(r) for r in schede), avvisi)
     )
@@ -951,7 +1014,9 @@ def scrivi_energia(percorso, schede, errori):
                 "inizio_anno": {"mese": "%d-%02d" % r["k_inizio"], "valore": r["inizio"]},
                 "massimo_anno": {"mese": "%d-%02d" % r["k_massimo"], "valore": r["massimo"]},
                 "massimo_periodo": {"mese": "%d-%02d" % r["k_storico"], "valore": r["storico"]},
-                "ultimo_mese_completo": {"mese": "%d-%02d" % r["k_attuale"], "valore": r["attuale"]},
+                "ultimo_mese_completo": {"mese": "%d-%02d" % r["k_attuale"], "valore": r["mensile_attuale"]},
+                "attuale_giornaliero": ({"data": r["data_attuale"], "valore": r["attuale"]}
+                                        if r.get("data_attuale") else None),
                 "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
                 "note": r["note"],
             })
