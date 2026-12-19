@@ -28,27 +28,24 @@ CONFRONTO
 Usa solo la libreria standard di Python.
 
 QUATTRO PAGINE (stesso programma, stesse fonti, stessi controlli)
-  docs/index.html          borse, materie prime ed Euribor 3 mesi   (+ docs/dati.json)
-  docs/azioni/index.html   azioni                                   (+ docs/azioni/dati.json)
-  docs/etf/index.html      ETF                                      (+ docs/etf/dati.json)
-  docs/energia/index.html  PUN luce                                 (+ docs/energia/dati.json)
+  docs/index.html           indici di borsa                          (+ docs/dati.json)
+  docs/azioni/index.html    azioni                                   (+ docs/azioni/dati.json)
+  docs/etf/index.html       ETF                                      (+ docs/etf/dati.json)
+  docs/materie/index.html   materie prime ed Euribor 3 mesi          (+ docs/materie/dati.json)
   In alto ogni pagina ha le schede per passare dall'una all'altra.
   Gli ETF europei hanno in pratica solo Yahoo come fonte con storico: il confronto tra fonti
   resta, ma di solito si ferma a "una sola fonte".
 
 EURIBOR 3 MESI: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
   ritardo), confrontata con euribor-rates.eu sui giorni in comune.
-PUN: ultimo valore giornaliero (media GME) letto dagli articoli quotidiani di ComparaSemplice.it,
-  con controlli di coerenza tra i numeri. Nessun inizio anno o massimo: la fonte non li pubblica.
-PSV: nessuna fonte affidabile accessibile (Segugio blocca le richieste automatiche, ComparaSemplice
-  lo ricava dal TTF): non e' mostrato.
+Prezzi di luce (PUN) e gas (PSV): non inclusi, perche' non ho trovato fonti automatiche affidabili.
 Se una pagina cambia struttura o i numeri non tornano tra loro, la scheda non compare (niente valori
 di ripiego).
 
 Uso:
   python aggiorna_borse.py                      scrive tutte le pagine dentro la cartella docs
   python aggiorna_borse.py --out pagina.html    sceglie il file delle borse (le altre vanno nelle cartelle accanto)
-  python aggiorna_borse.py --azioni-out a.html --etf-out e.html --energia-out n.html
+  python aggiorna_borse.py --azioni-out a.html --etf-out e.html --materie-out m.html
 """
 import argparse
 import csv
@@ -82,6 +79,9 @@ INDICI = [
     dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", stooq="^shc", fmp="000001.SS", cnbc=".SSEC"),
     dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", stooq=None, fmp="^NSEI", cnbc=None),
     dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", stooq=None, fmp=None, cnbc=None, moex="IMOEX"),
+]
+
+MATERIE = [
     dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
     dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
     dict(nome="Petrolio Brent", yahoo="BZ=F", stooq="cb.f", fmp=None, cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
@@ -607,7 +607,7 @@ def scheda(r):
     )
 
 
-# --------------------------------------------------------------------------- energia (PUN e PSV)
+# --------------------------------------------------------------------------- euribor (aiuti)
 
 MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
 
@@ -770,7 +770,7 @@ a{color:#257de0}
 
 
 
-# --------------------------------------------------------------------------- euribor e PUN (raccolta)
+# --------------------------------------------------------------------------- euribor (raccolta)
 
 def raccogli_euribor():
     """Ritorna (scheda, errore): una delle due e' None."""
@@ -788,100 +788,10 @@ def raccogli_euribor():
         return None, ("Euribor 3 mesi", str(e))
 
 
-URL_PUN_ARTICOLO = "https://www.comparasemplice.it/informazioni/news/pun-aggiornamento-del-%s"
-
-
-def leggi_pun_articolo(testo):
-    """Dal testo dell'articolo giornaliero: valori e tabella 'Ultimi 7 giorni' (tutti in euro/kWh e euro/MWh)."""
-    m = re.search(r"PUN di ieri \((\d{2})/(\d{2})/(\d{4})\)\s*:?\s*(\d\.\d{5}) ?€/kWh", testo)
-    if not m:
-        raise ErroreEnergia("PUN: non trovo il valore del giorno nell'articolo")
-    data = "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
-    kwh = float(m.group(4))
-    mwh = re.search(r"€/kWh \(\s*(\d+\.\d{2}) ?€/MWh", testo[m.start():m.start() + 200])
-    righe = []
-    for g, mm, a, k, w, d in re.findall(r"(\d{2})/(\d{2})/(\d{4}) (\d\.\d{5}) (\d+\.\d{2}) ([+-]\d+\.\d{2})", testo):
-        righe.append(("%s-%s-%s" % (a, mm, g), float(k), float(w), float(d)))
-    mtd = re.search(r"Media MTD \(\d{4}-\d{2}\):\s*(\d\.\d{5}) ?€/kWh", testo)
-    m7 = re.search(r"Media 7 giorni[^:]*:\s*(\d\.\d{5}) ?€/kWh", testo)
-    return dict(data=data, kwh=kwh, mwh=float(mwh.group(1)) if mwh else None, righe=righe,
-                media_mese=float(mtd.group(1)) if mtd else None, media7=float(m7.group(1)) if m7 else None)
-
-
-def costruisci_scheda_pun(a):
-    righe = a["righe"]
-    if len(righe) < 5:
-        raise ErroreEnergia("PUN: la tabella degli ultimi giorni ha solo %d righe" % len(righe))
-    date_r = [r[0] for r in righe]
-    if date_r != sorted(date_r) or len(set(date_r)) != len(date_r):
-        raise ErroreEnergia("PUN: date della tabella non in ordine")
-    ultimo = righe[-1]
-    if ultimo[0] != a["data"] or abs(ultimo[1] - a["kwh"]) > 0.000015:
-        raise ErroreEnergia("PUN: il valore del giorno non coincide con l'ultima riga della tabella")
-    if a["mwh"] is not None and abs(a["mwh"] - a["kwh"] * 1000) > 0.011:
-        raise ErroreEnergia("PUN: €/MWh e €/kWh dell'articolo non coincidono")
-    for d, k, w, delta in righe:
-        if not (5 <= w <= 1500) or abs(k * 1000 - w) > 0.011:
-            raise ErroreEnergia("PUN: valore fuori scala o incoerente il %s" % data_it(d, True))
-    for prec, cur in zip(righe, righe[1:]):      # la variazione scritta deve essere la differenza dei due valori
-        if abs((cur[2] - prec[2]) - cur[3]) > 0.021:
-            raise ErroreEnergia("PUN: la variazione del %s non e' coerente con i valori" % data_it(cur[0], True))
-    return dict(tipo="pun", nome="PUN luce", unita="€/kWh", dec=5, righe=righe, ultimo=ultimo,
-                precedente=righe[-2], media_mese=a["media_mese"], media7=a["media7"])
-
-
-def raccogli_pun():
-    """Prova gli articoli di ieri e dei quattro giorni prima. Ritorna (scheda, errore)."""
-    oggi = adesso_italia().date()
-    ultimo_errore = "nessun articolo trovato negli ultimi 5 giorni"
-    for k in range(1, 6):
-        d = oggi - timedelta(days=k)
-        url = URL_PUN_ARTICOLO % d.strftime("%d-%m-%Y")
-        try:
-            testo = testo_pagina(scarica_testo([url]))
-        except RuntimeError as e:
-            ultimo_errore = str(e)
-            if "403" in ultimo_errore:      # bloccati: inutile provare gli altri giorni
-                break
-            continue
-        try:
-            art = leggi_pun_articolo(testo)
-            if art["data"] != d.isoformat():
-                raise ErroreEnergia("PUN: l'articolo di %s parla del %s" % (d.strftime("%d/%m/%Y"), data_it(art["data"], True)))
-            return costruisci_scheda_pun(art), None
-        except ErroreEnergia as e:
-            ultimo_errore = str(e)
-            break                           # l'articolo c'e' ma non torna: non ripiego su giorni piu' vecchi
-    print("ERRORE PUN -", ultimo_errore, file=sys.stderr)
-    return None, ("PUN", ultimo_errore)
-
-
-def scheda_pun(r):
-    righe = r["righe"][-7:]
-    scala = max(x[1] for x in righe)
-    ult, prec = r["ultimo"], r["precedente"]
-    var = (ult[1] / prec[1] - 1) * 100
-    colore = "#257de0" if var >= 0 else "#ec4647"
-    barre = []
-    for d, k, w, delta in righe:
-        col = colore if d == ult[0] else "#9c9c9c"
-        barre.append('<div class="r"><span class="l">%s</span><span class="b"><i style="width:%.1f%%;background:%s">'
-                     '</i></span><span class="v">%s</span></div>' % (data_it(d), k / scala * 100, col, f_num(k, 5)))
-    testi = ["Rispetto al %s: <b>%s</b>" % (data_it(prec[0]), f_pct(var))]
-    if r.get("media7"):
-        testi.append("Media degli ultimi 7 giorni: <b>%s</b> \u20ac/kWh" % f_num(r["media7"], 5))
-    if r.get("media_mese"):
-        testi.append("Media del mese finora: <b>%s</b> \u20ac/kWh" % f_num(r["media_mese"], 5))
-    testi.append("Dati al %s. Media giornaliera del GME (%s \u20ac/MWh)." % (data_it(ult[0], True), f_num(ult[2], 2)))
-    return ('<section class="c"><div class="t"><span>%s <small>%s</small></span><b style="color:%s">%s</b></div>%s%s</section>'
-            % (esc(r["nome"]), esc(r["unita"]), colore, f_pct(var), "".join(barre),
-               "".join('<div class="s">%s</div>' % t for t in testi)))
-
-
 # --------------------------------------------------------------------------- pagine
 
 TABS = [("borse", "Borse", "index.html"), ("azioni", "Azioni", "azioni/index.html"),
-        ("etf", "ETF", "etf/index.html"), ("energia", "Energia", "energia/index.html")]
+        ("etf", "ETF", "etf/index.html"), ("materie", "Materie prime", "materie/index.html")]
 
 CSS_TABS = """
 .tabs{display:flex;overflow-x:auto;white-space:nowrap;background:var(--card);border-bottom:.5px solid var(--line);
@@ -916,22 +826,16 @@ NOTA_COMUNE = ("Inizio anno = ultima chiusura dell'anno precedente. Massimo annu
                "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
                "(dove la serie e' piu' corta si parla di massimo del periodo). Durante la seduta il prezzo attuale "
                "e' l'ultimo disponibile, non ancora la chiusura. ")
-NOTA_BORSE = (NOTA_COMUNE + "Oro, argento e Brent sono contratti futures a scadenza piu' vicina. Variazioni sul prezzo, "
-              "senza dividendi. Euribor 3 mesi: serie giornaliera della Banca di Finlandia (dati EMMI, pubblicati con "
-              "un giorno di ritardo), confrontata con euribor-rates.eu; variazioni in punti percentuali; dati EMMI: "
-              "solo uso personale e informativo. Solo a scopo informativo.")
+NOTA_BORSE = (NOTA_COMUNE + "Variazioni sul prezzo, senza dividendi. Solo a scopo informativo.")
+NOTA_MATERIE = (NOTA_COMUNE + "Oro, argento e Brent sono contratti futures a scadenza piu' vicina. Euribor 3 mesi: serie "
+                "giornaliera della Banca di Finlandia (dati EMMI, pubblicati con un giorno di ritardo), confrontata con "
+                "euribor-rates.eu; variazioni in punti percentuali; dati EMMI: solo uso personale e informativo. "
+                "Solo a scopo informativo.")
 NOTA_AZIONI = (NOTA_COMUNE + "Per le societa' quotate da meno di un anno la variazione parte dalla chiusura del primo "
                "giorno di quotazione. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo.")
 NOTA_ETF = (NOTA_COMUNE + "Prezzi di borsa nella valuta di quotazione, sulla borsa indicata dal simbolo. Variazioni sul "
             "prezzo: negli ETF a distribuzione non comprendono i proventi incassati, in quelli ad accumulazione sono "
             "gia' nel prezzo. Solo a scopo informativo.")
-NOTA_ENERGIA = ("PUN: media giornaliera dei prezzi del GME, riportata dagli articoli quotidiani di ComparaSemplice.it; "
-                "i valori in \u20ac/kWh sono quelli dell'articolo (\u20ac/MWh divisi per 1000). Il PUN di un giorno "
-                "esce il giorno dopo. Un controllo verifica che valori, tabella e variazioni dell'articolo tornino "
-                "tra loro. La fonte non pubblica inizio anno e massimi, quindi non ci sono. PSV: non mostrato, "
-                "perche' non ho trovato una fonte automatica affidabile (Segugio.it blocca le richieste "
-                "automatiche; ComparaSemplice lo ricava dal TTF). Solo a scopo informativo.")
-
 PAGINE = dict(
     borse=dict(titolo="Borse e materie prime da inizio anno", nota=NOTA_BORSE, prefisso="",
                sotto="Ordinati dalla performance migliore alla peggiore."),
@@ -939,6 +843,8 @@ PAGINE = dict(
                 sotto="Ordinate dalla performance migliore alla peggiore."),
     etf=dict(titolo="ETF da inizio anno", nota=NOTA_ETF, prefisso="../",
              sotto="Ordinati dalla performance migliore alla peggiore."),
+    materie=dict(titolo="Materie prime ed Euribor", nota=NOTA_MATERIE, prefisso="../",
+                 sotto="Materie prime ordinate dalla performance migliore alla peggiore; Euribor in fondo."),
 )
 
 
@@ -996,39 +902,18 @@ def scrivi_pagina(percorso, risultati, errori, info, chiave, extra_html="", extr
     print("Scritto", percorso)
 
 
-def scrivi_energia(percorso, scheda_p, errori):
-    cartella = os.path.dirname(os.path.abspath(percorso))
-    os.makedirs(cartella, exist_ok=True)
-    corpo = scheda_pun(scheda_p) if scheda_p else ""
-    if errori:
-        corpo += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
-            "; ".join("%s (%s)" % (n, str(m)[:200]) for n, m in errori))
-    with open(percorso, "w", encoding="utf-8") as fh:
-        fh.write(guscio("Energia: PUN luce", "Dato giornaliero.", corpo, NOTA_ENERGIA, "energia", "../"))
-    dati = []
-    if scheda_p:
-        dati.append({"nome": scheda_p["nome"], "unita": scheda_p["unita"],
-                     "ultimo": {"data": scheda_p["ultimo"][0], "kwh": scheda_p["ultimo"][1], "mwh": scheda_p["ultimo"][2]},
-                     "ultimi_giorni": [{"data": d, "kwh": k, "mwh": w, "delta_mwh": x} for d, k, w, x in scheda_p["righe"]],
-                     "media_7_giorni_kwh": scheda_p["media7"], "media_mese_kwh": scheda_p["media_mese"],
-                     "fonte": "ComparaSemplice.it (media giornaliera GME)"})
-    with open(os.path.join(cartella, "dati.json"), "w", encoding="utf-8") as fh:
-        json.dump({"non_disponibili": [n for n, _ in errori], "psv": "non mostrato: nessuna fonte automatica affidabile",
-                   "indici": dati}, fh, ensure_ascii=False, indent=2)
-    print("Scritto", percorso)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join("docs", "index.html"), help="pagina delle borse")
     ap.add_argument("--azioni-out", default=None, help="pagina delle azioni (default: azioni/index.html accanto a --out)")
     ap.add_argument("--etf-out", default=None, help="pagina degli ETF (default: etf/index.html accanto a --out)")
-    ap.add_argument("--energia-out", default=None, help="pagina energia (default: energia/index.html accanto a --out)")
+    ap.add_argument("--materie-out", default=None,
+                    help="pagina materie prime ed Euribor (default: materie/index.html accanto a --out)")
     a = ap.parse_args()
     base = os.path.dirname(os.path.abspath(a.out))
     azioni_out = a.azioni_out or os.path.join(base, "azioni", "index.html")
     etf_out = a.etf_out or os.path.join(base, "etf", "index.html")
-    energia_out = a.energia_out or os.path.join(base, "energia", "index.html")
+    materie_out = a.materie_out or os.path.join(base, "materie", "index.html")
 
     ctx, attive, mancanti = prepara_fonti()
     info = {"attive": [n for n, _ in attive], "mancanti": mancanti}
@@ -1036,41 +921,33 @@ def main():
     for m in mancanti:
         print("Fonte non attiva:", m, file=sys.stderr)
 
-    print("=== Borse e materie prime ===")
+    print("=== Indici di borsa ===")
     risultati, errori = raccogli(INDICI, ctx, attive)
     print("=== Azioni ===")
     risultati_az, errori_az = raccogli(AZIONI, ctx, attive)
     print("=== ETF ===")
     risultati_etf, errori_etf = raccogli(ETF, ctx, attive)
+    print("=== Materie prime ===")
+    risultati_mat, errori_mat = raccogli(MATERIE, ctx, attive)
     print("=== Euribor 3 mesi ===")
     scheda_eur, errore_eur = raccogli_euribor()
-    print("=== PUN ===")
-    scheda_p, errore_pun = raccogli_pun()
+    if errore_eur:
+        errori_mat = errori_mat + [errore_eur]
 
     # Una pagina senza dati non sovrascrive la precedente; si esce con errore solo se manca tutto.
     scritte = 0
-    if errore_eur:
-        errori = errori + [errore_eur]
-    if risultati or scheda_eur:
-        # se mancano le borse ma c'e' l'Euribor, la pagina esce comunque con la sola scheda dell'Euribor
-        scrivi_pagina(a.out, risultati, errori, info, "borse",
-                      extra_html=scheda_tasso(scheda_eur) if scheda_eur else "",
-                      extra_json={"tassi": [dati_tasso(scheda_eur)]} if scheda_eur else None)
-        scritte += 1
-    else:
-        print("Nessun dato per le borse: pagina non aggiornata.", file=sys.stderr)
-    for nome, ris, err, out, chiave in (("azioni", risultati_az, errori_az, azioni_out, "azioni"),
-                                        ("ETF", risultati_etf, errori_etf, etf_out, "etf")):
-        if ris:
-            scrivi_pagina(out, ris, err, info, chiave)
+    for nome, ris, err, out, chiave, extra_html, extra_json in (
+            ("le borse", risultati, errori, a.out, "borse", "", None),
+            ("le azioni", risultati_az, errori_az, azioni_out, "azioni", "", None),
+            ("gli ETF", risultati_etf, errori_etf, etf_out, "etf", "", None),
+            ("le materie prime", risultati_mat, errori_mat, materie_out, "materie",
+             scheda_tasso(scheda_eur) if scheda_eur else "",
+             {"tassi": [dati_tasso(scheda_eur)]} if scheda_eur else None)):
+        if ris or extra_html:
+            scrivi_pagina(out, ris, err, info, chiave, extra_html, extra_json)
             scritte += 1
         else:
             print("Nessun dato per %s: pagina non aggiornata." % nome, file=sys.stderr)
-    if scheda_p:
-        scrivi_energia(energia_out, scheda_p, [])
-        scritte += 1
-    else:
-        print("Nessun dato per l'energia: pagina non aggiornata.", file=sys.stderr)
     if not scritte:
         sys.exit(1)
 
