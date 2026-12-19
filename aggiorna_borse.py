@@ -77,7 +77,7 @@ INDICI = [
 ]
 
 # ETF. Solo Yahoo (le altre fonti non coprono bene le borse europee): stooq/fmp/cnbc assenti = saltate.
-# yahoo = simbolo Yahoo (.MI Milano, .PA Parigi, .F Francoforte). isin = se manca il simbolo,
+# yahoo = simbolo Yahoo (.MI Milano, .PA Parigi, .DE Xetra, .F Francoforte). isin = se manca il simbolo,
 # Yahoo lo cerca a partire dal codice ISIN.
 ETF = [
     dict(nome="Fineco AM Passive Underlyings 9", isin="IE000D52GPT0", dec=2, unita="EUR"),
@@ -87,7 +87,7 @@ ETF = [
     dict(nome="iShares Core MSCI EM IMI (EIMI)", yahoo="EIMI.MI", dec=2, unita="EUR"),
     dict(nome="Amundi Stoxx Europe 600 (MEUD)", yahoo="MEUD.MI", dec=2, unita="EUR"),
     dict(nome="Amundi Euro Govt 25+ anni (MTH)", yahoo="MTH.PA", dec=2, unita="EUR"),
-    dict(nome="iShares MSCI World Small Cap (IUSN)", yahoo="IUSN.F", dec=2, unita="EUR"),
+    dict(nome="iShares MSCI World Small Cap (IUSN)", yahoo="IUSN.DE", dec=2, unita="EUR"),
 ]
 
 TOL_PREZZO = 0.0025   # prezzo attuale e inizio anno
