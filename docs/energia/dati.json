@@ -1,35 +1,62 @@
 {
-  "fonti": "Segugio.it (dati GME); Banca di Finlandia (dati EMMI) ed euribor-rates.eu",
-  "non_disponibili": [
-    "PUN",
-    "PSV"
-  ],
+  "non_disponibili": [],
+  "psv": "non mostrato: nessuna fonte automatica affidabile",
   "indici": [
     {
-      "nome": "Euribor 3 mesi",
-      "unita": "%",
-      "frequenza": "giornaliera (Banca di Finlandia, dati EMMI)",
-      "inizio_anno": {
-        "data": "2025-12-31",
-        "valore": 2.026
-      },
-      "massimo_anno": {
-        "data": "2026-12-16",
-        "valore": 2.951
-      },
-      "massimo_periodo": {
-        "data": "2023-11-16",
-        "valore": 4.002,
-        "serie_dal": "2021-01-01"
-      },
-      "attuale": {
+      "nome": "PUN luce",
+      "unita": "€/kWh",
+      "ultimo": {
         "data": "2026-12-18",
-        "valore": 2.931
+        "kwh": 0.20163,
+        "mwh": 201.63
       },
-      "da_inizio_anno_pp": 0.905,
-      "note": [
-        "Confermato da due fonti (Banca di Finlandia ed euribor-rates.eu) su 10 giorni in comune."
-      ]
+      "ultimi_giorni": [
+        {
+          "data": "2026-12-12",
+          "kwh": 0.21397,
+          "mwh": 213.97,
+          "delta_mwh": -19.77
+        },
+        {
+          "data": "2026-12-13",
+          "kwh": 0.21028,
+          "mwh": 210.28,
+          "delta_mwh": -3.69
+        },
+        {
+          "data": "2026-12-14",
+          "kwh": 0.23478,
+          "mwh": 234.78,
+          "delta_mwh": 24.5
+        },
+        {
+          "data": "2026-12-15",
+          "kwh": 0.22882,
+          "mwh": 228.82,
+          "delta_mwh": -5.96
+        },
+        {
+          "data": "2026-12-16",
+          "kwh": 0.23883,
+          "mwh": 238.83,
+          "delta_mwh": 10.01
+        },
+        {
+          "data": "2026-12-17",
+          "kwh": 0.21951,
+          "mwh": 219.51,
+          "delta_mwh": -19.32
+        },
+        {
+          "data": "2026-12-18",
+          "kwh": 0.20163,
+          "mwh": 201.63,
+          "delta_mwh": -17.88
+        }
+      ],
+      "media_7_giorni_kwh": 0.22112,
+      "media_mese_kwh": 0.20163,
+      "fonte": "ComparaSemplice.it (media giornaliera GME)"
     }
   ]
 }

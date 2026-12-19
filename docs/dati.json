@@ -850,201 +850,6 @@
       }
     },
     {
-      "indice": "Nvidia (azioni)",
-      "data": "2026-12-18",
-      "da_quotazione": false,
-      "inizio_anno": 186.5,
-      "massimo_anno": 239.24000549316406,
-      "attuale": 141.22000122070312,
-      "massimo_storico": 239.24000549316406,
-      "data_massimo_storico": "2026-10-06",
-      "serie_completa": true,
-      "giorno_precedente": 137.77000427246094,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 2.5,
-      "da_inizio_anno_pct": -24.28,
-      "dal_massimo_anno_pct": -40.97,
-      "dal_massimo_storico_pct": -40.97,
-      "verifica": "singola",
-      "fonti": [
-        "Yahoo",
-        "CNBC"
-      ],
-      "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
-        "inizio anno: una sola fonte (Yahoo)",
-        "massimo annuale: una sola fonte (Yahoo)",
-        "massimo storico: una sola fonte (Yahoo)"
-      ],
-      "fonti_senza_dati": [],
-      "dettagli": {
-        "prezzo attuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 141.22000122070312
-          },
-          {
-            "fonte": "CNBC",
-            "valore": 141.22
-          }
-        ],
-        "giorno precedente": [
-          {
-            "fonte": "Yahoo",
-            "valore": 137.77000427246094
-          }
-        ],
-        "inizio anno": [
-          {
-            "fonte": "Yahoo",
-            "valore": 186.5
-          }
-        ],
-        "massimo annuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 239.24000549316406
-          }
-        ],
-        "massimo storico": [
-          {
-            "fonte": "Yahoo",
-            "valore": 239.24000549316406
-          }
-        ]
-      }
-    },
-    {
-      "indice": "Anthropic (azioni)",
-      "data": "2026-12-18",
-      "da_quotazione": true,
-      "inizio_anno": 97.16999816894531,
-      "massimo_anno": 155.07000732421875,
-      "attuale": 155.07000732421875,
-      "massimo_storico": 155.07000732421875,
-      "data_massimo_storico": "2026-12-18",
-      "serie_completa": true,
-      "giorno_precedente": 137.5,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 12.78,
-      "da_inizio_anno_pct": 59.59,
-      "dal_massimo_anno_pct": 0.0,
-      "dal_massimo_storico_pct": 0.0,
-      "verifica": "singola",
-      "fonti": [
-        "Yahoo",
-        "CNBC"
-      ],
-      "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
-        "inizio anno: una sola fonte (Yahoo)",
-        "massimo annuale: una sola fonte (Yahoo)",
-        "massimo storico: una sola fonte (Yahoo)"
-      ],
-      "fonti_senza_dati": [],
-      "dettagli": {
-        "prezzo attuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 155.07000732421875
-          },
-          {
-            "fonte": "CNBC",
-            "valore": 155.07
-          }
-        ],
-        "giorno precedente": [
-          {
-            "fonte": "Yahoo",
-            "valore": 137.5
-          }
-        ],
-        "inizio anno": [
-          {
-            "fonte": "Yahoo",
-            "valore": 97.16999816894531
-          }
-        ],
-        "massimo annuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 155.07000732421875
-          }
-        ],
-        "massimo storico": [
-          {
-            "fonte": "Yahoo",
-            "valore": 155.07000732421875
-          }
-        ]
-      }
-    },
-    {
-      "indice": "SpaceX (azioni)",
-      "data": "2026-12-18",
-      "da_quotazione": true,
-      "inizio_anno": 160.9499969482422,
-      "massimo_anno": 211.38999938964844,
-      "attuale": 154.0,
-      "massimo_storico": 211.38999938964844,
-      "data_massimo_storico": "2026-06-16",
-      "serie_completa": true,
-      "giorno_precedente": 152.41000366210938,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 1.04,
-      "da_inizio_anno_pct": -4.32,
-      "dal_massimo_anno_pct": -27.15,
-      "dal_massimo_storico_pct": -27.15,
-      "verifica": "singola",
-      "fonti": [
-        "Yahoo",
-        "CNBC"
-      ],
-      "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
-        "inizio anno: una sola fonte (Yahoo)",
-        "massimo annuale: una sola fonte (Yahoo)",
-        "massimo storico: una sola fonte (Yahoo)"
-      ],
-      "fonti_senza_dati": [],
-      "dettagli": {
-        "prezzo attuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 154.0
-          },
-          {
-            "fonte": "CNBC",
-            "valore": 154.0
-          }
-        ],
-        "giorno precedente": [
-          {
-            "fonte": "Yahoo",
-            "valore": 152.41000366210938
-          }
-        ],
-        "inizio anno": [
-          {
-            "fonte": "Yahoo",
-            "valore": 160.9499969482422
-          }
-        ],
-        "massimo annuale": [
-          {
-            "fonte": "Yahoo",
-            "valore": 211.38999938964844
-          }
-        ],
-        "massimo storico": [
-          {
-            "fonte": "Yahoo",
-            "valore": 211.38999938964844
-          }
-        ]
-      }
-    },
-    {
       "indice": "Oro",
       "data": "2026-12-19",
       "da_quotazione": false,
@@ -1232,6 +1037,34 @@
           }
         ]
       }
+    }
+  ],
+  "tassi": [
+    {
+      "nome": "Euribor 3 mesi",
+      "unita": "%",
+      "frequenza": "giornaliera (Banca di Finlandia, dati EMMI)",
+      "inizio_anno": {
+        "data": "2025-12-31",
+        "valore": 2.026
+      },
+      "massimo_anno": {
+        "data": "2026-12-16",
+        "valore": 2.951
+      },
+      "massimo_periodo": {
+        "data": "2023-11-16",
+        "valore": 4.002,
+        "serie_dal": "2021-01-01"
+      },
+      "attuale": {
+        "data": "2026-12-18",
+        "valore": 2.931
+      },
+      "da_inizio_anno_pp": 0.905,
+      "note": [
+        "Confermato da due fonti (Banca di Finlandia ed euribor-rates.eu) su 10 giorni in comune."
+      ]
     }
   ]
 }
