@@ -305,10 +305,15 @@ def prepara_fonti():
     else:
         mancanti.append("Stooq (manca STOOQ_APIKEY)")
     ctx["fmp_key"] = os.environ.get("FMP_APIKEY", "").strip()
-    if ctx["fmp_key"]:
-        attive.append(("FMP", fonte_fmp))
-    else:
+    # FMP_ORE (facoltativa) = ore italiane in cui usare FMP, es. "11,18,23": serve a restare dentro
+    # il limite giornaliero di chiamate della chiave gratuita quando si aggiorna ogni ora.
+    ore_fmp = [x.strip() for x in os.environ.get("FMP_ORE", "").split(",") if x.strip()]
+    if not ctx["fmp_key"]:
         mancanti.append("FMP (manca FMP_APIKEY)")
+    elif ore_fmp and str(adesso_italia().hour) not in ore_fmp:
+        mancanti.append("FMP (usata solo alle ore %s)" % ", ".join(ore_fmp))
+    else:
+        attive.append(("FMP", fonte_fmp))
     attive.append(("MOEX", fonte_moex))
     simboli = [v["cnbc"] for v in INDICI if v.get("cnbc")]
     try:
