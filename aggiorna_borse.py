@@ -53,6 +53,7 @@ import math
 import html as htmlmod
 import os
 import re
+import ssl
 import sys
 import time
 from datetime import date, datetime, timezone, timedelta
@@ -119,14 +120,14 @@ class Salta(Exception):
 
 # --------------------------------------------------------------------------- rete
 
-def scarica_testo(urls, tentativi=3):
+def scarica_testo(urls, tentativi=3, contesto=None):
     """Prova gli indirizzi in ordine, con nuovi tentativi. Si ferma subito sugli errori 'definitivi'."""
     ultimo = None
     for t in range(tentativi):
         definitivi = 0
         for url in urls:
             try:
-                with urlopen(Request(url, headers=HEADERS), timeout=25) as r:
+                with urlopen(Request(url, headers=HEADERS), timeout=25, context=contesto) as r:
                     return r.read().decode("utf-8", errors="replace")
             except HTTPError as e:
                 ultimo = e
@@ -134,6 +135,8 @@ def scarica_testo(urls, tentativi=3):
                     definitivi += 1
             except (URLError, TimeoutError, ValueError) as e:
                 ultimo = e
+                if isinstance(getattr(e, "reason", None), ssl.SSLError):   # certificato non valido: inutile riprovare
+                    definitivi += 1
         if definitivi == len(urls):
             break
         if t < tentativi - 1:
@@ -208,7 +211,7 @@ def fonte_yahoo(voce, ctx):
     raise ultimo
 
 
-def _moex_percorso(prefisso, sim, da, a):
+def _moex_percorso(prefisso, sim, da, a, contesto=None):
     """Legge la storia di un indice dal servizio ISS: {data: chiusura}. Se il file ha piu' sessioni
     per lo stesso giorno sceglie la principale (1), poi il giorno intero (3), poi la prima trovata."""
     per_data, inizio = {}, 0
@@ -216,7 +219,8 @@ def _moex_percorso(prefisso, sim, da, a):
         url = ("https://iss.moex.com/iss/history/engines/stock/markets/index/%ssecurities/%s.json"
                "?from=%s&till=%s&start=%d&iss.meta=off&iss.only=history"
                % (prefisso, quote(sim), da, a, inizio))
-        h = json.loads(scarica_testo([url]))["history"]
+        testo = scarica_testo([url], contesto=contesto) if contesto else scarica_testo([url])
+        h = json.loads(testo)["history"]
         righe = h["data"]
         if not righe:
             break
@@ -239,23 +243,34 @@ def _moex_percorso(prefisso, sim, da, a):
 
 
 def fonte_moex(voce, ctx):
-    """Borsa di Mosca, servizio ufficiale ISS (pubblico, senza chiave). Prova piu' percorsi e, se tutti
-    falliscono, dice quale errore ha dato ciascuno."""
+    """Borsa di Mosca, servizio ufficiale ISS (pubblico, senza chiave).
+    Il sito usa un certificato emesso dall'autorita' russa, che i computer di GitHub non riconoscono.
+    Si prova nell'ordine: 1) controllo normale; 2) controllo con il certificato radice russo, se si e' messo
+    il file certs/russian_trusted_root_ca.pem accanto al programma; 3) senza controllo del certificato, e in
+    quel caso la scheda lo dichiara. Sono dati pubblici e nessuna credenziale viene inviata."""
     sim = voce.get("moex")
     if not sim:
         raise Salta()
     oggi = date.today()
     da = date(oggi.year - 1, 12, 1).isoformat()
+    ca = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs", "russian_trusted_root_ca.pem")
+    contesti = [("", None)]
+    if os.path.exists(ca):
+        contesti.append(("", ssl.create_default_context(cafile=ca)))
+    contesti.append(("connessione a MOEX senza verifica del certificato di sicurezza", ssl._create_unverified_context()))
     motivi = []
-    for prefisso in ("", "sessions/1/", "sessions/3/"):
-        try:
-            per_data = _moex_percorso(prefisso, sim, da, oggi.isoformat())
-        except Exception as e:
-            motivi.append("%s: %s" % (prefisso or "base", e))
-            continue
-        if per_data:
-            return {"serie": sorted(per_data.items()), "completo": False}
-        motivi.append("%s: nessun dato" % (prefisso or "base"))
+    for avviso, contesto in contesti:
+        for prefisso in ("", "sessions/1/", "sessions/3/"):
+            try:
+                per_data = _moex_percorso(prefisso, sim, da, oggi.isoformat(), contesto)
+            except Exception as e:
+                motivi.append("%s: %s" % (prefisso or "base", e))
+                if "CERTIFICATE_VERIFY_FAILED" in str(e):
+                    break                      # certificato: si passa al metodo successivo
+                continue
+            if per_data:
+                return {"serie": sorted(per_data.items()), "completo": False, "avvisi": [avviso] if avviso else []}
+            motivi.append("%s: nessun dato" % (prefisso or "base"))
     raise RuntimeError("; ".join(motivi))
 
 
@@ -455,6 +470,10 @@ def elabora(voce, fonti):
     in_disaccordo = [k for k, c in controlli.items() if stato(c) in ("parziale", "discordanti")]
     if in_disaccordo:
         avvisi.append("le fonti non concordano su: %s" % ", ".join(in_disaccordo))
+    for _, r_ in fonti:
+        for a_ in r_.get("avvisi", []):
+            if a_ not in avvisi:
+                avvisi.append(a_)
     giorni_fermo = (adesso_italia().date() - data_rif).days
     if giorni_fermo > 5:
         avvisi.append("ultimo dato di %d giorni fa" % giorni_fermo)
