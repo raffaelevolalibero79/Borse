@@ -12,10 +12,8 @@ Per ogni strumento calcola:
 Nessun dato di esempio, nessun valore inventato: se uno strumento non si riesce a scaricare,
 la pagina lo dichiara tra gli "Non disponibili" e non lo mostra.
 
-FONTI (ognuna facoltativa: il programma usa quelle che rispondono)
+FONTI (nessuna chiave: il programma usa quelle che rispondono)
   Yahoo Finance   serie storica       nessuna chiave
-  Stooq           serie storica       chiave gratuita -> variabile STOOQ_APIKEY
-  FMP             serie 13 mesi       chiave gratuita -> variabile FMP_APIKEY
   MOEX ISS        serie 13 mesi       nessuna chiave (solo indice MOEX, fonte ufficiale)
   CNBC            solo prezzo attuale nessuna chiave
 
@@ -65,35 +63,35 @@ from urllib.request import Request, urlopen
 # Un simbolo None significa "questa fonte non ha lo strumento": la fonte viene saltata senza avvisi.
 # dec = decimali mostrati; unita = unita' di misura; tol = moltiplicatore delle tolleranze.
 INDICI = [
-    dict(nome="S&P 500 (USA)", yahoo="^GSPC", stooq="^spx", fmp="^GSPC", cnbc=".SPX"),
-    dict(nome="Nasdaq Comp. (USA)", yahoo="^IXIC", stooq="^ndq", fmp="^IXIC", cnbc=".IXIC"),
-    dict(nome="Nasdaq 100 (USA)", yahoo="^NDX", stooq="^ndx", fmp="^NDX", cnbc=".NDX"),
-    dict(nome="Dow Jones (USA)", yahoo="^DJI", stooq="^dji", fmp="^DJI", cnbc=".DJI"),
-    dict(nome="FTSE 100 (UK)", yahoo="^FTSE", stooq="^ukx", fmp="^FTSE", cnbc=".FTSE"),
-    dict(nome="DAX (Germania)", yahoo="^GDAXI", stooq="^dax", fmp="^GDAXI", cnbc=".GDAXI"),
-    dict(nome="CAC 40 (Francia)", yahoo="^FCHI", stooq="^cac", fmp="^FCHI", cnbc=".FCHI"),
-    dict(nome="Euro Stoxx 50 (Eurozona)", yahoo="^STOXX50E", stooq="^sx5e", fmp="^STOXX50E", cnbc=".STOXX50E"),
-    dict(nome="FTSE MIB (Italia)", yahoo="FTSEMIB.MI", stooq="^fmib", fmp="FTSEMIB.MI", cnbc=".FTMIB"),
-    dict(nome="Nikkei 225 (Giappone)", yahoo="^N225", stooq="^nkx", fmp="^N225", cnbc=".N225"),
-    dict(nome="Hang Seng (Hong Kong)", yahoo="^HSI", stooq="^hsi", fmp="^HSI", cnbc=".HSI"),
-    dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", stooq="^shc", fmp="000001.SS", cnbc=".SSEC"),
-    dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", stooq=None, fmp="^NSEI", cnbc=None),
-    dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", stooq=None, fmp=None, cnbc=None, moex="IMOEX"),
+    dict(nome="S&P 500 (USA)", yahoo="^GSPC", cnbc=".SPX"),
+    dict(nome="Nasdaq Comp. (USA)", yahoo="^IXIC", cnbc=".IXIC"),
+    dict(nome="Nasdaq 100 (USA)", yahoo="^NDX", cnbc=".NDX"),
+    dict(nome="Dow Jones (USA)", yahoo="^DJI", cnbc=".DJI"),
+    dict(nome="FTSE 100 (UK)", yahoo="^FTSE", cnbc=".FTSE"),
+    dict(nome="DAX (Germania)", yahoo="^GDAXI", cnbc=".GDAXI"),
+    dict(nome="CAC 40 (Francia)", yahoo="^FCHI", cnbc=".FCHI"),
+    dict(nome="Euro Stoxx 50 (Eurozona)", yahoo="^STOXX50E", cnbc=".STOXX50E"),
+    dict(nome="FTSE MIB (Italia)", yahoo="FTSEMIB.MI", cnbc=".FTMIB"),
+    dict(nome="Nikkei 225 (Giappone)", yahoo="^N225", cnbc=".N225"),
+    dict(nome="Hang Seng (Hong Kong)", yahoo="^HSI", cnbc=".HSI"),
+    dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", cnbc=".SSEC"),
+    dict(nome="Nifty 50 (India, NSE)", yahoo="^NSEI", cnbc=None),
+    dict(nome="MOEX (Russia)", yahoo="IMOEX.ME", cnbc=None, moex="IMOEX"),
 ]
 
 MATERIE = [
-    dict(nome="Oro", yahoo="GC=F", stooq="gc.f", fmp=None, cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
-    dict(nome="Argento", yahoo="SI=F", stooq="si.f", fmp=None, cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
-    dict(nome="Petrolio Brent", yahoo="BZ=F", stooq="cb.f", fmp=None, cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
+    dict(nome="Oro", yahoo="GC=F", cnbc="@GC.1", dec=0, unita="USD/oncia", tol=3),
+    dict(nome="Argento", yahoo="SI=F", cnbc="@SI.1", dec=2, unita="USD/oncia", tol=3),
+    dict(nome="Petrolio Brent", yahoo="BZ=F", cnbc="@LCO.1", dec=2, unita="USD/barile", tol=3),
 ]
 
 AZIONI = [
-    dict(nome="Nvidia (azioni)", yahoo="NVDA", stooq="nvda.us", fmp="NVDA", cnbc="NVDA", dec=2, unita="USD"),
-    dict(nome="Anthropic (azioni)", yahoo="ANT", stooq="ant.us", fmp="ANT", cnbc="ANT", dec=2, unita="USD"),
-    dict(nome="SpaceX (azioni)", yahoo="SPCX", stooq="spcx.us", fmp="SPCX", cnbc="SPCX", dec=2, unita="USD"),
+    dict(nome="Nvidia (azioni)", yahoo="NVDA", cnbc="NVDA", dec=2, unita="USD"),
+    dict(nome="Anthropic (azioni)", yahoo="ANT", cnbc="ANT", dec=2, unita="USD"),
+    dict(nome="SpaceX (azioni)", yahoo="SPCX", cnbc="SPCX", dec=2, unita="USD"),
 ]
 
-# ETF. Solo Yahoo (le altre fonti non coprono bene le borse europee): stooq/fmp/cnbc assenti = saltate.
+# ETF. Solo Yahoo (le altre fonti non coprono bene le borse europee): cnbc assente = saltata.
 # yahoo = simbolo Yahoo (.MI Milano, .PA Parigi, .DE Xetra, .F Francoforte). isin = se manca il simbolo,
 # Yahoo lo cerca a partire dal codice ISIN.
 ETF = [
@@ -210,74 +208,55 @@ def fonte_yahoo(voce, ctx):
     raise ultimo
 
 
-def fonte_stooq(voce, ctx):
-    if not voce.get("stooq"):
-        raise Salta()
-    url = "https://stooq.com/q/d/l/?s=%s&i=d&apikey=%s" % (quote(voce["stooq"]), quote(ctx["stooq_key"]))
-    testo = scarica_testo([url])
-    if not testo.lstrip().startswith("Date"):
-        raise RuntimeError("risposta non valida: %s" % testo[:80].replace("\n", " "))
-    serie = []
-    for riga in csv.DictReader(io.StringIO(testo)):
-        try:
-            v = float(riga["Close"])
-            if valore_valido(v):
-                serie.append((datetime.strptime(riga["Date"], "%Y-%m-%d").date(), v))
-        except (ValueError, KeyError, TypeError):
-            continue
-    if not serie:
-        raise RuntimeError("nessun dato")
-    serie.sort()
-    return {"serie": serie, "completo": True}
-
-
-def fonte_fmp(voce, ctx):
-    if not voce.get("fmp"):
-        raise Salta()
-    oggi = date.today()
-    url = (
-        "https://financialmodelingprep.com/stable/historical-price-eod/light?symbol=%s&from=%s&to=%s&apikey=%s"
-        % (quote(voce["fmp"]), date(oggi.year - 1, 12, 1).isoformat(), oggi.isoformat(), quote(ctx["fmp_key"]))
-    )
-    dati = json.loads(scarica_testo([url]))
-    if not isinstance(dati, list) or not dati:
-        raise RuntimeError("risposta non valida")
-    serie = []
-    for r in dati:
-        v = r.get("price", r.get("close"))
-        if valore_valido(v):
-            serie.append((date.fromisoformat(str(r["date"])[:10]), float(v)))
-    if not serie:
-        raise RuntimeError("nessun dato")
-    serie.sort()
-    return {"serie": serie, "completo": False}
+def _moex_percorso(prefisso, sim, da, a):
+    """Legge la storia di un indice dal servizio ISS: {data: chiusura}. Se il file ha piu' sessioni
+    per lo stesso giorno sceglie la principale (1), poi il giorno intero (3), poi la prima trovata."""
+    per_data, inizio = {}, 0
+    while inizio < 5000:
+        url = ("https://iss.moex.com/iss/history/engines/stock/markets/index/%ssecurities/%s.json"
+               "?from=%s&till=%s&start=%d&iss.meta=off&iss.only=history"
+               % (prefisso, quote(sim), da, a, inizio))
+        h = json.loads(scarica_testo([url]))["history"]
+        righe = h["data"]
+        if not righe:
+            break
+        col = h["columns"]
+        i_data, i_chiusura = col.index("TRADEDATE"), col.index("CLOSE")
+        i_sess = col.index("TRADINGSESSION") if "TRADINGSESSION" in col else None
+        for r in righe:
+            if valore_valido(r[i_chiusura]):
+                per_data.setdefault(date.fromisoformat(r[i_data]), {})[str(r[i_sess]) if i_sess is not None else "-"] = float(r[i_chiusura])
+        inizio += len(righe)
+    scelto = {}
+    for d, sessioni in per_data.items():
+        for s_ in ("1", "3", "-"):
+            if s_ in sessioni:
+                scelto[d] = sessioni[s_]
+                break
+        else:
+            scelto[d] = next(iter(sessioni.values()))
+    return scelto
 
 
 def fonte_moex(voce, ctx):
-    """Borsa di Mosca, servizio ufficiale ISS (pubblico, senza chiave)."""
+    """Borsa di Mosca, servizio ufficiale ISS (pubblico, senza chiave). Prova piu' percorsi e, se tutti
+    falliscono, dice quale errore ha dato ciascuno."""
     sim = voce.get("moex")
     if not sim:
         raise Salta()
     oggi = date.today()
     da = date(oggi.year - 1, 12, 1).isoformat()
-    per_data, inizio = {}, 0
-    while inizio < 5000:
-        url = (
-            "https://iss.moex.com/iss/history/engines/stock/markets/index/securities/%s.json"
-            "?from=%s&till=%s&start=%d&iss.meta=off" % (quote(sim), da, oggi.isoformat(), inizio)
-        )
-        h = json.loads(scarica_testo([url]))["history"]
-        righe = h["data"]
-        if not righe:
-            break
-        i_data, i_chiusura = h["columns"].index("TRADEDATE"), h["columns"].index("CLOSE")
-        for r in righe:
-            if valore_valido(r[i_chiusura]):
-                per_data[date.fromisoformat(r[i_data])] = float(r[i_chiusura])
-        inizio += len(righe)
-    if not per_data:
-        raise RuntimeError("nessun dato")
-    return {"serie": sorted(per_data.items()), "completo": False}
+    motivi = []
+    for prefisso in ("", "sessions/1/", "sessions/3/"):
+        try:
+            per_data = _moex_percorso(prefisso, sim, da, oggi.isoformat())
+        except Exception as e:
+            motivi.append("%s: %s" % (prefisso or "base", e))
+            continue
+        if per_data:
+            return {"serie": sorted(per_data.items()), "completo": False}
+        motivi.append("%s: nessun dato" % (prefisso or "base"))
+    raise RuntimeError("; ".join(motivi))
 
 
 def scarica_cnbc(simboli):
@@ -316,21 +295,6 @@ def prepara_fonti():
     ctx = {"cnbc": {}}
     attive = [("Yahoo", fonte_yahoo)]
     mancanti = []
-    ctx["stooq_key"] = os.environ.get("STOOQ_APIKEY", "").strip()
-    if ctx["stooq_key"]:
-        attive.append(("Stooq", fonte_stooq))
-    else:
-        mancanti.append("Stooq (manca STOOQ_APIKEY)")
-    ctx["fmp_key"] = os.environ.get("FMP_APIKEY", "").strip()
-    # FMP_ORE (facoltativa) = ore italiane in cui usare FMP, es. "11,18,23": serve a restare dentro
-    # il limite giornaliero di chiamate della chiave gratuita quando si aggiorna ogni ora.
-    ore_fmp = [x.strip() for x in os.environ.get("FMP_ORE", "").split(",") if x.strip()]
-    if not ctx["fmp_key"]:
-        mancanti.append("FMP (manca FMP_APIKEY)")
-    elif ore_fmp and str(adesso_italia().hour) not in ore_fmp:
-        mancanti.append("FMP (usata solo alle ore %s)" % ", ".join(ore_fmp))
-    else:
-        attive.append(("FMP", fonte_fmp))
     attive.append(("MOEX", fonte_moex))
     simboli = [v["cnbc"] for v in INDICI if v.get("cnbc")]
     try:
@@ -480,6 +444,23 @@ def elabora(voce, fonti):
         elif s == "discordanti":
             note.append("%s: fonti discordanti, usato %s" % (etichetta, c["fonte"]))
 
+    # riepilogo per la scheda: quante fonti concordano sul prezzo e sullo storico, e che cosa controllare
+    c_prezzo = controlli["prezzo attuale"]
+    c_storico = min((controlli[k] for k in ("inizio anno", "massimo annuale", "massimo storico")),
+                    key=lambda c: len(c["concordi"]))
+    fonti_txt = "prezzo %d (%s), storico %d (%s)" % (
+        len(c_prezzo["concordi"]), ", ".join(c_prezzo["concordi"]),
+        len(c_storico["concordi"]), ", ".join(c_storico["concordi"]))
+    avvisi = []
+    in_disaccordo = [k for k, c in controlli.items() if stato(c) in ("parziale", "discordanti")]
+    if in_disaccordo:
+        avvisi.append("le fonti non concordano su: %s" % ", ".join(in_disaccordo))
+    giorni_fermo = (adesso_italia().date() - data_rif).days
+    if giorni_fermo > 5:
+        avvisi.append("ultimo dato di %d giorni fa" % giorni_fermo)
+    if precedente and abs(attuale["valore"] / precedente["valore"] - 1) > 0.20:
+        avvisi.append("variazione di %s%% in un giorno: verifica" % f_pct((attuale["valore"] / precedente["valore"] - 1) * 100))
+
     return {
         "nome": voce["nome"],
         "dec": voce.get("dec", 0),
@@ -497,6 +478,8 @@ def elabora(voce, fonti):
         "completo": completo,
         "fonti": [fn for fn, _ in fonti],
         "verifica": esito,
+        "fonti_txt": fonti_txt,
+        "avvisi": avvisi,
         "note": note,
         "dettagli": {k: [{"fonte": m, "valore": w} for m, w in c["valori"]] for k, c in controlli.items()},
     }
@@ -527,8 +510,9 @@ def raccogli(elenco, ctx, attive):
             for n in r["note"]:
                 print("      nota:", n, file=sys.stderr)
         except Exception as e:  # uno strumento che fallisce non ferma gli altri
-            errori.append((nome, str(e)))
-            print("ERRORE", nome, "-", e, file=sys.stderr)
+            dettaglio = ("%s: %s" % (e, "; ".join(falliti))) if falliti else str(e)
+            errori.append((nome, dettaglio))
+            print("ERRORE", nome, "-", dettaglio, file=sys.stderr)
     return risultati, errori
 
 
@@ -590,11 +574,15 @@ def scheda(r):
         riga_giorno = '<div class="s">Rispetto al giorno precedente: <b>%s</b></div>' % f_pct(giorno)
     else:
         riga_giorno = ""
+    extra = ""
+    if r.get("fonti_txt"):
+        extra += '<div class="s">Fonti: %s</div>' % esc(r["fonti_txt"])
+    extra += "".join('<div class="s w">Attenzione: %s</div>' % esc(a) for a in r.get("avvisi", []))
     return (
         '<section class="c"><div class="t"><span>%s%s</span><b style="color:%s">%s</b></div>%s%s%s%s'
         '%s<div class="s">Dal massimo annuale: <b>%s</b></div>'
         '<div class="s">%s (%s): <b>%s</b></div>'
-        '<div class="s">Dati al %s</div>%s</section>'
+        '<div class="s">Dati al %s</div>%s%s</section>'
         % (
             esc(r["nome"]), unita, colore, f_pct(ytd),
             riga("1° giorno" if r.get("da_quotazione") else "Inizio anno", inizio, "#9c9c9c"),
@@ -602,7 +590,7 @@ def scheda(r):
             riga(etichetta_storico, storico, "#b8a4f0"),
             riga("Attuale", attuale, colore), riga_giorno,
             f_pct(dal_max), testo_storico, data_it(r["data_storico"], True), f_pct(dal_storico),
-            data_it(r["data"]), nota_quot,
+            data_it(r["data"]), nota_quot, extra,
         )
     )
 
@@ -798,6 +786,7 @@ CSS_TABS = """
 margin:-16px -16px 16px;padding:0 8px;position:sticky;top:0;z-index:5;-webkit-overflow-scrolling:touch}
 .tabs a{color:var(--ink2);text-decoration:none;font-size:15px;padding:14px 14px 11px;border-bottom:3px solid transparent}
 .tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:#f5c518}
+.w{color:#e0a030}
 """
 
 
@@ -891,7 +880,8 @@ def scrivi_pagina(percorso, risultati, errori, info, chiave, extra_html="", extr
             "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
             "dal_massimo_anno_pct": round((r["attuale"] / r["massimo"] - 1) * 100, 2),
             "dal_massimo_storico_pct": round((r["attuale"] / r["storico"] - 1) * 100, 2),
-            "verifica": r["verifica"], "fonti": r["fonti"], "note": r["note"],
+            "verifica": r["verifica"], "fonti": r["fonti"], "fonti_usate": r["fonti_txt"],
+            "avvisi": r["avvisi"], "note": r["note"],
             "fonti_senza_dati": r.get("falliti", []), "dettagli": r["dettagli"],
         })
     contenuto = {"fonti_attive": info["attive"], "fonti_non_attive": info["mancanti"],
