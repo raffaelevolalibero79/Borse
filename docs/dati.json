@@ -5,9 +5,7 @@
     "CNBC"
   ],
   "fonti_non_attive": [],
-  "non_disponibili": [
-    "MOEX (Russia)"
-  ],
+  "non_disponibili": [],
   "indici": [
     {
       "indice": "S&P 500 (USA)",
@@ -868,6 +866,69 @@
           {
             "fonte": "Yahoo",
             "valore": 26328.55078125
+          }
+        ]
+      }
+    },
+    {
+      "indice": "MOEX (Russia)",
+      "data": "2026-12-18",
+      "da_quotazione": false,
+      "inizio_anno": 2766.62,
+      "massimo_anno": 2888.68,
+      "attuale": 2176.04,
+      "massimo_storico": 2888.68,
+      "data_massimo_storico": "2026-03-09",
+      "serie_completa": false,
+      "giorno_precedente": 2196.08,
+      "data_giorno_precedente": "2026-12-17",
+      "da_giorno_precedente_pct": -0.91,
+      "da_inizio_anno_pct": -21.35,
+      "dal_massimo_anno_pct": -24.67,
+      "dal_massimo_storico_pct": -24.67,
+      "verifica": "singola",
+      "fonti": [
+        "MOEX"
+      ],
+      "fonti_usate": "prezzo 1 (MOEX), storico 1 (MOEX)",
+      "avvisi": [
+        "connessione a MOEX senza verifica del certificato di sicurezza"
+      ],
+      "note": [
+        "una sola fonte (MOEX)"
+      ],
+      "fonti_senza_dati": [
+        "Yahoo (download fallito: HTTP Error 404: Not Found)"
+      ],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "MOEX",
+            "valore": 2176.04
+          }
+        ],
+        "giorno precedente": [
+          {
+            "fonte": "MOEX",
+            "valore": 2196.08
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "MOEX",
+            "valore": 2766.62
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "MOEX",
+            "valore": 2888.68
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "MOEX",
+            "valore": 2888.68
           }
         ]
       }
