@@ -4,10 +4,7 @@
     "MOEX",
     "CNBC"
   ],
-  "fonti_non_attive": [
-    "Stooq (manca STOOQ_APIKEY)",
-    "FMP (manca FMP_APIKEY)"
-  ],
+  "fonti_non_attive": [],
   "non_disponibili": [],
   "indici": [
     {
@@ -30,6 +27,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -75,20 +74,22 @@
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 42.74599838256836,
+      "attuale": 43.138999938964844,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
       "giorno_precedente": 43.321998596191406,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -1.33,
-      "da_inizio_anno_pct": -39.05,
-      "dal_massimo_anno_pct": -62.86,
-      "dal_massimo_storico_pct": -62.86,
+      "da_giorno_precedente_pct": -0.42,
+      "da_inizio_anno_pct": -38.49,
+      "dal_massimo_anno_pct": -62.51,
+      "dal_massimo_storico_pct": -62.51,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -99,7 +100,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 42.74599838256836
+            "valore": 43.138999938964844
           }
         ],
         "giorno precedente": [
@@ -134,20 +135,22 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 90.0199966430664,
+      "attuale": 87.80000305175781,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 89.66000366210938,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 0.4,
-      "da_inizio_anno_pct": 47.94,
-      "dal_massimo_anno_pct": -23.94,
-      "dal_massimo_storico_pct": -38.38,
+      "da_giorno_precedente_pct": -2.07,
+      "da_inizio_anno_pct": 44.29,
+      "dal_massimo_anno_pct": -25.81,
+      "dal_massimo_storico_pct": -39.9,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -158,7 +161,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 90.0199966430664
+            "valore": 87.80000305175781
           }
         ],
         "giorno precedente": [

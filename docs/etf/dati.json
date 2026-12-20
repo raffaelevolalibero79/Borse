@@ -4,10 +4,7 @@
     "MOEX",
     "CNBC"
   ],
-  "fonti_non_attive": [
-    "Stooq (manca STOOQ_APIKEY)",
-    "FMP (manca FMP_APIKEY)"
-  ],
+  "fonti_non_attive": [],
   "non_disponibili": [],
   "indici": [
     {
@@ -30,6 +27,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -87,6 +86,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -144,6 +145,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -201,6 +204,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -258,6 +263,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -315,6 +322,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -372,6 +381,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
@@ -429,6 +440,8 @@
       "fonti": [
         "Yahoo"
       ],
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "una sola fonte (Yahoo)"
       ],
