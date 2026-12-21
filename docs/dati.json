@@ -348,7 +348,7 @@
       "da_quotazione": false,
       "inizio_anno": 24490.41015625,
       "massimo_anno": 26771.880859375,
-      "attuale": 25786.970703125,
+      "attuale": 25786.97,
       "massimo_storico": 26771.880859375,
       "data_massimo_storico": "2026-11-12",
       "serie_completa": true,
@@ -376,7 +376,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 25786.970703125
+            "valore": 25786.97
           },
           {
             "fonte": "CNBC",
@@ -415,7 +415,7 @@
       "da_quotazione": false,
       "inizio_anno": 8149.5,
       "massimo_anno": 8726.0302734375,
-      "attuale": 8221.5595703125,
+      "attuale": 8221.56,
       "massimo_storico": 8726.0302734375,
       "data_massimo_storico": "2026-08-10",
       "serie_completa": true,
@@ -443,7 +443,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 8221.5595703125
+            "valore": 8221.56
           },
           {
             "fonte": "CNBC",
@@ -482,7 +482,7 @@
       "da_quotazione": false,
       "inizio_anno": 5796.22021484375,
       "massimo_anno": 6551.22021484375,
-      "attuale": 6160.259765625,
+      "attuale": 6160.26,
       "massimo_storico": 6551.22021484375,
       "data_massimo_storico": "2026-08-11",
       "serie_completa": true,
@@ -510,7 +510,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 6160.259765625
+            "valore": 6160.26
           },
           {
             "fonte": "CNBC",
@@ -549,7 +549,7 @@
       "da_quotazione": false,
       "inizio_anno": 44945.0,
       "massimo_anno": 53717.0,
-      "attuale": 50336.171875,
+      "attuale": 50336.17,
       "massimo_storico": 53717.0,
       "data_massimo_storico": "2026-08-07",
       "serie_completa": true,
@@ -577,7 +577,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 50336.171875
+            "valore": 50336.17
           },
           {
             "fonte": "CNBC",
