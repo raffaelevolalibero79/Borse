@@ -9,20 +9,20 @@
   "indici": [
     {
       "indice": "Nvidia (azioni)",
-      "data": "2026-12-18",
+      "data": "2026-12-21",
       "da_quotazione": false,
       "inizio_anno": 186.5,
       "massimo_anno": 239.24000549316406,
-      "attuale": 141.22000122070312,
+      "attuale": 141.44000244140625,
       "massimo_storico": 239.24000549316406,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 137.77000427246094,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 2.5,
-      "da_inizio_anno_pct": -24.28,
-      "dal_massimo_anno_pct": -40.97,
-      "dal_massimo_storico_pct": -40.97,
+      "giorno_precedente": 141.22000122070312,
+      "data_giorno_precedente": "2026-12-18",
+      "da_giorno_precedente_pct": 0.16,
+      "da_inizio_anno_pct": -24.16,
+      "dal_massimo_anno_pct": -40.88,
+      "dal_massimo_storico_pct": -40.88,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -39,13 +39,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 141.22000122070312
+            "valore": 141.44000244140625
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 137.77000427246094
+            "valore": 141.22000122070312
           }
         ],
         "inizio anno": [
@@ -70,20 +70,20 @@
     },
     {
       "indice": "Anthropic (azioni)",
-      "data": "2026-12-18",
+      "data": "2026-12-21",
       "da_quotazione": true,
       "inizio_anno": 97.16999816894531,
       "massimo_anno": 155.07000732421875,
-      "attuale": 155.07000732421875,
+      "attuale": 148.5,
       "massimo_storico": 155.07000732421875,
       "data_massimo_storico": "2026-12-18",
       "serie_completa": true,
-      "giorno_precedente": 137.5,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 12.78,
-      "da_inizio_anno_pct": 59.59,
-      "dal_massimo_anno_pct": 0.0,
-      "dal_massimo_storico_pct": 0.0,
+      "giorno_precedente": 155.07000732421875,
+      "data_giorno_precedente": "2026-12-18",
+      "da_giorno_precedente_pct": -4.24,
+      "da_inizio_anno_pct": 52.82,
+      "dal_massimo_anno_pct": -4.24,
+      "dal_massimo_storico_pct": -4.24,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -100,13 +100,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 155.07000732421875
+            "valore": 148.5
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 137.5
+            "valore": 155.07000732421875
           }
         ],
         "inizio anno": [
@@ -131,20 +131,20 @@
     },
     {
       "indice": "SpaceX (azioni)",
-      "data": "2026-12-18",
+      "data": "2026-12-21",
       "da_quotazione": true,
       "inizio_anno": 160.9499969482422,
       "massimo_anno": 211.38999938964844,
-      "attuale": 154.0,
+      "attuale": 151.77000427246094,
       "massimo_storico": 211.38999938964844,
       "data_massimo_storico": "2026-06-16",
       "serie_completa": true,
-      "giorno_precedente": 152.41000366210938,
-      "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 1.04,
-      "da_inizio_anno_pct": -4.32,
-      "dal_massimo_anno_pct": -27.15,
-      "dal_massimo_storico_pct": -27.15,
+      "giorno_precedente": 154.0,
+      "data_giorno_precedente": "2026-12-18",
+      "da_giorno_precedente_pct": -1.45,
+      "da_inizio_anno_pct": -5.7,
+      "dal_massimo_anno_pct": -28.2,
+      "dal_massimo_storico_pct": -28.2,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -161,13 +161,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 154.0
+            "valore": 151.77000427246094
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 152.41000366210938
+            "valore": 154.0
           }
         ],
         "inizio anno": [
