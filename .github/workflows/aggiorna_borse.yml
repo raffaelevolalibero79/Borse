@@ -44,13 +44,13 @@ jobs:
             # Quando e' partito l'ultimo aggiornamento del bot (0 se non ce ne sono)
             ultimo=$(git log -1 --author=borse-bot --format=%ct || true)
             ultimo=${ultimo:-0}
-            # Un aggiornamento e' dovuto se siamo tra 5 minuti prima e 55 minuti dopo il suo orario
+            # Un aggiornamento e' dovuto se siamo tra 5 minuti prima e 80 minuti dopo il suo orario
             # e il bot non ha ancora aggiornato da 5 minuti prima di quell'orario in poi.
             # Cosi' un'esecuzione in ritardo recupera, e quella doppia o di riserva si ferma.
             controlla() {
               local fuso=$1 s=$2 ora
               ora=$(ora_locale "$fuso")
-              if [ "$ora" -ge $((s-5)) ] && [ "$ora" -le $((s+55)) ]; then
+              if [ "$ora" -ge $((s-5)) ] && [ "$ora" -le $((s+80)) ]; then
                 local da
                 da=$(TZ=$fuso date -d "today $(printf '%02d:%02d' $(((s-5)/60)) $(((s-5)%60)))" +%s)
                 if [ "$ultimo" -lt "$da" ]; then vai=si; fi
