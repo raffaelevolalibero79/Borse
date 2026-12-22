@@ -281,7 +281,7 @@
       "da_quotazione": false,
       "inizio_anno": 9931.400390625,
       "massimo_anno": 10978.2001953125,
-      "attuale": 10753.4501953125,
+      "attuale": 10753.45,
       "massimo_storico": 10978.2001953125,
       "data_massimo_storico": "2026-12-09",
       "serie_completa": true,
@@ -309,7 +309,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 10753.4501953125
+            "valore": 10753.45
           },
           {
             "fonte": "CNBC",
@@ -612,20 +612,20 @@
     },
     {
       "indice": "Nikkei 225 (Giappone)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 50339.48046875,
       "massimo_anno": 72366.34375,
-      "attuale": 61438.76,
+      "attuale": 61301.78125,
       "massimo_storico": 72366.34375,
       "data_massimo_storico": "2026-06-25",
       "serie_completa": true,
       "giorno_precedente": 60482.3515625,
       "data_giorno_precedente": "2026-12-18",
-      "da_giorno_precedente_pct": 1.58,
-      "da_inizio_anno_pct": 22.05,
-      "dal_massimo_anno_pct": -15.1,
-      "dal_massimo_storico_pct": -15.1,
+      "da_giorno_precedente_pct": 1.35,
+      "da_inizio_anno_pct": 21.78,
+      "dal_massimo_anno_pct": -15.29,
+      "dal_massimo_storico_pct": -15.29,
       "verifica": "singola",
       "fonti": [
         "Yahoo",
@@ -644,11 +644,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 61438.76
+            "valore": 61301.78125
           },
           {
             "fonte": "CNBC",
-            "valore": 61438.76
+            "valore": 61301.78
           }
         ],
         "giorno precedente": [
