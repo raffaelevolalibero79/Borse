@@ -96,7 +96,7 @@ AZIONI = [
 # yahoo = simbolo Yahoo (.MI Milano, .PA Parigi, .DE Xetra, .F Francoforte). isin = se manca il simbolo,
 # Yahoo lo cerca a partire dal codice ISIN.
 ETF = [
-    dict(nome="Fineco AM Passive Underlyings 9", isin="IE000D52GPT0", dec=2, unita="EUR"),
+    dict(nome="Fineco AM Passive Underlyings 9", isin="IE000D52GPT0", bi="2FADB957726", dec=2, unita="EUR"),
     dict(nome="iShares Nasdaq 100 (CSNDX)", yahoo="CSNDX.MI", dec=2, unita="EUR"),
     dict(nome="iShares Euro Govt 15-30 anni (IBGL)", yahoo="IBGL.MI", dec=2, unita="EUR"),
     dict(nome="iShares Core MSCI World (SWDA)", yahoo="SWDA.MI", dec=2, unita="EUR"),
@@ -274,6 +274,32 @@ def fonte_moex(voce, ctx):
     raise RuntimeError("; ".join(motivi))
 
 
+def fonte_borsaitaliana(voce, ctx):
+    """Fondi non quotati: ultimo valore (NAV) e data dalla scheda del fondo su Borsa Italiana.
+    Controlla che la pagina sia quella del fondo giusto (ISIN) e che la valuta sia l'euro."""
+    codice = voce.get("bi")
+    if not codice:
+        raise Salta()
+    testo = testo_pagina(scarica_testo(["https://www.borsaitaliana.it/borsa/fondi/dettaglio/%s.html" % quote(codice)]))
+    if voce.get("isin"):
+        isin = re.search(r"Isin ([A-Z]{2}[A-Z0-9]{10})", testo)
+        if not isin or isin.group(1) != voce["isin"]:
+            raise RuntimeError("la pagina %s non e' del fondo %s" % (codice, voce["isin"]))
+    m = re.search(r"Ultima Precedente Valuta Data Variazione\s+(\d[\d.]*,\d+)\s+(\d[\d.]*,\d+)\s+(\w{3})\s+"
+                  r"(\d{2})/(\d{2})/(\d{2})", testo)
+    if not m:
+        raise RuntimeError("valore non trovato nella pagina (struttura cambiata?)")
+    if m.group(3) != "EUR":
+        raise RuntimeError("valuta %s invece di EUR" % m.group(3))
+    giorno = date(2000 + int(m.group(6)), int(m.group(5)), int(m.group(4)))
+    if giorno > date.today():
+        raise RuntimeError("data nel futuro: %s" % giorno.isoformat())
+    valore = float(m.group(1).replace(".", "").replace(",", "."))
+    if not (0.5 <= valore <= 100000):
+        raise RuntimeError("valore fuori scala: %s" % valore)
+    return {"ultimo": (giorno, valore)}
+
+
 def scarica_cnbc(simboli):
     url = (
         "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=%s"
@@ -311,6 +337,7 @@ def prepara_fonti():
     attive = [("Yahoo", fonte_yahoo)]
     mancanti = []
     attive.append(("MOEX", fonte_moex))
+    attive.append(("Borsa Italiana", fonte_borsaitaliana))
     simboli = [v["cnbc"] for v in INDICI + AZIONI + MATERIE if v.get("cnbc")]
     try:
         ctx["cnbc"] = scarica_cnbc(simboli)
@@ -470,6 +497,9 @@ def elabora(voce, fonti):
     in_disaccordo = [k for k, c in controlli.items() if stato(c) in ("parziale", "discordanti")]
     if in_disaccordo:
         avvisi.append("le fonti non concordano su: %s" % ", ".join(in_disaccordo))
+    for fn_, d_, _ in ultimi:
+        if (data_rif - d_).days >= 3:
+            avvisi.append("%s ferma al %s, uso il dato piu' recente" % (fn_, d_.strftime("%d/%m")))
     for _, r_ in fonti:
         for a_ in r_.get("avvisi", []):
             if a_ not in avvisi:
@@ -590,7 +620,8 @@ def scheda(r):
                      'giorno di quotazione</div>' % data_it(r["data_inizio"], True))
     if r.get("precedente"):
         giorno = (attuale / r["precedente"] - 1) * 100
-        riga_giorno = '<div class="s">Rispetto al giorno precedente: <b>%s</b></div>' % f_pct(giorno)
+        gp = (" (%s)" % data_it(r["data_precedente"])) if r.get("data_precedente") else ""
+        riga_giorno = '<div class="s">Rispetto al giorno precedente%s: <b>%s</b></div>' % (gp, f_pct(giorno))
     else:
         riga_giorno = ""
     extra = ""
