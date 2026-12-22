@@ -2,6 +2,7 @@
   "fonti_attive": [
     "Yahoo",
     "MOEX",
+    "Borsa Italiana",
     "CNBC"
   ],
   "fonti_non_attive": [],
@@ -9,43 +10,47 @@
   "indici": [
     {
       "indice": "Fineco AM Passive Underlyings 9",
-      "data": "2026-12-16",
+      "data": "2026-12-18",
       "da_quotazione": false,
       "inizio_anno": 114.125,
       "massimo_anno": 133.50900268554688,
-      "attuale": 123.97899627685547,
+      "attuale": 129.1,
       "massimo_storico": 133.50900268554688,
       "data_massimo_storico": "2026-10-07",
       "serie_completa": true,
-      "giorno_precedente": 124.18000030517578,
-      "data_giorno_precedente": "2026-12-15",
-      "da_giorno_precedente_pct": -0.16,
-      "da_inizio_anno_pct": 8.63,
-      "dal_massimo_anno_pct": -7.14,
-      "dal_massimo_storico_pct": -7.14,
+      "giorno_precedente": 123.97899627685547,
+      "data_giorno_precedente": "2026-12-16",
+      "da_giorno_precedente_pct": 4.13,
+      "da_inizio_anno_pct": 13.12,
+      "dal_massimo_anno_pct": -3.3,
+      "dal_massimo_storico_pct": -3.3,
       "verifica": "singola",
       "fonti": [
-        "Yahoo"
+        "Yahoo",
+        "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
-      "avvisi": [
-        "ultimo dato di 6 giorni fa"
-      ],
+      "fonti_usate": "prezzo 1 (Borsa Italiana), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
-        "una sola fonte (Yahoo)"
+        "Yahoo ferma al 16/12 (non confrontata)",
+        "prezzo attuale: una sola fonte (Borsa Italiana)",
+        "giorno precedente: una sola fonte (Yahoo)",
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
       ],
       "fonti_senza_dati": [],
       "dettagli": {
         "prezzo attuale": [
           {
-            "fonte": "Yahoo",
-            "valore": 123.97899627685547
+            "fonte": "Borsa Italiana",
+            "valore": 129.1
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 124.18000030517578
+            "valore": 123.97899627685547
           }
         ],
         "inizio anno": [
@@ -70,20 +75,20 @@
     },
     {
       "indice": "iShares Nasdaq 100 (CSNDX)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 1243.18994140625,
       "massimo_anno": 1597.8800048828125,
-      "attuale": 1490.14,
+      "attuale": 1482.0699462890625,
       "massimo_storico": 1597.8800048828125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
       "giorno_precedente": 1461.22998046875,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 1.98,
-      "da_inizio_anno_pct": 19.86,
-      "dal_massimo_anno_pct": -6.74,
-      "dal_massimo_storico_pct": -6.74,
+      "da_giorno_precedente_pct": 1.43,
+      "da_inizio_anno_pct": 19.22,
+      "dal_massimo_anno_pct": -7.25,
+      "dal_massimo_storico_pct": -7.25,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -98,7 +103,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 1490.14
+            "valore": 1482.0699462890625
           }
         ],
         "giorno precedente": [
@@ -129,20 +134,20 @@
     },
     {
       "indice": "iShares Euro Govt 15-30 anni (IBGL)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 164.25999450683594,
       "massimo_anno": 170.99000549316406,
-      "attuale": 153.31,
+      "attuale": 152.85000610351562,
       "massimo_storico": 293.3999938964844,
       "data_massimo_storico": "2020-12-11",
       "serie_completa": true,
       "giorno_precedente": 154.10000610351562,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.51,
-      "da_inizio_anno_pct": -6.67,
-      "dal_massimo_anno_pct": -10.34,
-      "dal_massimo_storico_pct": -47.75,
+      "da_giorno_precedente_pct": -0.81,
+      "da_inizio_anno_pct": -6.95,
+      "dal_massimo_anno_pct": -10.61,
+      "dal_massimo_storico_pct": -47.9,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -157,7 +162,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 153.31
+            "valore": 152.85000610351562
           }
         ],
         "giorno precedente": [
@@ -188,20 +193,20 @@
     },
     {
       "indice": "iShares Core MSCI World (SWDA)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 111.80999755859375,
       "massimo_anno": 132.27000427246094,
-      "attuale": 130.57,
+      "attuale": 130.66000366210938,
       "massimo_storico": 132.27000427246094,
       "data_massimo_storico": "2026-10-12",
       "serie_completa": true,
       "giorno_precedente": 127.69999694824219,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 2.25,
-      "da_inizio_anno_pct": 16.78,
-      "dal_massimo_anno_pct": -1.29,
-      "dal_massimo_storico_pct": -1.29,
+      "da_giorno_precedente_pct": 2.32,
+      "da_inizio_anno_pct": 16.86,
+      "dal_massimo_anno_pct": -1.22,
+      "dal_massimo_storico_pct": -1.22,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -216,7 +221,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 130.57
+            "valore": 130.66000366210938
           }
         ],
         "giorno precedente": [
@@ -247,20 +252,20 @@
     },
     {
       "indice": "iShares Core MSCI EM IMI (EIMI)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 38.40999984741211,
       "massimo_anno": 50.72999954223633,
-      "attuale": 44.66,
+      "attuale": 44.040000915527344,
       "massimo_storico": 50.72999954223633,
       "data_massimo_storico": "2026-06-22",
       "serie_completa": true,
       "giorno_precedente": 44.689998626708984,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.07,
-      "da_inizio_anno_pct": 16.27,
-      "dal_massimo_anno_pct": -11.97,
-      "dal_massimo_storico_pct": -11.97,
+      "da_giorno_precedente_pct": -1.45,
+      "da_inizio_anno_pct": 14.66,
+      "dal_massimo_anno_pct": -13.19,
+      "dal_massimo_storico_pct": -13.19,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -275,7 +280,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 44.66
+            "valore": 44.040000915527344
           }
         ],
         "giorno precedente": [
@@ -306,20 +311,20 @@
     },
     {
       "indice": "Amundi Stoxx Europe 600 (MEUD)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 285.79998779296875,
       "massimo_anno": 328.29998779296875,
-      "attuale": 320.5,
+      "attuale": 322.54998779296875,
       "massimo_storico": 328.29998779296875,
       "data_massimo_storico": "2026-11-12",
       "serie_completa": true,
       "giorno_precedente": 315.29998779296875,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 1.65,
-      "da_inizio_anno_pct": 12.14,
-      "dal_massimo_anno_pct": -2.38,
-      "dal_massimo_storico_pct": -2.38,
+      "da_giorno_precedente_pct": 2.3,
+      "da_inizio_anno_pct": 12.86,
+      "dal_massimo_anno_pct": -1.75,
+      "dal_massimo_storico_pct": -1.75,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -334,7 +339,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 320.5
+            "valore": 322.54998779296875
           }
         ],
         "giorno precedente": [
@@ -365,20 +370,20 @@
     },
     {
       "indice": "Amundi Euro Govt 25+ anni (MTH)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 73.0999984741211,
       "massimo_anno": 76.72200012207031,
-      "attuale": 70.36,
+      "attuale": 70.11000061035156,
       "massimo_storico": 86.74299621582031,
       "data_massimo_storico": "2024-12-06",
       "serie_completa": true,
       "giorno_precedente": 70.94999694824219,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": -0.83,
-      "da_inizio_anno_pct": -3.75,
-      "dal_massimo_anno_pct": -8.29,
-      "dal_massimo_storico_pct": -18.89,
+      "da_giorno_precedente_pct": -1.18,
+      "da_inizio_anno_pct": -4.09,
+      "dal_massimo_anno_pct": -8.62,
+      "dal_massimo_storico_pct": -19.18,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -393,7 +398,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 70.36
+            "valore": 70.11000061035156
           }
         ],
         "giorno precedente": [
@@ -424,20 +429,20 @@
     },
     {
       "indice": "iShares MSCI World Small Cap (IUSN)",
-      "data": "2026-12-21",
+      "data": "2026-12-22",
       "da_quotazione": false,
       "inizio_anno": 7.78000020980835,
       "massimo_anno": 9.357000350952148,
-      "attuale": 9.259,
+      "attuale": 9.27400016784668,
       "massimo_storico": 9.357000350952148,
       "data_massimo_storico": "2026-12-04",
       "serie_completa": true,
       "giorno_precedente": 9.140000343322754,
       "data_giorno_precedente": "2026-12-17",
-      "da_giorno_precedente_pct": 1.3,
-      "da_inizio_anno_pct": 19.01,
-      "dal_massimo_anno_pct": -1.05,
-      "dal_massimo_storico_pct": -1.05,
+      "da_giorno_precedente_pct": 1.47,
+      "da_inizio_anno_pct": 19.2,
+      "dal_massimo_anno_pct": -0.89,
+      "dal_massimo_storico_pct": -0.89,
       "verifica": "singola",
       "fonti": [
         "Yahoo"
@@ -452,7 +457,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 9.259
+            "valore": 9.27400016784668
           }
         ],
         "giorno precedente": [
