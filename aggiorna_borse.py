@@ -311,7 +311,7 @@ def prepara_fonti():
     attive = [("Yahoo", fonte_yahoo)]
     mancanti = []
     attive.append(("MOEX", fonte_moex))
-    simboli = [v["cnbc"] for v in INDICI if v.get("cnbc")]
+    simboli = [v["cnbc"] for v in INDICI + AZIONI + MATERIE if v.get("cnbc")]
     try:
         ctx["cnbc"] = scarica_cnbc(simboli)
         attive.append(("CNBC", fonte_cnbc))
