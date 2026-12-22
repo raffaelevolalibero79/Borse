@@ -25,21 +25,27 @@
       "dal_massimo_storico_pct": -40.88,
       "verifica": "singola",
       "fonti": [
-        "Yahoo"
+        "Yahoo",
+        "CNBC"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "una sola fonte (Yahoo)"
+        "giorno precedente: una sola fonte (Yahoo)",
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
       ],
-      "fonti_senza_dati": [
-        "CNBC (simbolo NVDA senza risposta)"
-      ],
+      "fonti_senza_dati": [],
       "dettagli": {
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
             "valore": 141.44000244140625
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 141.44
           }
         ],
         "giorno precedente": [
@@ -86,20 +92,26 @@
       "dal_massimo_storico_pct": -4.24,
       "verifica": "singola",
       "fonti": [
-        "Yahoo"
+        "Yahoo",
+        "CNBC"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "una sola fonte (Yahoo)"
+        "giorno precedente: una sola fonte (Yahoo)",
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
       ],
-      "fonti_senza_dati": [
-        "CNBC (simbolo ANT senza risposta)"
-      ],
+      "fonti_senza_dati": [],
       "dettagli": {
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
+            "valore": 148.5
+          },
+          {
+            "fonte": "CNBC",
             "valore": 148.5
           }
         ],
@@ -147,21 +159,27 @@
       "dal_massimo_storico_pct": -28.2,
       "verifica": "singola",
       "fonti": [
-        "Yahoo"
+        "Yahoo",
+        "CNBC"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "una sola fonte (Yahoo)"
+        "giorno precedente: una sola fonte (Yahoo)",
+        "inizio anno: una sola fonte (Yahoo)",
+        "massimo annuale: una sola fonte (Yahoo)",
+        "massimo storico: una sola fonte (Yahoo)"
       ],
-      "fonti_senza_dati": [
-        "CNBC (simbolo SPCX senza risposta)"
-      ],
+      "fonti_senza_dati": [],
       "dettagli": {
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
             "valore": 151.77000427246094
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 151.77
           }
         ],
         "giorno precedente": [
