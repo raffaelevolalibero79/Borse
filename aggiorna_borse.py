@@ -261,10 +261,26 @@ def fonte_yahoo(voce, ctx):
         try:
             serie = estrai_serie_yahoo(json.loads(scarica_testo(urls)))
             if serie:
-                return {"serie": serie, "completo": intero}
+                return {"serie": completa_con_ultimo_mese(serie, simbolo), "completo": intero}
         except Exception as e:
             ultimo = e
     raise ultimo
+
+
+def completa_con_ultimo_mese(serie, simbolo):
+    """Le richieste su tutta la storia a volte hanno giorni recenti vuoti o in ritardo. Si chiede anche
+    l'ultimo mese e, per le date che contiene, si usano quei valori. Se la richiesta fallisce non cambia nulla."""
+    urls = ["https://%s/v8/finance/chart/%s?range=1mo&interval=1d" % (h, simbolo) for h in YAHOO_HOSTS]
+    try:
+        recenti = estrai_serie_yahoo(json.loads(scarica_testo(urls)))
+    except Exception as e:
+        print("AVVISO Yahoo - ultimo mese non disponibile per %s: %s" % (simbolo, e), file=sys.stderr)
+        return serie
+    if not recenti:
+        return serie
+    per_data = dict(serie)
+    per_data.update(dict(recenti))
+    return sorted(per_data.items())
 
 
 def _moex_percorso(prefisso, sim, da, a, contesto=None):
@@ -560,6 +576,11 @@ def elabora(voce, fonti):
         for a_ in r_.get("avvisi", []):
             if a_ not in avvisi:
                 avvisi.append(a_)
+    if data_precedente:
+        mancanti = sum(1 for k in range(1, (data_rif - data_precedente).days)
+                       if (data_precedente + timedelta(days=k)).weekday() < 5)
+        if mancanti >= 2:
+            avvisi.append("la variazione e' sul %s: nei dati mancano %d giorni di borsa" % (data_precedente.strftime("%d/%m"), mancanti))
     giorni_fermo = (adesso_italia().date() - data_rif).days
     if giorni_fermo > 5:
         avvisi.append("ultimo dato di %d giorni fa" % giorni_fermo)
