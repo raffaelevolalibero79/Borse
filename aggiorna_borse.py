@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Aggiorna la pagina "Borse e materie prime da inizio anno" usando SOLO dati scaricati dalle fonti.
+Aggiorna le pagine del sito (borse, azioni, ETF, materie prime ed Euribor) usando SOLO dati scaricati
+dalle fonti.
 
 Per ogni strumento calcola:
   - prezzo attuale (ultima chiusura disponibile)
@@ -12,10 +13,16 @@ Per ogni strumento calcola:
 Nessun dato di esempio, nessun valore inventato: se uno strumento non si riesce a scaricare,
 la pagina lo dichiara tra gli "Non disponibili" e non lo mostra.
 
-FONTI (nessuna chiave: il programma usa quelle che rispondono)
-  Yahoo Finance   serie storica       nessuna chiave
-  MOEX ISS        serie 13 mesi       nessuna chiave (solo indice MOEX, fonte ufficiale)
-  CNBC            solo prezzo attuale nessuna chiave
+FONTI (nessuna chiave o registrazione: il programma usa quelle che rispondono)
+  Yahoo Finance    serie storica        tutti gli strumenti; per un fondo cerca il simbolo dall'ISIN
+  CNBC             solo prezzo attuale  indici, azioni, materie prime
+  MOEX ISS         serie 13 mesi        solo l'indice di Mosca. Il certificato di sicurezza del sito non e'
+                   riconosciuto da GitHub: si prova il controllo normale, poi (se esiste) il file
+                   certs/russian_trusted_root_ca.pem, poi senza controllo, e la scheda lo dichiara.
+  Borsa Italiana   ultimo valore        solo il fondo Fineco Passive Underlyings 9 (valore del giorno)
+  Banca di Finlandia ed euribor-rates.eu   solo l'Euribor 3 mesi
+  Ogni scheda scrive da quante fonti e' confermato il dato e mostra avvisi arancioni se le fonti
+  non concordano, se l'ultimo dato ha piu' di 5 giorni o se lo strumento si muove di oltre il 20%.
 
 CONFRONTO
   Le fonti vengono confrontate sulla stessa data. Si tiene il valore su cui si trova il maggior
@@ -34,6 +41,14 @@ QUATTRO PAGINE (stesso programma, stesse fonti, stessi controlli)
   Gli ETF europei hanno in pratica solo Yahoo come fonte con storico: il confronto tra fonti
   resta, ma di solito si ferma a "una sola fonte".
 
+ORDINE DELLE SCHEDE
+  In ogni pagina le schede sono ordinate per ORARIO DI APERTURA del mercato, dal primo che apre nella
+  giornata (da mezzanotte, ora italiana): Tokyo, Hong Kong e Shanghai, India, Mosca, Europa, Stati Uniti.
+  L'orario e' quello della sessione continua della borsa principale, in ora locale (tabella APERTURE).
+  Per i futures (oro, argento, Brent) e' l'inizio della sessione giornaliera. A parita' di orario vale
+  l'ordine degli elenchi. Ogni nuovo strumento DEVE avere una riga in APERTURE, altrimenti il programma
+  si ferma e dice quale manca.
+
 EURIBOR 3 MESI: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
   ritardo), confrontata con euribor-rates.eu sui giorni in comune.
 Prezzi di luce (PUN) e gas (PSV): non inclusi, perche' non ho trovato fonti automatiche affidabili.
@@ -46,8 +61,6 @@ Uso:
   python aggiorna_borse.py --azioni-out a.html --etf-out e.html --materie-out m.html
 """
 import argparse
-import csv
-import io
 import json
 import math
 import html as htmlmod
@@ -60,6 +73,7 @@ from datetime import date, datetime, timezone, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 # Un simbolo None significa "questa fonte non ha lo strumento": la fonte viene saltata senza avvisi.
 # dec = decimali mostrati; unita = unita' di misura; tol = moltiplicatore delle tolleranze.
@@ -68,11 +82,11 @@ INDICI = [
     dict(nome="Nasdaq Comp. (USA)", yahoo="^IXIC", cnbc=".IXIC"),
     dict(nome="Nasdaq 100 (USA)", yahoo="^NDX", cnbc=".NDX"),
     dict(nome="Dow Jones (USA)", yahoo="^DJI", cnbc=".DJI"),
+    dict(nome="FTSE MIB (Italia)", yahoo="FTSEMIB.MI", cnbc=".FTMIB"),
     dict(nome="FTSE 100 (UK)", yahoo="^FTSE", cnbc=".FTSE"),
     dict(nome="DAX (Germania)", yahoo="^GDAXI", cnbc=".GDAXI"),
     dict(nome="CAC 40 (Francia)", yahoo="^FCHI", cnbc=".FCHI"),
     dict(nome="Euro Stoxx 50 (Eurozona)", yahoo="^STOXX50E", cnbc=".STOXX50E"),
-    dict(nome="FTSE MIB (Italia)", yahoo="FTSEMIB.MI", cnbc=".FTMIB"),
     dict(nome="Nikkei 225 (Giappone)", yahoo="^N225", cnbc=".N225"),
     dict(nome="Hang Seng (Hong Kong)", yahoo="^HSI", cnbc=".HSI"),
     dict(nome="Shanghai Comp. (Cina)", yahoo="000001.SS", cnbc=".SSEC"),
@@ -105,6 +119,48 @@ ETF = [
     dict(nome="Amundi Euro Govt 25+ anni (MTH)", yahoo="MTH.PA", dec=2, unita="EUR"),
     dict(nome="iShares MSCI World Small Cap (IUSN)", yahoo="IUSN.DE", dec=2, unita="EUR"),
 ]
+
+# ORARIO DI APERTURA di ogni mercato (sessione continua della borsa principale, ora LOCALE della borsa):
+# (fuso orario, ore, minuti, luogo, nota facoltativa). Le pagine sono ordinate in base a questi orari
+# convertiti nell'ora italiana di oggi, dal primo che apre nella giornata (da mezzanotte). Per i futures
+# (oro, argento, Brent) e' l'inizio della sessione giornaliera. A parita' di orario vale l'ordine degli elenchi.
+APERTURE = {
+    "S&P 500 (USA)": ("America/New_York", 9, 30, "New York"),
+    "Nasdaq Comp. (USA)": ("America/New_York", 9, 30, "New York"),
+    "Nasdaq 100 (USA)": ("America/New_York", 9, 30, "New York"),
+    "Dow Jones (USA)": ("America/New_York", 9, 30, "New York"),
+    "FTSE 100 (UK)": ("Europe/London", 8, 0, "Londra"),
+    "DAX (Germania)": ("Europe/Berlin", 9, 0, "Francoforte"),
+    "CAC 40 (Francia)": ("Europe/Paris", 9, 0, "Parigi"),
+    "Euro Stoxx 50 (Eurozona)": ("Europe/Berlin", 9, 0, "Francoforte"),
+    "FTSE MIB (Italia)": ("Europe/Rome", 9, 0, "Milano"),
+    "Nikkei 225 (Giappone)": ("Asia/Tokyo", 9, 0, "Tokyo"),
+    "Hang Seng (Hong Kong)": ("Asia/Hong_Kong", 9, 30, "Hong Kong"),
+    "Shanghai Comp. (Cina)": ("Asia/Shanghai", 9, 30, "Shanghai"),
+    "Nifty 50 (India, NSE)": ("Asia/Kolkata", 9, 15, "Mumbai"),
+    "MOEX (Russia)": ("Europe/Moscow", 9, 50, "Mosca"),
+    "Nvidia (azioni)": ("America/New_York", 9, 30, "New York"),
+    "Anthropic (azioni)": ("America/New_York", 9, 30, "New York"),
+    "SpaceX (azioni)": ("America/New_York", 9, 30, "New York"),
+    "Oro": ("America/New_York", 18, 0, "New York", "inizio della sessione giornaliera dei futures"),
+    "Argento": ("America/New_York", 18, 0, "New York", "inizio della sessione giornaliera dei futures"),
+    "Petrolio Brent": ("Europe/London", 1, 0, "Londra", "inizio della sessione giornaliera dei futures"),
+    "iShares Nasdaq 100 (CSNDX)": ("Europe/Rome", 9, 0, "Milano"),
+    "iShares Euro Govt 15-30 anni (IBGL)": ("Europe/Rome", 9, 0, "Milano"),
+    "iShares Core MSCI World (SWDA)": ("Europe/Rome", 9, 0, "Milano"),
+    "iShares Core MSCI EM IMI (EIMI)": ("Europe/Rome", 9, 0, "Milano"),
+    "Amundi Stoxx Europe 600 (MEUD)": ("Europe/Rome", 9, 0, "Milano"),
+    "Amundi Euro Govt 25+ anni (MTH)": ("Europe/Paris", 9, 0, "Parigi"),
+    "iShares MSCI World Small Cap (IUSN)": ("Europe/Berlin", 9, 0, "Francoforte (Xetra)"),
+}
+for _elenco in (INDICI, AZIONI, MATERIE, ETF):
+    for _v in _elenco:
+        if _v["nome"] in APERTURE:
+            _v["apre"] = APERTURE[_v["nome"]]
+        elif not _v.get("isin") or _v.get("yahoo"):
+            raise SystemExit("Manca l'orario di apertura di: %s" % _v["nome"])
+        else:
+            _v["apertura_testo"] = "valore (NAV) pubblicato una volta al giorno, senza orario di apertura"
 
 TOL_PREZZO = 0.0025   # prezzo attuale e inizio anno
 TOL_MASSIMO = 0.005   # massimi
@@ -536,7 +592,7 @@ def elabora(voce, fonti):
 
 def raccogli(elenco, ctx, attive):
     risultati, errori = [], []
-    for voce in elenco:
+    for posizione, voce in enumerate(elenco):
         nome = voce["nome"]
         ottenute, falliti = [], []
         for fn, funzione in attive:
@@ -554,6 +610,8 @@ def raccogli(elenco, ctx, attive):
         try:
             r = elabora(voce, ottenute)
             r["falliti"] = falliti
+            r["ordine_apertura"] = (minuti_apertura(voce), posizione)
+            r["apertura_txt"] = testo_apertura(voce)
             risultati.append(r)
             print("ok   ", nome, "-", r["verifica"], "-", ", ".join(r["fonti"]))
             for n in r["note"]:
@@ -563,6 +621,25 @@ def raccogli(elenco, ctx, attive):
             errori.append((nome, dettaglio))
             print("ERRORE", nome, "-", dettaglio, file=sys.stderr)
     return risultati, errori
+
+
+def minuti_apertura(voce):
+    """Minuti dalla mezzanotte italiana (ora di oggi) a cui apre il mercato. Senza orario: in fondo."""
+    a = voce.get("apre")
+    if not a:
+        return 24 * 60 + 1
+    oggi = adesso_italia().date()
+    t = datetime(oggi.year, oggi.month, oggi.day, a[1], a[2], tzinfo=ZoneInfo(a[0])).astimezone(ZoneInfo("Europe/Rome"))
+    minuti = t.hour * 60 + t.minute
+    return minuti - 24 * 60 if minuti >= 20 * 60 else minuti   # sessioni che aprono la sera prima: in testa
+
+
+def testo_apertura(voce):
+    a = voce.get("apre")
+    if not a:
+        return voce.get("apertura_testo", "")
+    t = "%02d:%02d ora di %s" % (a[1], a[2], a[3])
+    return t + (", " + a[4]) if len(a) > 4 else t
 
 
 # ------------------------------------------------------------------------ pagina
@@ -625,6 +702,8 @@ def scheda(r):
     else:
         riga_giorno = ""
     extra = ""
+    if r.get("apertura_txt"):
+        extra += '<div class="s">Apertura: %s</div>' % esc(r["apertura_txt"])
     if r.get("fonti_txt"):
         extra += '<div class="s">Fonti: %s</div>' % esc(r["fonti_txt"])
     extra += "".join('<div class="s w">Attenzione: %s</div>' % esc(a) for a in r.get("avvisi", []))
@@ -773,6 +852,7 @@ def scheda_tasso(r):
         "Inizio anno = ultimo valore del %d (%s). Variazioni in punti percentuali (pp)." % (
             int(r["d_attuale"][:4]) - 1, data_it(r["d_inizio"], True)),
         "Dati al %s" % data_it(r["d_attuale"], True),
+        "Rilevazione quotidiana alle 11:00 (ora dell'Europa centrale)",
     ]
     testi.extend(esc(n) for n in r["note"])
     return ('<section class="c"><div class="t"><span>%s <small>%s</small></span><b style="color:%s">%s pp</b></div>'
@@ -861,7 +941,10 @@ def guscio(titolo, sottotitolo, corpo, nota, attiva, prefisso):
     )
 
 
-NOTA_COMUNE = ("Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
+NOTA_ORDINE = ("Ordine delle schede: dal mercato che apre per primo nella giornata (mezzanotte in ora italiana). "
+              "L'orario e' quello della sessione continua della borsa principale, in ora locale, e vale per tutto l'anno; "
+              "a parita' di orario si segue l'ordine dell'elenco. ")
+NOTA_COMUNE = (NOTA_ORDINE + "Inizio anno = ultima chiusura dell'anno precedente. Massimo annuale = massima chiusura "
                "giornaliera dell'anno. Massimo storico = massima chiusura giornaliera di tutta la serie disponibile "
                "(dove la serie e' piu' corta si parla di massimo del periodo). Durante la seduta il prezzo attuale "
                "e' l'ultimo disponibile, non ancora la chiusura. ")
@@ -877,19 +960,19 @@ NOTA_ETF = (NOTA_COMUNE + "Prezzi di borsa nella valuta di quotazione, sulla bor
             "gia' nel prezzo. Solo a scopo informativo.")
 PAGINE = dict(
     borse=dict(titolo="Borse e materie prime da inizio anno", nota=NOTA_BORSE, prefisso="",
-               sotto="Ordinati dalla performance migliore alla peggiore."),
+               sotto="Ordinati per orario di apertura del mercato (dal primo che apre nella giornata, ora italiana)."),
     azioni=dict(titolo="Azioni da inizio anno", nota=NOTA_AZIONI, prefisso="../",
-                sotto="Ordinate dalla performance migliore alla peggiore."),
+                sotto="Ordinate per orario di apertura del mercato (ora italiana)."),
     etf=dict(titolo="ETF da inizio anno", nota=NOTA_ETF, prefisso="../",
-             sotto="Ordinati dalla performance migliore alla peggiore."),
+             sotto="Ordinati per orario di apertura del mercato (ora italiana)."),
     materie=dict(titolo="Materie prime ed Euribor", nota=NOTA_MATERIE, prefisso="../",
-                 sotto="Materie prime ordinate dalla performance migliore alla peggiore; Euribor in fondo."),
+                 sotto="Ordinate per orario di apertura della sessione (ora italiana); Euribor in fondo."),
 )
 
 
 def pagina(risultati, errori, info, chiave, extra_html=""):
     cfg = PAGINE[chiave]
-    ordinati = sorted(risultati, key=lambda r: r["attuale"] / r["inizio"], reverse=True)
+    ordinati = sorted(risultati, key=lambda r: r["ordine_apertura"])
     corpo = "".join(scheda(r) for r in ordinati) + extra_html
     if errori:
         corpo += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
@@ -930,7 +1013,7 @@ def scrivi_pagina(percorso, risultati, errori, info, chiave, extra_html="", extr
             "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
             "dal_massimo_anno_pct": round((r["attuale"] / r["massimo"] - 1) * 100, 2),
             "dal_massimo_storico_pct": round((r["attuale"] / r["storico"] - 1) * 100, 2),
-            "verifica": r["verifica"], "fonti": r["fonti"], "fonti_usate": r["fonti_txt"],
+            "apertura": r.get("apertura_txt"), "verifica": r["verifica"], "fonti": r["fonti"], "fonti_usate": r["fonti_txt"],
             "avvisi": r["avvisi"], "note": r["note"],
             "fonti_senza_dati": r.get("falliti", []), "dettagli": r["dettagli"],
         })
