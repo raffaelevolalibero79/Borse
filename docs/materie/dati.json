@@ -14,7 +14,7 @@
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3619.10009765625,
+      "attuale": 3619.199951171875,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
@@ -43,11 +43,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3619.10009765625
+            "valore": 3619.199951171875
           },
           {
             "fonte": "CNBC",
-            "valore": 3618.2
+            "valore": 3619.3
           }
         ],
         "giorno precedente": [
@@ -115,7 +115,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 41.505
+            "valore": 41.52
           }
         ],
         "giorno precedente": [
@@ -150,16 +150,16 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 88.4000015258789,
+      "attuale": 88.36000061035156,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 93.9000015258789,
       "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": -5.86,
-      "da_inizio_anno_pct": 45.28,
-      "dal_massimo_anno_pct": -25.31,
-      "dal_massimo_storico_pct": -39.49,
+      "da_giorno_precedente_pct": -5.9,
+      "da_inizio_anno_pct": 45.21,
+      "dal_massimo_anno_pct": -25.34,
+      "dal_massimo_storico_pct": -39.51,
       "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "verifica": "discordanti",
       "fonti": [
@@ -182,11 +182,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 88.4000015258789
+            "valore": 88.36000061035156
           },
           {
             "fonte": "CNBC",
-            "valore": 90.62
+            "valore": 90.57
           }
         ],
         "giorno precedente": [
