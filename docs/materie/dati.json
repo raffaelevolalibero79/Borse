@@ -10,20 +10,21 @@
   "indici": [
     {
       "indice": "Oro",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3614.60009765625,
+      "attuale": 3598.10009765625,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
-      "giorno_precedente": 3635.89990234375,
-      "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": -0.59,
-      "da_inizio_anno_pct": -16.74,
-      "dal_massimo_anno_pct": -32.04,
-      "dal_massimo_storico_pct": -32.04,
+      "giorno_precedente": 3607.300048828125,
+      "data_giorno_precedente": "2026-12-22",
+      "da_giorno_precedente_pct": -0.26,
+      "da_inizio_anno_pct": -17.12,
+      "dal_massimo_anno_pct": -32.35,
+      "dal_massimo_storico_pct": -32.35,
+      "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "verifica": "singola",
       "fonti": [
         "Yahoo",
@@ -42,17 +43,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3614.60009765625
+            "valore": 3598.10009765625
           },
           {
             "fonte": "CNBC",
-            "valore": 3615.1
+            "valore": 3598.1
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 3635.89990234375
+            "valore": 3607.300048828125
           }
         ],
         "inizio anno": [
@@ -77,20 +78,21 @@
     },
     {
       "indice": "Argento",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 41.63999938964844,
+      "attuale": 41.07500076293945,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
-      "giorno_precedente": 41.92499923706055,
-      "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": -0.68,
-      "da_inizio_anno_pct": -40.63,
-      "dal_massimo_anno_pct": -63.82,
-      "dal_massimo_storico_pct": -63.82,
+      "giorno_precedente": 40.97700119018555,
+      "data_giorno_precedente": "2026-12-22",
+      "da_giorno_precedente_pct": 0.24,
+      "da_inizio_anno_pct": -41.43,
+      "dal_massimo_anno_pct": -64.31,
+      "dal_massimo_storico_pct": -64.31,
+      "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "verifica": "singola",
       "fonti": [
         "Yahoo",
@@ -109,17 +111,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 41.63999938964844
+            "valore": 41.07500076293945
           },
           {
             "fonte": "CNBC",
-            "valore": 41.65
+            "valore": 41.075
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 41.92499923706055
+            "valore": 40.97700119018555
           }
         ],
         "inizio anno": [
@@ -144,20 +146,21 @@
     },
     {
       "indice": "Petrolio Brent",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 91.43000030517578,
+      "attuale": 90.61000061035156,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
-      "giorno_precedente": 90.61000061035156,
-      "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": 0.9,
-      "da_inizio_anno_pct": 50.25,
-      "dal_massimo_anno_pct": -22.75,
-      "dal_massimo_storico_pct": -37.41,
+      "giorno_precedente": 93.9000015258789,
+      "data_giorno_precedente": "2026-12-22",
+      "da_giorno_precedente_pct": -3.5,
+      "da_inizio_anno_pct": 48.91,
+      "dal_massimo_anno_pct": -23.44,
+      "dal_massimo_storico_pct": -37.97,
+      "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "verifica": "discordanti",
       "fonti": [
         "Yahoo",
@@ -179,17 +182,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 91.43000030517578
+            "valore": 90.61000061035156
           },
           {
             "fonte": "CNBC",
-            "valore": 93.93
+            "valore": 93.04
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 90.61000061035156
+            "valore": 93.9000015258789
           }
         ],
         "inizio anno": [
