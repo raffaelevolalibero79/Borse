@@ -10,20 +10,20 @@
   "indici": [
     {
       "indice": "Nvidia (azioni)",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": false,
       "inizio_anno": 186.5,
       "massimo_anno": 239.24000549316406,
-      "attuale": 134.93,
+      "attuale": 136.02000427246094,
       "massimo_storico": 239.24000549316406,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
       "giorno_precedente": 141.44000244140625,
       "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": -4.6,
-      "da_inizio_anno_pct": -27.65,
-      "dal_massimo_anno_pct": -43.6,
-      "dal_massimo_storico_pct": -43.6,
+      "da_giorno_precedente_pct": -3.83,
+      "da_inizio_anno_pct": -27.07,
+      "dal_massimo_anno_pct": -43.14,
+      "dal_massimo_storico_pct": -43.14,
       "apertura": "09:30 ora di New York",
       "verifica": "singola",
       "fonti": [
@@ -43,11 +43,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 134.93
+            "valore": 136.02000427246094
           },
           {
             "fonte": "CNBC",
-            "valore": 134.93
+            "valore": 136.02
           }
         ],
         "giorno precedente": [
@@ -78,20 +78,20 @@
     },
     {
       "indice": "Anthropic (azioni)",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": true,
       "inizio_anno": 97.16999816894531,
       "massimo_anno": 155.07000732421875,
-      "attuale": 137.85,
+      "attuale": 149.8300018310547,
       "massimo_storico": 155.07000732421875,
       "data_massimo_storico": "2026-12-18",
       "serie_completa": true,
       "giorno_precedente": 148.5,
       "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": -7.17,
-      "da_inizio_anno_pct": 41.86,
-      "dal_massimo_anno_pct": -11.1,
-      "dal_massimo_storico_pct": -11.1,
+      "da_giorno_precedente_pct": 0.9,
+      "da_inizio_anno_pct": 54.19,
+      "dal_massimo_anno_pct": -3.38,
+      "dal_massimo_storico_pct": -3.38,
       "apertura": "09:30 ora di New York",
       "verifica": "singola",
       "fonti": [
@@ -111,11 +111,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 137.85
+            "valore": 149.8300018310547
           },
           {
             "fonte": "CNBC",
-            "valore": 137.85
+            "valore": 149.55
           }
         ],
         "giorno precedente": [
@@ -146,20 +146,20 @@
     },
     {
       "indice": "SpaceX (azioni)",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": true,
       "inizio_anno": 160.9499969482422,
       "massimo_anno": 211.38999938964844,
-      "attuale": 150.35,
+      "attuale": 158.86500549316406,
       "massimo_storico": 211.38999938964844,
       "data_massimo_storico": "2026-06-16",
       "serie_completa": true,
       "giorno_precedente": 151.77000427246094,
       "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": -0.94,
-      "da_inizio_anno_pct": -6.59,
-      "dal_massimo_anno_pct": -28.88,
-      "dal_massimo_storico_pct": -28.88,
+      "da_giorno_precedente_pct": 4.67,
+      "da_inizio_anno_pct": -1.3,
+      "dal_massimo_anno_pct": -24.85,
+      "dal_massimo_storico_pct": -24.85,
       "apertura": "09:30 ora di New York",
       "verifica": "singola",
       "fonti": [
@@ -179,11 +179,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 150.35
+            "valore": 158.86500549316406
           },
           {
             "fonte": "CNBC",
-            "valore": 150.35
+            "valore": 158.72
           }
         ],
         "giorno precedente": [
