@@ -5,6 +5,8 @@ on:
     # GitHub usa l'ora UTC, non conosce l'ora legale e spesso fa partire le esecuzioni in ritardo.
     # Per questo ogni orario e' messo piu' volte (ora solare, ora legale, un tentativo di riserva)
     # e il passo "Controlla l'ora" lascia correre una sola esecuzione per ogni aggiornamento.
+    # Gli orari precisi li da' cron-job.org, che avvia il flusso con "workflow_dispatch" (qui sotto):
+    # queste righe fanno da riserva se l'avvio esterno non parte.
     # Borsa italiana (aperta 9:00-17:30), un aggiornamento ogni ora e mezza, ora italiana:
     #   10:07  11:37  13:07  14:37  16:07  17:37 (subito dopo la chiusura delle 17:30)
     - cron: "7 8,9,11,12,14,15 * * 1-5"
@@ -68,12 +70,8 @@ jobs:
         if: steps.ora.outputs.vai == 'si'
         with:
           python-version: "3.12"
-      - name: Genera le pagine (borse ed ETF)
+      - name: Genera le pagine (borse, azioni, ETF, materie prime)
         if: steps.ora.outputs.vai == 'si'
-        env:
-          # Chiavi gratuite, facoltative: si salvano in Settings > Secrets and variables > Actions.
-          STOOQ_APIKEY: ${{ secrets.STOOQ_APIKEY }}
-          FMP_APIKEY: ${{ secrets.FMP_APIKEY }}
         run: python aggiorna_borse.py --out docs/index.html
       - name: Salva le modifiche
         if: steps.ora.outputs.vai == 'si'
