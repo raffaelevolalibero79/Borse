@@ -14,16 +14,16 @@
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3598.10009765625,
+      "attuale": 3603.699951171875,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
       "giorno_precedente": 3607.300048828125,
       "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": -0.26,
-      "da_inizio_anno_pct": -17.12,
-      "dal_massimo_anno_pct": -32.35,
-      "dal_massimo_storico_pct": -32.35,
+      "da_giorno_precedente_pct": -0.1,
+      "da_inizio_anno_pct": -16.99,
+      "dal_massimo_anno_pct": -32.24,
+      "dal_massimo_storico_pct": -32.24,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "verifica": "singola",
       "fonti": [
@@ -43,11 +43,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3598.10009765625
+            "valore": 3603.699951171875
           },
           {
             "fonte": "CNBC",
-            "valore": 3598.1
+            "valore": 3602.4
           }
         ],
         "giorno precedente": [
@@ -82,16 +82,16 @@
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 41.07500076293945,
+      "attuale": 41.18000030517578,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
       "giorno_precedente": 40.97700119018555,
       "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 0.24,
-      "da_inizio_anno_pct": -41.43,
-      "dal_massimo_anno_pct": -64.31,
-      "dal_massimo_storico_pct": -64.31,
+      "da_giorno_precedente_pct": 0.5,
+      "da_inizio_anno_pct": -41.28,
+      "dal_massimo_anno_pct": -64.22,
+      "dal_massimo_storico_pct": -64.22,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "verifica": "singola",
       "fonti": [
@@ -111,11 +111,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 41.07500076293945
+            "valore": 41.18000030517578
           },
           {
             "fonte": "CNBC",
-            "valore": 41.075
+            "valore": 41.16
           }
         ],
         "giorno precedente": [
@@ -150,16 +150,16 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 90.61000061035156,
+      "attuale": 90.55000305175781,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 93.9000015258789,
       "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": -3.5,
-      "da_inizio_anno_pct": 48.91,
-      "dal_massimo_anno_pct": -23.44,
-      "dal_massimo_storico_pct": -37.97,
+      "da_giorno_precedente_pct": -3.57,
+      "da_inizio_anno_pct": 48.81,
+      "dal_massimo_anno_pct": -23.49,
+      "dal_massimo_storico_pct": -38.01,
       "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "verifica": "discordanti",
       "fonti": [
@@ -182,11 +182,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 90.61000061035156
+            "valore": 90.55000305175781
           },
           {
             "fonte": "CNBC",
-            "valore": 93.04
+            "valore": 92.93
           }
         ],
         "giorno precedente": [
