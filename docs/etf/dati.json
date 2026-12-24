@@ -10,28 +10,24 @@
   "indici": [
     {
       "indice": "Fineco AM Passive Underlyings 9",
-      "data": "2026-12-22",
+      "data": "2026-12-23",
       "da_quotazione": false,
       "inizio_anno": 114.125,
       "massimo_anno": 133.50900268554688,
-      "attuale": 129.97999572753906,
+      "attuale": 130.50999450683594,
       "massimo_storico": 133.50900268554688,
       "data_massimo_storico": "2026-10-07",
       "serie_completa": true,
-      "giorno_precedente": 129.62100219726562,
-      "data_giorno_precedente": "2026-12-21",
-      "da_giorno_precedente_pct": 0.28,
-      "da_inizio_anno_pct": 13.89,
-      "dal_massimo_anno_pct": -2.64,
-      "dal_massimo_storico_pct": -2.64,
+      "giorno_precedente": 129.97999572753906,
+      "data_giorno_precedente": "2026-12-22",
+      "da_giorno_precedente_pct": 0.41,
+      "da_inizio_anno_pct": 14.36,
+      "dal_massimo_anno_pct": -2.25,
+      "dal_massimo_storico_pct": -2.25,
       "apertura": "valore (NAV) pubblicato una volta al giorno, senza orario di apertura",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-11",
-              125.299
-            ],
             [
               "2026-12-14",
               125.288
@@ -51,6 +47,10 @@
             [
               "2026-12-22",
               129.98
+            ],
+            [
+              "2026-12-23",
+              130.51
             ]
           ]
         },
@@ -63,9 +63,11 @@
         "Yahoo",
         "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 2 (Yahoo, Borsa Italiana), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
+        "Borsa Italiana ferma al 22/12 (non confrontata)",
+        "prezzo attuale: una sola fonte (Yahoo)",
         "giorno precedente: una sola fonte (Yahoo)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
@@ -76,17 +78,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 129.97999572753906
-          },
-          {
-            "fonte": "Borsa Italiana",
-            "valore": 129.98
+            "valore": 130.50999450683594
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 129.62100219726562
+            "valore": 129.97999572753906
           }
         ],
         "inizio anno": [
