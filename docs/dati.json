@@ -10,28 +10,24 @@
   "indici": [
     {
       "indice": "S&P 500 (USA)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": false,
       "inizio_anno": 6845.5,
       "massimo_anno": 7818.93017578125,
-      "attuale": 7378.43994140625,
+      "attuale": 7427.81982421875,
       "massimo_storico": 7818.93017578125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 7318.06982421875,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 0.82,
-      "da_inizio_anno_pct": 7.79,
-      "dal_massimo_anno_pct": -5.63,
-      "dal_massimo_storico_pct": -5.63,
+      "giorno_precedente": 7378.43994140625,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 0.67,
+      "da_inizio_anno_pct": 8.51,
+      "dal_massimo_anno_pct": -5.0,
+      "dal_massimo_storico_pct": -5.0,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              6974.0801
-            ],
             [
               "2026-12-17",
               7196.6001
@@ -51,11 +47,15 @@
             [
               "2026-12-23",
               7378.4399
+            ],
+            [
+              "2026-12-24",
+              7427.8198
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 7349.16,
+          "Yahoo": 7378.44,
           "CNBC": 7378.44
         }
       },
@@ -77,17 +77,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 7378.43994140625
+            "valore": 7427.81982421875
           },
           {
             "fonte": "CNBC",
-            "valore": 7378.44
+            "valore": 7427.82
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 7318.06982421875
+            "valore": 7378.43994140625
           }
         ],
         "inizio anno": [
@@ -112,28 +112,24 @@
     },
     {
       "indice": "Nasdaq Comp. (USA)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": false,
       "inizio_anno": 23241.990234375,
       "massimo_anno": 27599.7890625,
-      "attuale": 25028.9609375,
+      "attuale": 25224.80078125,
       "massimo_storico": 27599.7890625,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 24745.98046875,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 1.14,
-      "da_inizio_anno_pct": 7.69,
-      "dal_massimo_anno_pct": -9.31,
-      "dal_massimo_storico_pct": -9.31,
+      "giorno_precedente": 25028.9609375,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 0.78,
+      "da_inizio_anno_pct": 8.53,
+      "dal_massimo_anno_pct": -8.61,
+      "dal_massimo_storico_pct": -8.61,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              23448.5
-            ],
             [
               "2026-12-17",
               24420.1797
@@ -153,11 +149,15 @@
             [
               "2026-12-23",
               25028.9609
+            ],
+            [
+              "2026-12-24",
+              25224.8008
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 24745.98,
+          "Yahoo": 25028.963,
           "CNBC": 25028.962
         }
       },
@@ -179,17 +179,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 25028.9609375
+            "valore": 25224.80078125
           },
           {
             "fonte": "CNBC",
-            "valore": 25028.962
+            "valore": 25224.801
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 24745.98046875
+            "valore": 25028.9609375
           }
         ],
         "inizio anno": [
@@ -214,28 +214,24 @@
     },
     {
       "indice": "Nasdaq 100 (USA)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": false,
       "inizio_anno": 25249.849609375,
       "massimo_anno": 31224.470703125,
-      "attuale": 27865.0390625,
+      "attuale": 28084.138671875,
       "massimo_storico": 31224.470703125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 27528.259765625,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 1.22,
-      "da_inizio_anno_pct": 10.36,
-      "dal_massimo_anno_pct": -10.76,
-      "dal_massimo_storico_pct": -10.76,
+      "giorno_precedente": 27865.0390625,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 0.79,
+      "da_inizio_anno_pct": 11.22,
+      "dal_massimo_anno_pct": -10.06,
+      "dal_massimo_storico_pct": -10.06,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              26252.6797
-            ],
             [
               "2026-12-17",
               27406.2891
@@ -255,11 +251,15 @@
             [
               "2026-12-23",
               27865.0391
+            ],
+            [
+              "2026-12-24",
+              28084.1387
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 27528.256,
+          "Yahoo": 27865.043,
           "CNBC": 27865.042
         }
       },
@@ -281,17 +281,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 27865.0390625
+            "valore": 28084.138671875
           },
           {
             "fonte": "CNBC",
-            "valore": 27865.042
+            "valore": 28084.123
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 27528.259765625
+            "valore": 27865.0390625
           }
         ],
         "inizio anno": [
@@ -316,28 +316,24 @@
     },
     {
       "indice": "Dow Jones (USA)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": false,
       "inizio_anno": 48063.2890625,
       "massimo_anno": 54349.12109375,
-      "attuale": 50106.4609375,
+      "attuale": 50455.37890625,
       "massimo_storico": 54349.12109375,
       "data_massimo_storico": "2026-08-05",
       "serie_completa": true,
-      "giorno_precedente": 49781.23046875,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 0.65,
-      "da_inizio_anno_pct": 4.25,
-      "dal_massimo_anno_pct": -7.81,
-      "dal_massimo_storico_pct": -7.81,
+      "giorno_precedente": 50106.4609375,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 0.7,
+      "da_inizio_anno_pct": 4.98,
+      "dal_massimo_anno_pct": -7.16,
+      "dal_massimo_storico_pct": -7.16,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              47916.4219
-            ],
             [
               "2026-12-17",
               48973.7891
@@ -357,11 +353,15 @@
             [
               "2026-12-23",
               50106.4609
+            ],
+            [
+              "2026-12-24",
+              50455.3789
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 49799.8,
+          "Yahoo": 50106.46,
           "CNBC": 50106.46
         }
       },
@@ -383,17 +383,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 50106.4609375
+            "valore": 50455.37890625
           },
           {
             "fonte": "CNBC",
-            "valore": 50106.46
+            "valore": 50456.06
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 49781.23046875
+            "valore": 50106.4609375
           }
         ],
         "inizio anno": [
@@ -935,7 +935,7 @@
       "da_quotazione": false,
       "inizio_anno": 50339.48046875,
       "massimo_anno": 72366.34375,
-      "attuale": 60615.390625,
+      "attuale": 60615.39,
       "massimo_storico": 72366.34375,
       "data_massimo_storico": "2026-06-25",
       "serie_completa": true,
@@ -971,7 +971,7 @@
             ],
             [
               "2026-12-24",
-              60615.3906
+              60615.39
             ]
           ]
         },
@@ -998,7 +998,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 60615.390625
+            "valore": 60615.39
           },
           {
             "fonte": "CNBC",

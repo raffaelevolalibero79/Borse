@@ -10,28 +10,24 @@
   "indici": [
     {
       "indice": "Nvidia (azioni)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": false,
       "inizio_anno": 186.5,
       "massimo_anno": 239.24000549316406,
-      "attuale": 140.80999755859375,
+      "attuale": 142.70989990234375,
       "massimo_storico": 239.24000549316406,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 134.92999267578125,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 4.36,
-      "da_inizio_anno_pct": -24.5,
-      "dal_massimo_anno_pct": -41.14,
-      "dal_massimo_storico_pct": -41.14,
+      "giorno_precedente": 140.80999755859375,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 1.35,
+      "da_inizio_anno_pct": -23.48,
+      "dal_massimo_anno_pct": -40.35,
+      "dal_massimo_storico_pct": -40.35,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              123.28
-            ],
             [
               "2026-12-17",
               137.77
@@ -51,11 +47,15 @@
             [
               "2026-12-23",
               140.81
+            ],
+            [
+              "2026-12-24",
+              142.7099
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 134.93,
+          "Yahoo": 140.81,
           "CNBC": 140.81
         }
       },
@@ -77,17 +77,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 140.80999755859375
+            "valore": 142.70989990234375
           },
           {
             "fonte": "CNBC",
-            "valore": 140.81
+            "valore": 142.55
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 134.92999267578125
+            "valore": 140.80999755859375
           }
         ],
         "inizio anno": [
@@ -112,28 +112,24 @@
     },
     {
       "indice": "Anthropic (azioni)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": true,
       "inizio_anno": 97.16999816894531,
-      "massimo_anno": 155.07000732421875,
-      "attuale": 152.91000366210938,
-      "massimo_storico": 155.07000732421875,
-      "data_massimo_storico": "2026-12-18",
+      "massimo_anno": 158.9550018310547,
+      "attuale": 158.9550018310547,
+      "massimo_storico": 158.9550018310547,
+      "data_massimo_storico": "2026-12-24",
       "serie_completa": true,
-      "giorno_precedente": 137.85000610351562,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 10.92,
-      "da_inizio_anno_pct": 57.36,
-      "dal_massimo_anno_pct": -1.39,
-      "dal_massimo_storico_pct": -1.39,
+      "giorno_precedente": 152.91000366210938,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 3.95,
+      "da_inizio_anno_pct": 63.58,
+      "dal_massimo_anno_pct": 0.0,
+      "dal_massimo_storico_pct": 0.0,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              131.4
-            ],
             [
               "2026-12-17",
               137.5
@@ -153,11 +149,15 @@
             [
               "2026-12-23",
               152.91
+            ],
+            [
+              "2026-12-24",
+              158.955
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 137.85,
+          "Yahoo": 152.91,
           "CNBC": 152.91
         }
       },
@@ -179,17 +179,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 152.91000366210938
+            "valore": 158.9550018310547
           },
           {
             "fonte": "CNBC",
-            "valore": 152.91
+            "valore": 158.92
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 137.85000610351562
+            "valore": 152.91000366210938
           }
         ],
         "inizio anno": [
@@ -201,41 +201,37 @@
         "massimo annuale": [
           {
             "fonte": "Yahoo",
-            "valore": 155.07000732421875
+            "valore": 158.9550018310547
           }
         ],
         "massimo storico": [
           {
             "fonte": "Yahoo",
-            "valore": 155.07000732421875
+            "valore": 158.9550018310547
           }
         ]
       }
     },
     {
       "indice": "SpaceX (azioni)",
-      "data": "2026-12-23",
+      "data": "2026-12-24",
       "da_quotazione": true,
       "inizio_anno": 160.9499969482422,
       "massimo_anno": 211.38999938964844,
-      "attuale": 154.91000366210938,
+      "attuale": 156.46029663085938,
       "massimo_storico": 211.38999938964844,
       "data_massimo_storico": "2026-06-16",
       "serie_completa": true,
-      "giorno_precedente": 150.35000610351562,
-      "data_giorno_precedente": "2026-12-22",
-      "da_giorno_precedente_pct": 3.03,
-      "da_inizio_anno_pct": -3.75,
-      "dal_massimo_anno_pct": -26.72,
-      "dal_massimo_storico_pct": -26.72,
+      "giorno_precedente": 154.91000366210938,
+      "data_giorno_precedente": "2026-12-23",
+      "da_giorno_precedente_pct": 1.0,
+      "da_inizio_anno_pct": -2.79,
+      "dal_massimo_anno_pct": -25.99,
+      "dal_massimo_storico_pct": -25.99,
       "apertura": "09:30 ora di New York",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              147.21
-            ],
             [
               "2026-12-17",
               152.41
@@ -255,11 +251,15 @@
             [
               "2026-12-23",
               154.91
+            ],
+            [
+              "2026-12-24",
+              156.4603
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 150.35,
+          "Yahoo": 154.91,
           "CNBC": 154.91
         }
       },
@@ -281,17 +281,17 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 154.91000366210938
+            "valore": 156.46029663085938
           },
           {
             "fonte": "CNBC",
-            "valore": 154.91
+            "valore": 156.44
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 150.35000610351562
+            "valore": 154.91000366210938
           }
         ],
         "inizio anno": [
