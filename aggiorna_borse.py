@@ -47,7 +47,14 @@ ORDINE DELLE SCHEDE
   L'orario e' quello della sessione continua della borsa principale, in ora locale (tabella APERTURE).
   Per i futures (oro, argento, Brent) e' l'inizio della sessione giornaliera. A parita' di orario vale
   l'ordine degli elenchi. Ogni nuovo strumento DEVE avere una riga in APERTURE, altrimenti il programma
-  si ferma e dice quale manca.
+  si ferma e dice quale manca. UNICA ECCEZIONE: la pagina ETF, ordinata dal rendimento da inizio anno
+  piu' alto al piu' basso.
+
+GIORNO PRECEDENTE
+  Con la serie completa si confronta con la chiusura del giorno prima e se ne scrive la data. Se nella
+  serie mancano giorni di borsa si usa la "chiusura precedente" dichiarata dalle fonti (Yahoo, CNBC) e la
+  scheda scrive "Rispetto alla chiusura precedente". Senza nemmeno quella, avviso arancione. In dati.json
+  la sezione "diagnostica" riporta le ultime barre di ogni fonte e le chiusure dichiarate.
 
 EURIBOR 3 MESI: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
   ritardo), confrontata con euribor-rates.eu sui giorni in comune.
@@ -261,26 +268,39 @@ def fonte_yahoo(voce, ctx):
         try:
             serie = estrai_serie_yahoo(json.loads(scarica_testo(urls)))
             if serie:
-                return {"serie": completa_con_ultimo_mese(serie, simbolo), "completo": intero}
+                serie, prec = completa_con_ultimo_mese(serie, simbolo)
+                return {"serie": serie, "completo": intero, "chiusura_precedente": prec}
         except Exception as e:
             ultimo = e
     raise ultimo
 
 
 def completa_con_ultimo_mese(serie, simbolo):
-    """Le richieste su tutta la storia a volte hanno giorni recenti vuoti o in ritardo. Si chiede anche
-    l'ultimo mese e, per le date che contiene, si usano quei valori. Se la richiesta fallisce non cambia nulla."""
-    urls = ["https://%s/v8/finance/chart/%s?range=1mo&interval=1d" % (h, simbolo) for h in YAHOO_HOSTS]
+    """Ritorna (serie, chiusura_precedente).
+    - Le richieste su tutta la storia a volte hanno giorni recenti vuoti: si chiede anche l'ultimo mese e, per le
+      date che contiene, si usano quei valori.
+    - La chiusura precedente "dichiarata" da Yahoo (quella che mostra come "Previous close") si legge da una
+      richiesta di un solo giorno: serve a calcolare la variazione giornaliera anche se mancano giorni nella serie.
+    Se una richiesta fallisce, quella parte resta com'era."""
+    def scarica(parametri):
+        urls = ["https://%s/v8/finance/chart/%s?%s" % (h, simbolo, parametri) for h in YAHOO_HOSTS]
+        return json.loads(scarica_testo(urls))
     try:
-        recenti = estrai_serie_yahoo(json.loads(scarica_testo(urls)))
+        recenti = estrai_serie_yahoo(scarica("range=1mo&interval=1d"))
+        if recenti:
+            per_data = dict(serie)
+            per_data.update(dict(recenti))
+            serie = sorted(per_data.items())
     except Exception as e:
         print("AVVISO Yahoo - ultimo mese non disponibile per %s: %s" % (simbolo, e), file=sys.stderr)
-        return serie
-    if not recenti:
-        return serie
-    per_data = dict(serie)
-    per_data.update(dict(recenti))
-    return sorted(per_data.items())
+    precedente = None
+    try:
+        meta = scarica("range=1d&interval=15m")["chart"]["result"][0]["meta"]
+        p = meta.get("chartPreviousClose")
+        precedente = float(p) if valore_valido(p) else None
+    except Exception as e:
+        print("AVVISO Yahoo - chiusura precedente non disponibile per %s: %s" % (simbolo, e), file=sys.stderr)
+    return serie, precedente
 
 
 def _moex_percorso(prefisso, sim, da, a, contesto=None):
@@ -387,8 +407,12 @@ def scarica_cnbc(simboli):
         try:
             valore = float(str(q["last"]).replace(",", ""))
             giorno = datetime.strptime(str(q["last_time"])[:10], "%Y-%m-%d").date()
+            try:
+                prec = float(str(q.get("previous_day_closing")).replace(",", ""))
+            except (TypeError, ValueError):
+                prec = None
             if valore_valido(valore):
-                out[q["symbol"]] = (giorno, valore)
+                out[q["symbol"]] = (giorno, valore, prec if valore_valido(prec) else None)
         except (KeyError, ValueError, TypeError):
             continue
     return out
@@ -400,7 +424,7 @@ def fonte_cnbc(voce, ctx):
     q = ctx["cnbc"].get(voce["cnbc"])
     if not q:
         raise RuntimeError("simbolo %s senza risposta" % voce["cnbc"])
-    return {"ultimo": q}
+    return {"ultimo": (q[0], q[1]), "chiusura_precedente": q[2] if len(q) > 2 else None}
 
 
 def prepara_fonti():
@@ -495,6 +519,16 @@ def elabora(voce, fonti):
         data_precedente = data_piu_comune([d for _, d, _ in prec_giorno])
         precedente = consenso([(fn, v) for fn, d, v in prec_giorno if d == data_precedente], tol_prezzo)
         controlli["giorno precedente"] = precedente
+    # Se tra quel giorno e la data di riferimento mancano giorni di borsa, la serie ha buchi: si usano le
+    # chiusure precedenti dichiarate dalle fonti (Yahoo "Previous close", CNBC), senza indicare una data.
+    buchi = (sum(1 for k in range(1, (data_rif - data_precedente).days)
+                 if (data_precedente + timedelta(days=k)).weekday() < 5) if data_precedente else 99)
+    dichiarate = [(fn, r["chiusura_precedente"]) for fn, r in fonti if valore_valido(r.get("chiusura_precedente"))]
+    if buchi >= 1 and dichiarate:
+        precedente = consenso(dichiarate, tol_prezzo)
+        data_precedente = None
+        controlli["giorno precedente"] = precedente
+        buchi = 0
 
     # inizio anno
     inizi = []
@@ -576,11 +610,8 @@ def elabora(voce, fonti):
         for a_ in r_.get("avvisi", []):
             if a_ not in avvisi:
                 avvisi.append(a_)
-    if data_precedente:
-        mancanti = sum(1 for k in range(1, (data_rif - data_precedente).days)
-                       if (data_precedente + timedelta(days=k)).weekday() < 5)
-        if mancanti >= 2:
-            avvisi.append("la variazione e' sul %s: nei dati mancano %d giorni di borsa" % (data_precedente.strftime("%d/%m"), mancanti))
+    if data_precedente and buchi >= 2:
+        avvisi.append("la variazione e' sul %s: nei dati mancano %d giorni di borsa" % (data_precedente.strftime("%d/%m"), buchi))
     giorni_fermo = (adesso_italia().date() - data_rif).days
     if giorni_fermo > 5:
         avvisi.append("ultimo dato di %d giorni fa" % giorni_fermo)
@@ -606,6 +637,10 @@ def elabora(voce, fonti):
         "verifica": esito,
         "fonti_txt": fonti_txt,
         "avvisi": avvisi,
+        "diagnostica": {
+            "ultime_barre": {fn: [(d.isoformat(), round(c, 4)) for d, c in serie[-6:]] for fn, serie, _ in serie_fonti},
+            "chiusura_precedente_dichiarata": {fn: v for fn, v in dichiarate},
+        },
         "note": note,
         "dettagli": {k: [{"fonte": m, "valore": w} for m, w in c["valori"]] for k, c in controlli.items()},
     }
@@ -718,8 +753,11 @@ def scheda(r):
                      'giorno di quotazione</div>' % data_it(r["data_inizio"], True))
     if r.get("precedente"):
         giorno = (attuale / r["precedente"] - 1) * 100
-        gp = (" (%s)" % data_it(r["data_precedente"])) if r.get("data_precedente") else ""
-        riga_giorno = '<div class="s">Rispetto al giorno precedente%s: <b>%s</b></div>' % (gp, f_pct(giorno))
+        if r.get("data_precedente"):
+            etichetta = "Rispetto al giorno precedente (%s)" % data_it(r["data_precedente"])
+        else:
+            etichetta = "Rispetto alla chiusura precedente"
+        riga_giorno = '<div class="s">%s: <b>%s</b></div>' % (etichetta, f_pct(giorno))
     else:
         riga_giorno = ""
     extra = ""
@@ -976,7 +1014,7 @@ NOTA_MATERIE = (NOTA_COMUNE + "Oro, argento e Brent sono contratti futures a sca
                 "Solo a scopo informativo.")
 NOTA_AZIONI = (NOTA_COMUNE + "Per le societa' quotate da meno di un anno la variazione parte dalla chiusura del primo "
                "giorno di quotazione. Variazioni sul prezzo, senza dividendi. Solo a scopo informativo.")
-NOTA_ETF = (NOTA_COMUNE + "Prezzi di borsa nella valuta di quotazione, sulla borsa indicata dal simbolo. Variazioni sul "
+NOTA_ETF = (NOTA_COMUNE.replace(NOTA_ORDINE, "") + "Ordine delle schede: dal rendimento da inizio anno piu' alto al piu' basso. Prezzi di borsa nella valuta di quotazione, sulla borsa indicata dal simbolo. Variazioni sul "
             "prezzo: negli ETF a distribuzione non comprendono i proventi incassati, in quelli ad accumulazione sono "
             "gia' nel prezzo. Solo a scopo informativo.")
 PAGINE = dict(
@@ -985,7 +1023,7 @@ PAGINE = dict(
     azioni=dict(titolo="Azioni da inizio anno", nota=NOTA_AZIONI, prefisso="../",
                 sotto="Ordinate per orario di apertura del mercato (ora italiana)."),
     etf=dict(titolo="ETF da inizio anno", nota=NOTA_ETF, prefisso="../",
-             sotto="Ordinati per orario di apertura del mercato (ora italiana)."),
+             sotto="Ordinati dal rendimento da inizio anno piu' alto al piu' basso."),
     materie=dict(titolo="Materie prime ed Euribor", nota=NOTA_MATERIE, prefisso="../",
                  sotto="Ordinate per orario di apertura della sessione (ora italiana); Euribor in fondo."),
 )
@@ -993,7 +1031,10 @@ PAGINE = dict(
 
 def pagina(risultati, errori, info, chiave, extra_html=""):
     cfg = PAGINE[chiave]
-    ordinati = sorted(risultati, key=lambda r: r["ordine_apertura"])
+    if chiave == "etf":      # solo gli ETF: dal rendimento da inizio anno piu' alto al piu' basso
+        ordinati = sorted(risultati, key=lambda r: r["attuale"] / r["inizio"], reverse=True)
+    else:
+        ordinati = sorted(risultati, key=lambda r: r["ordine_apertura"])
     corpo = "".join(scheda(r) for r in ordinati) + extra_html
     if errori:
         corpo += '<p class="n">Non disponibili oggi: %s.</p>' % esc(
@@ -1034,7 +1075,7 @@ def scrivi_pagina(percorso, risultati, errori, info, chiave, extra_html="", extr
             "da_inizio_anno_pct": round((r["attuale"] / r["inizio"] - 1) * 100, 2),
             "dal_massimo_anno_pct": round((r["attuale"] / r["massimo"] - 1) * 100, 2),
             "dal_massimo_storico_pct": round((r["attuale"] / r["storico"] - 1) * 100, 2),
-            "apertura": r.get("apertura_txt"), "verifica": r["verifica"], "fonti": r["fonti"], "fonti_usate": r["fonti_txt"],
+            "apertura": r.get("apertura_txt"), "diagnostica": r.get("diagnostica"), "verifica": r["verifica"], "fonti": r["fonti"], "fonti_usate": r["fonti_txt"],
             "avvisi": r["avvisi"], "note": r["note"],
             "fonti_senza_dati": r.get("falliti", []), "dettagli": r["dettagli"],
         })
