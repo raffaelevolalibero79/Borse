@@ -14,16 +14,16 @@
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3672.300048828125,
+      "attuale": 3665.0,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
       "giorno_precedente": 3618.60009765625,
       "data_giorno_precedente": "2026-12-23",
-      "da_giorno_precedente_pct": 1.48,
-      "da_inizio_anno_pct": -15.41,
-      "dal_massimo_anno_pct": -30.95,
-      "dal_massimo_storico_pct": -30.95,
+      "da_giorno_precedente_pct": 1.28,
+      "da_inizio_anno_pct": -15.57,
+      "dal_massimo_anno_pct": -31.09,
+      "dal_massimo_storico_pct": -31.09,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -50,7 +50,7 @@
             ],
             [
               "2026-12-24",
-              3672.3
+              3665.0
             ]
           ]
         },
@@ -77,11 +77,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3672.300048828125
+            "valore": 3665.0
           },
           {
             "fonte": "CNBC",
-            "valore": 3672.3
+            "valore": 3665.2
           }
         ],
         "giorno precedente": [
@@ -116,16 +116,16 @@
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 42.86000061035156,
+      "attuale": 42.73500061035156,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
       "giorno_precedente": 41.46099853515625,
       "data_giorno_precedente": "2026-12-23",
-      "da_giorno_precedente_pct": 3.37,
-      "da_inizio_anno_pct": -38.89,
-      "dal_massimo_anno_pct": -62.76,
-      "dal_massimo_storico_pct": -62.76,
+      "da_giorno_precedente_pct": 3.07,
+      "da_inizio_anno_pct": -39.07,
+      "dal_massimo_anno_pct": -62.86,
+      "dal_massimo_storico_pct": -62.86,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -152,7 +152,7 @@
             ],
             [
               "2026-12-24",
-              42.86
+              42.735
             ]
           ]
         },
@@ -179,11 +179,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 42.86000061035156
+            "valore": 42.73500061035156
           },
           {
             "fonte": "CNBC",
-            "valore": 42.86
+            "valore": 42.735
           }
         ],
         "giorno precedente": [
@@ -218,16 +218,16 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 88.06999969482422,
+      "attuale": 88.25,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 90.6500015258789,
       "data_giorno_precedente": "2026-12-23",
-      "da_giorno_precedente_pct": -2.85,
-      "da_inizio_anno_pct": 44.73,
-      "dal_massimo_anno_pct": -25.59,
-      "dal_massimo_storico_pct": -39.71,
+      "da_giorno_precedente_pct": -2.65,
+      "da_inizio_anno_pct": 45.03,
+      "dal_massimo_anno_pct": -25.43,
+      "dal_massimo_storico_pct": -39.59,
       "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -254,7 +254,7 @@
             ],
             [
               "2026-12-24",
-              88.07
+              88.25
             ]
           ]
         },
@@ -284,11 +284,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 88.06999969482422
+            "valore": 88.25
           },
           {
             "fonte": "CNBC",
-            "valore": 90.23
+            "valore": 90.51
           }
         ],
         "giorno precedente": [
@@ -337,10 +337,10 @@
         "serie_dal": "2021-01-01"
       },
       "attuale": {
-        "data": "2026-12-22",
-        "valore": 2.939
+        "data": "2026-12-23",
+        "valore": 2.948
       },
-      "da_inizio_anno_pp": 0.913,
+      "da_inizio_anno_pp": 0.922,
       "note": [
         "Confermato da due fonti (Banca di Finlandia ed euribor-rates.eu) su 10 giorni in comune."
       ]
