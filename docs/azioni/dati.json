@@ -116,7 +116,7 @@
       "da_quotazione": true,
       "inizio_anno": 97.16999816894531,
       "massimo_anno": 155.07000732421875,
-      "attuale": 152.91,
+      "attuale": 152.91000366210938,
       "massimo_storico": 155.07000732421875,
       "data_massimo_storico": "2026-12-18",
       "serie_completa": true,
@@ -179,7 +179,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 152.91
+            "valore": 152.91000366210938
           },
           {
             "fonte": "CNBC",
@@ -218,7 +218,7 @@
       "da_quotazione": true,
       "inizio_anno": 160.9499969482422,
       "massimo_anno": 211.38999938964844,
-      "attuale": 154.91,
+      "attuale": 154.91000366210938,
       "massimo_storico": 211.38999938964844,
       "data_massimo_storico": "2026-06-16",
       "serie_completa": true,
@@ -281,7 +281,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 154.91
+            "valore": 154.91000366210938
           },
           {
             "fonte": "CNBC",
