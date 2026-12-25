@@ -55,7 +55,7 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 129.621
+          "Yahoo": 129.98
         }
       },
       "verifica": "singola",
@@ -63,11 +63,9 @@
         "Yahoo",
         "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 2 (Yahoo, Borsa Italiana), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "Borsa Italiana ferma al 22/12 (non confrontata)",
-        "prezzo attuale: una sola fonte (Yahoo)",
         "giorno precedente: una sola fonte (Yahoo)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
@@ -79,6 +77,10 @@
           {
             "fonte": "Yahoo",
             "valore": 130.50999450683594
+          },
+          {
+            "fonte": "Borsa Italiana",
+            "valore": 130.51
           }
         ],
         "giorno precedente": [
@@ -578,7 +580,7 @@
       "da_quotazione": false,
       "inizio_anno": 73.0999984741211,
       "massimo_anno": 76.72200012207031,
-      "attuale": 69.36000061035156,
+      "attuale": 69.36,
       "massimo_storico": 86.74299621582031,
       "data_massimo_storico": "2024-12-06",
       "serie_completa": true,
@@ -636,7 +638,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 69.36000061035156
+            "valore": 69.36
           }
         ],
         "giorno precedente": [
