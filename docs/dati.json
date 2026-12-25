@@ -1327,28 +1327,24 @@
     },
     {
       "indice": "MOEX (Russia)",
-      "data": "2026-12-24",
+      "data": "2026-12-25",
       "da_quotazione": false,
       "inizio_anno": 2766.62,
       "massimo_anno": 2888.68,
-      "attuale": 2177.26,
+      "attuale": 2204.91,
       "massimo_storico": 2888.68,
       "data_massimo_storico": "2026-03-09",
       "serie_completa": false,
-      "giorno_precedente": 2192.48,
-      "data_giorno_precedente": "2026-12-23",
-      "da_giorno_precedente_pct": -0.69,
-      "da_inizio_anno_pct": -21.3,
-      "dal_massimo_anno_pct": -24.63,
-      "dal_massimo_storico_pct": -24.63,
+      "giorno_precedente": 2177.26,
+      "data_giorno_precedente": "2026-12-24",
+      "da_giorno_precedente_pct": 1.27,
+      "da_inizio_anno_pct": -20.3,
+      "dal_massimo_anno_pct": -23.67,
+      "dal_massimo_storico_pct": -23.67,
       "apertura": "09:50 ora di Mosca",
       "diagnostica": {
         "ultime_barre": {
           "MOEX": [
-            [
-              "2026-12-17",
-              2196.08
-            ],
             [
               "2026-12-18",
               2176.04
@@ -1368,6 +1364,10 @@
             [
               "2026-12-24",
               2177.26
+            ],
+            [
+              "2026-12-25",
+              2204.91
             ]
           ]
         },
@@ -1391,13 +1391,13 @@
         "prezzo attuale": [
           {
             "fonte": "MOEX",
-            "valore": 2177.26
+            "valore": 2204.91
           }
         ],
         "giorno precedente": [
           {
             "fonte": "MOEX",
-            "valore": 2192.48
+            "valore": 2177.26
           }
         ],
         "inizio anno": [
