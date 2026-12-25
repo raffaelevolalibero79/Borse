@@ -56,7 +56,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 7378.44,
-          "CNBC": 7430.93
+          "CNBC": 7378.44
         }
       },
       "verifica": "singola",
@@ -158,7 +158,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 25028.963,
-          "CNBC": 25187.151
+          "CNBC": 25028.962
         }
       },
       "verifica": "singola",
@@ -260,7 +260,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 27865.043,
-          "CNBC": 28003.512
+          "CNBC": 27865.042
         }
       },
       "verifica": "singola",
@@ -362,7 +362,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 50106.5,
-          "CNBC": 50539.15
+          "CNBC": 50106.46
         }
       },
       "verifica": "singola",
@@ -932,7 +932,7 @@
       "da_quotazione": false,
       "inizio_anno": 50339.48046875,
       "massimo_anno": 72366.34375,
-      "attuale": 60245.0390625,
+      "attuale": 60245.04,
       "massimo_storico": 72366.34375,
       "data_massimo_storico": "2026-06-25",
       "serie_completa": true,
@@ -968,7 +968,7 @@
             ],
             [
               "2026-12-25",
-              60245.0391
+              60245.04
             ]
           ]
         },
@@ -995,7 +995,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 60245.0390625
+            "valore": 60245.04
           },
           {
             "fonte": "CNBC",
