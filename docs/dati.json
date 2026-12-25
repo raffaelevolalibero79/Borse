@@ -1136,7 +1136,7 @@
       "da_quotazione": false,
       "inizio_anno": 3968.840087890625,
       "massimo_anno": 4242.57177734375,
-      "attuale": 3557.736572265625,
+      "attuale": 3557.737,
       "massimo_storico": 6092.05712890625,
       "data_massimo_storico": "2007-10-16",
       "serie_completa": true,
@@ -1172,7 +1172,7 @@
             ],
             [
               "2026-12-25",
-              3557.7366
+              3557.737
             ]
           ]
         },
@@ -1199,7 +1199,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3557.736572265625
+            "valore": 3557.737
           },
           {
             "fonte": "CNBC",
