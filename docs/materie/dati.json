@@ -332,8 +332,8 @@
         "valore": 2.026
       },
       "massimo_anno": {
-        "data": "2026-12-16",
-        "valore": 2.951
+        "data": "2026-12-24",
+        "valore": 2.971
       },
       "massimo_periodo": {
         "data": "2023-11-16",
@@ -341,12 +341,13 @@
         "serie_dal": "2021-01-01"
       },
       "attuale": {
-        "data": "2026-12-23",
-        "valore": 2.948
+        "data": "2026-12-24",
+        "valore": 2.971
       },
-      "da_inizio_anno_pp": 0.922,
+      "da_inizio_anno_pp": 0.945,
       "note": [
-        "Confermato da due fonti (Banca di Finlandia ed euribor-rates.eu) su 10 giorni in comune."
+        "Confermato da due fonti (Banca di Finlandia ed euribor-rates.eu) su 9 giorni in comune.",
+        "Il valore del 24/12/2026 e' solo su euribor-rates.eu: la Banca di Finlandia pubblica con un giorno di ritardo."
       ]
     }
   ]

@@ -580,7 +580,7 @@
       "da_quotazione": false,
       "inizio_anno": 73.0999984741211,
       "massimo_anno": 76.72200012207031,
-      "attuale": 69.36,
+      "attuale": 69.36000061035156,
       "massimo_storico": 86.74299621582031,
       "data_massimo_storico": "2024-12-06",
       "serie_completa": true,
@@ -638,7 +638,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 69.36
+            "valore": 69.36000061035156
           }
         ],
         "giorno precedente": [
