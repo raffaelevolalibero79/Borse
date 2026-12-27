@@ -463,7 +463,7 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 50635.37,
+          "Yahoo": 50635.4,
           "CNBC": 50635.37
         }
       },
@@ -565,7 +565,7 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 10907.42,
+          "Yahoo": 10907.4,
           "CNBC": 10907.42
         }
       },
@@ -932,7 +932,7 @@
       "da_quotazione": false,
       "inizio_anno": 50339.48046875,
       "massimo_anno": 72366.34375,
-      "attuale": 60245.04,
+      "attuale": 60245.0390625,
       "massimo_storico": 72366.34375,
       "data_massimo_storico": "2026-06-25",
       "serie_completa": true,
@@ -968,12 +968,12 @@
             ],
             [
               "2026-12-25",
-              60245.04
+              60245.0391
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 60615.39,
+          "Yahoo": 60615.4,
           "CNBC": 60615.39
         }
       },
@@ -995,7 +995,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 60245.04
+            "valore": 60245.0390625
           },
           {
             "fonte": "CNBC",
@@ -1136,7 +1136,7 @@
       "da_quotazione": false,
       "inizio_anno": 3968.840087890625,
       "massimo_anno": 4242.57177734375,
-      "attuale": 3557.737,
+      "attuale": 3557.737060546875,
       "massimo_storico": 6092.05712890625,
       "data_massimo_storico": "2007-10-16",
       "serie_completa": true,
@@ -1172,12 +1172,12 @@
             ],
             [
               "2026-12-25",
-              3557.737
+              3557.7371
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 3578.63,
+          "Yahoo": 3583.72,
           "CNBC": 3583.724
         }
       },
@@ -1199,7 +1199,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3557.737
+            "valore": 3557.737060546875
           },
           {
             "fonte": "CNBC",
