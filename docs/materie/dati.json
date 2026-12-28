@@ -14,16 +14,16 @@
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3618.199951171875,
+      "attuale": 3614.199951171875,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
       "giorno_precedente": 3646.7,
       "data_giorno_precedente": null,
-      "da_giorno_precedente_pct": -0.78,
-      "da_inizio_anno_pct": -16.65,
-      "dal_massimo_anno_pct": -31.97,
-      "dal_massimo_storico_pct": -31.97,
+      "da_giorno_precedente_pct": -0.89,
+      "da_inizio_anno_pct": -16.74,
+      "dal_massimo_anno_pct": -32.04,
+      "dal_massimo_storico_pct": -32.04,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -50,7 +50,7 @@
             ],
             [
               "2026-12-28",
-              3618.2
+              3614.2
             ]
           ]
         },
@@ -76,11 +76,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3618.199951171875
+            "valore": 3614.199951171875
           },
           {
             "fonte": "CNBC",
-            "valore": 3617.9
+            "valore": 3614.2
           }
         ],
         "giorno precedente": [
@@ -119,16 +119,16 @@
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 42.0099983215332,
+      "attuale": 41.94499969482422,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
       "giorno_precedente": 42.753,
       "data_giorno_precedente": null,
-      "da_giorno_precedente_pct": -1.74,
-      "da_inizio_anno_pct": -40.1,
-      "dal_massimo_anno_pct": -63.49,
-      "dal_massimo_storico_pct": -63.49,
+      "da_giorno_precedente_pct": -1.89,
+      "da_inizio_anno_pct": -40.19,
+      "dal_massimo_anno_pct": -63.55,
+      "dal_massimo_storico_pct": -63.55,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -155,7 +155,7 @@
             ],
             [
               "2026-12-28",
-              42.01
+              41.945
             ]
           ]
         },
@@ -181,11 +181,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 42.0099983215332
+            "valore": 41.94499969482422
           },
           {
             "fonte": "CNBC",
-            "valore": 41.995
+            "valore": 41.945
           }
         ],
         "giorno precedente": [
@@ -224,16 +224,16 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 88.62999725341797,
+      "attuale": 88.5999984741211,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 88.22,
       "data_giorno_precedente": null,
-      "da_giorno_precedente_pct": 0.46,
-      "da_inizio_anno_pct": 45.65,
-      "dal_massimo_anno_pct": -25.11,
-      "dal_massimo_storico_pct": -39.33,
+      "da_giorno_precedente_pct": 0.43,
+      "da_inizio_anno_pct": 45.6,
+      "dal_massimo_anno_pct": -25.14,
+      "dal_massimo_storico_pct": -39.35,
       "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -260,7 +260,7 @@
             ],
             [
               "2026-12-28",
-              88.63
+              88.6
             ]
           ]
         },
@@ -290,11 +290,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 88.62999725341797
+            "valore": 88.5999984741211
           },
           {
             "fonte": "CNBC",
-            "valore": 90.95
+            "valore": 90.99
           }
         ],
         "giorno precedente": [
