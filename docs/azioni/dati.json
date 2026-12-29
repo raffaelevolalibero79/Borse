@@ -56,7 +56,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 141.83,
-          "CNBC": 141.83
+          "CNBC": 141.85
         }
       },
       "verifica": "singola",
@@ -90,7 +90,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 141.83
+            "valore": 141.85
           }
         ],
         "inizio anno": [
@@ -161,17 +161,20 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 157.05,
-          "CNBC": 157.05
+          "CNBC": 154.16
         }
       },
-      "verifica": "singola",
+      "verifica": "discordanti",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [],
+      "avvisi": [
+        "le fonti non concordano su: giorno precedente"
+      ],
       "note": [
+        "giorno precedente: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -195,7 +198,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 157.05
+            "valore": 154.16
           }
         ],
         "inizio anno": [
@@ -266,17 +269,20 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 155.15,
-          "CNBC": 155.15
+          "CNBC": 154.47
         }
       },
-      "verifica": "singola",
+      "verifica": "discordanti",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [],
+      "avvisi": [
+        "le fonti non concordano su: giorno precedente"
+      ],
       "note": [
+        "giorno precedente: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -300,7 +306,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 155.15
+            "valore": 154.47
           }
         ],
         "inizio anno": [
