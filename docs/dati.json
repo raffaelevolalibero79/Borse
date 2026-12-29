@@ -440,16 +440,16 @@
       "da_quotazione": false,
       "inizio_anno": 44945.0,
       "massimo_anno": 53717.0,
-      "attuale": 51422.37890625,
+      "attuale": 51376.6015625,
       "massimo_storico": 53717.0,
       "data_massimo_storico": "2026-08-07",
       "serie_completa": true,
       "giorno_precedente": 51397.0,
       "data_giorno_precedente": "2026-12-28",
-      "da_giorno_precedente_pct": 0.05,
-      "da_inizio_anno_pct": 14.41,
-      "dal_massimo_anno_pct": -4.27,
-      "dal_massimo_storico_pct": -4.27,
+      "da_giorno_precedente_pct": -0.04,
+      "da_inizio_anno_pct": 14.31,
+      "dal_massimo_anno_pct": -4.36,
+      "dal_massimo_storico_pct": -4.36,
       "apertura": "09:00 ora di Milano",
       "diagnostica": {
         "ultime_barre": {
@@ -476,7 +476,7 @@
             ],
             [
               "2026-12-29",
-              51422.3789
+              51376.6016
             ]
           ]
         },
@@ -503,11 +503,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 51422.37890625
+            "valore": 51376.6015625
           },
           {
             "fonte": "CNBC",
-            "valore": 51422.19
+            "valore": 51377.03
           }
         ],
         "giorno precedente": [
@@ -542,16 +542,16 @@
       "da_quotazione": false,
       "inizio_anno": 9931.400390625,
       "massimo_anno": 10978.2001953125,
-      "attuale": 10938.7802734375,
+      "attuale": 10936.91015625,
       "massimo_storico": 10978.2001953125,
       "data_massimo_storico": "2026-12-09",
       "serie_completa": true,
       "giorno_precedente": 10938.0,
       "data_giorno_precedente": null,
-      "da_giorno_precedente_pct": 0.01,
-      "da_inizio_anno_pct": 10.14,
-      "dal_massimo_anno_pct": -0.36,
-      "dal_massimo_storico_pct": -0.36,
+      "da_giorno_precedente_pct": -0.01,
+      "da_inizio_anno_pct": 10.12,
+      "dal_massimo_anno_pct": -0.38,
+      "dal_massimo_storico_pct": -0.38,
       "apertura": "08:00 ora di Londra",
       "diagnostica": {
         "ultime_barre": {
@@ -578,7 +578,7 @@
             ],
             [
               "2026-12-29",
-              10938.7803
+              10936.9102
             ]
           ]
         },
@@ -604,11 +604,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 10938.7802734375
+            "valore": 10936.91015625
           },
           {
             "fonte": "CNBC",
-            "valore": 10938.78
+            "valore": 10936.93
           }
         ],
         "giorno precedente": [
@@ -647,16 +647,16 @@
       "da_quotazione": false,
       "inizio_anno": 24490.41015625,
       "massimo_anno": 26771.880859375,
-      "attuale": 26450.990234375,
+      "attuale": 26455.150390625,
       "massimo_storico": 26771.880859375,
       "data_massimo_storico": "2026-11-12",
       "serie_completa": true,
       "giorno_precedente": 26454.580078125,
       "data_giorno_precedente": "2026-12-28",
-      "da_giorno_precedente_pct": -0.01,
-      "da_inizio_anno_pct": 8.01,
-      "dal_massimo_anno_pct": -1.2,
-      "dal_massimo_storico_pct": -1.2,
+      "da_giorno_precedente_pct": 0.0,
+      "da_inizio_anno_pct": 8.02,
+      "dal_massimo_anno_pct": -1.18,
+      "dal_massimo_storico_pct": -1.18,
       "apertura": "09:00 ora di Francoforte",
       "diagnostica": {
         "ultime_barre": {
@@ -683,7 +683,7 @@
             ],
             [
               "2026-12-29",
-              26450.9902
+              26455.1504
             ]
           ]
         },
@@ -710,11 +710,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 26450.990234375
+            "valore": 26455.150390625
           },
           {
             "fonte": "CNBC",
-            "valore": 26450.94
+            "valore": 26456.57
           }
         ],
         "giorno precedente": [
@@ -749,16 +749,16 @@
       "da_quotazione": false,
       "inizio_anno": 8149.5,
       "massimo_anno": 8726.0302734375,
-      "attuale": 8396.0595703125,
+      "attuale": 8394.669921875,
       "massimo_storico": 8726.0302734375,
       "data_massimo_storico": "2026-08-10",
       "serie_completa": true,
       "giorno_precedente": 8401.16015625,
       "data_giorno_precedente": "2026-12-28",
-      "da_giorno_precedente_pct": -0.06,
-      "da_inizio_anno_pct": 3.03,
-      "dal_massimo_anno_pct": -3.78,
-      "dal_massimo_storico_pct": -3.78,
+      "da_giorno_precedente_pct": -0.08,
+      "da_inizio_anno_pct": 3.01,
+      "dal_massimo_anno_pct": -3.8,
+      "dal_massimo_storico_pct": -3.8,
       "apertura": "09:00 ora di Parigi",
       "diagnostica": {
         "ultime_barre": {
@@ -785,7 +785,7 @@
             ],
             [
               "2026-12-29",
-              8396.0596
+              8394.6699
             ]
           ]
         },
@@ -812,11 +812,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 8396.0595703125
+            "valore": 8394.669921875
           },
           {
             "fonte": "CNBC",
-            "valore": 8396.47
+            "valore": 8394.83
           }
         ],
         "giorno precedente": [
@@ -851,16 +851,16 @@
       "da_quotazione": false,
       "inizio_anno": 5796.22021484375,
       "massimo_anno": 6551.22021484375,
-      "attuale": 6291.22021484375,
+      "attuale": 6289.91015625,
       "massimo_storico": 6551.22021484375,
       "data_massimo_storico": "2026-08-11",
       "serie_completa": true,
       "giorno_precedente": 6290.64013671875,
       "data_giorno_precedente": "2026-12-28",
-      "da_giorno_precedente_pct": 0.01,
-      "da_inizio_anno_pct": 8.54,
-      "dal_massimo_anno_pct": -3.97,
-      "dal_massimo_storico_pct": -3.97,
+      "da_giorno_precedente_pct": -0.01,
+      "da_inizio_anno_pct": 8.52,
+      "dal_massimo_anno_pct": -3.99,
+      "dal_massimo_storico_pct": -3.99,
       "apertura": "09:00 ora di Francoforte",
       "diagnostica": {
         "ultime_barre": {
@@ -887,7 +887,7 @@
             ],
             [
               "2026-12-29",
-              6291.2202
+              6289.9102
             ]
           ]
         },
@@ -914,11 +914,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 6291.22021484375
+            "valore": 6289.91015625
           },
           {
             "fonte": "CNBC",
-            "valore": 6291.33
+            "valore": 6290.05
           }
         ],
         "giorno precedente": [
