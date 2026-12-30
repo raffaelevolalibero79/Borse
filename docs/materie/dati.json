@@ -14,16 +14,16 @@
       "da_quotazione": false,
       "inizio_anno": 4341.10009765625,
       "massimo_anno": 5318.39990234375,
-      "attuale": 3543.699951171875,
+      "attuale": 3532.39990234375,
       "massimo_storico": 5318.39990234375,
       "data_massimo_storico": "2026-01-29",
       "serie_completa": true,
       "giorno_precedente": 3564.199951171875,
       "data_giorno_precedente": "2026-12-29",
-      "da_giorno_precedente_pct": -0.58,
-      "da_inizio_anno_pct": -18.37,
-      "dal_massimo_anno_pct": -33.37,
-      "dal_massimo_storico_pct": -33.37,
+      "da_giorno_precedente_pct": -0.89,
+      "da_inizio_anno_pct": -18.63,
+      "dal_massimo_anno_pct": -33.58,
+      "dal_massimo_storico_pct": -33.58,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -50,7 +50,7 @@
             ],
             [
               "2026-12-30",
-              3543.7
+              3532.3999
             ]
           ]
         },
@@ -77,11 +77,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 3543.699951171875
+            "valore": 3532.39990234375
           },
           {
             "fonte": "CNBC",
-            "valore": 3535.9
+            "valore": 3533.5
           }
         ],
         "giorno precedente": [
@@ -116,16 +116,16 @@
       "da_quotazione": false,
       "inizio_anno": 70.13400268554688,
       "massimo_anno": 115.08000183105469,
-      "attuale": 40.880001068115234,
+      "attuale": 40.56999969482422,
       "massimo_storico": 115.08000183105469,
       "data_massimo_storico": "2026-01-26",
       "serie_completa": true,
       "giorno_precedente": 41.132999420166016,
       "data_giorno_precedente": "2026-12-29",
-      "da_giorno_precedente_pct": -0.62,
-      "da_inizio_anno_pct": -41.71,
-      "dal_massimo_anno_pct": -64.48,
-      "dal_massimo_storico_pct": -64.48,
+      "da_giorno_precedente_pct": -1.37,
+      "da_inizio_anno_pct": -42.15,
+      "dal_massimo_anno_pct": -64.75,
+      "dal_massimo_storico_pct": -64.75,
       "apertura": "18:00 ora di New York, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -152,7 +152,7 @@
             ],
             [
               "2026-12-30",
-              40.88
+              40.57
             ]
           ]
         },
@@ -179,11 +179,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 40.880001068115234
+            "valore": 40.56999969482422
           },
           {
             "fonte": "CNBC",
-            "valore": 40.635
+            "valore": 40.585
           }
         ],
         "giorno precedente": [
@@ -218,16 +218,16 @@
       "da_quotazione": false,
       "inizio_anno": 60.849998474121094,
       "massimo_anno": 118.3499984741211,
-      "attuale": 84.87999725341797,
+      "attuale": 85.0999984741211,
       "massimo_storico": 146.0800018310547,
       "data_massimo_storico": "2008-07-03",
       "serie_completa": true,
       "giorno_precedente": 89.37000274658203,
       "data_giorno_precedente": "2026-12-29",
-      "da_giorno_precedente_pct": -5.02,
-      "da_inizio_anno_pct": 39.49,
-      "dal_massimo_anno_pct": -28.28,
-      "dal_massimo_storico_pct": -41.89,
+      "da_giorno_precedente_pct": -4.78,
+      "da_inizio_anno_pct": 39.85,
+      "dal_massimo_anno_pct": -28.09,
+      "dal_massimo_storico_pct": -41.74,
       "apertura": "01:00 ora di Londra, inizio della sessione giornaliera dei futures",
       "diagnostica": {
         "ultime_barre": {
@@ -254,7 +254,7 @@
             ],
             [
               "2026-12-30",
-              84.88
+              85.1
             ]
           ]
         },
@@ -284,11 +284,11 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 84.87999725341797
+            "valore": 85.0999984741211
           },
           {
             "fonte": "CNBC",
-            "valore": 87.1
+            "valore": 87.08
           }
         ],
         "giorno precedente": [

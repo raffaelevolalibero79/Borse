@@ -10,28 +10,24 @@
   "indici": [
     {
       "indice": "Fineco AM Passive Underlyings 9",
-      "data": "2026-12-28",
+      "data": "2026-12-29",
       "da_quotazione": false,
       "inizio_anno": 114.125,
       "massimo_anno": 133.50900268554688,
-      "attuale": 131.01300048828125,
+      "attuale": 131.48500061035156,
       "massimo_storico": 133.50900268554688,
       "data_massimo_storico": "2026-10-07",
       "serie_completa": true,
-      "giorno_precedente": 130.845,
-      "data_giorno_precedente": null,
-      "da_giorno_precedente_pct": 0.13,
-      "da_inizio_anno_pct": 14.8,
-      "dal_massimo_anno_pct": -1.87,
-      "dal_massimo_storico_pct": -1.87,
+      "giorno_precedente": 131.01300048828125,
+      "data_giorno_precedente": "2026-12-28",
+      "da_giorno_precedente_pct": 0.36,
+      "da_inizio_anno_pct": 15.21,
+      "dal_massimo_anno_pct": -1.52,
+      "dal_massimo_storico_pct": -1.52,
       "apertura": "valore (NAV) pubblicato una volta al giorno, senza orario di apertura",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-15",
-              124.18
-            ],
             [
               "2026-12-16",
               123.979
@@ -51,6 +47,10 @@
             [
               "2026-12-28",
               131.013
+            ],
+            [
+              "2026-12-29",
+              131.485
             ]
           ]
         },
@@ -63,9 +63,11 @@
         "Yahoo",
         "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 2 (Yahoo, Borsa Italiana), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
+        "Borsa Italiana ferma al 28/12 (non confrontata)",
+        "prezzo attuale: una sola fonte (Yahoo)",
         "giorno precedente: una sola fonte (Yahoo)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
@@ -76,17 +78,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 131.01300048828125
-          },
-          {
-            "fonte": "Borsa Italiana",
-            "valore": 131.013
+            "valore": 131.48500061035156
           }
         ],
         "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 130.845
+            "valore": 131.01300048828125
           }
         ],
         "inizio anno": [
@@ -208,15 +206,15 @@
       "da_quotazione": false,
       "inizio_anno": 164.25999450683594,
       "massimo_anno": 170.99000549316406,
-      "attuale": 150.47000122070312,
+      "attuale": 150.4600067138672,
       "massimo_storico": 293.3999938964844,
       "data_massimo_storico": "2020-12-11",
       "serie_completa": true,
       "giorno_precedente": 151.02000427246094,
       "data_giorno_precedente": "2026-12-29",
-      "da_giorno_precedente_pct": -0.36,
+      "da_giorno_precedente_pct": -0.37,
       "da_inizio_anno_pct": -8.4,
-      "dal_massimo_anno_pct": -12.0,
+      "dal_massimo_anno_pct": -12.01,
       "dal_massimo_storico_pct": -48.72,
       "apertura": "09:00 ora di Milano",
       "diagnostica": {
@@ -244,7 +242,7 @@
             ],
             [
               "2026-12-30",
-              150.47
+              150.46
             ]
           ]
         },
@@ -266,7 +264,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 150.47000122070312
+            "valore": 150.4600067138672
           }
         ],
         "giorno precedente": [
