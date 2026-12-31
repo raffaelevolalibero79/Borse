@@ -571,16 +571,16 @@
       "da_quotazione": false,
       "inizio_anno": 9931.400390625,
       "massimo_anno": 10978.2001953125,
-      "attuale": 10955.0498046875,
+      "attuale": 10954.150390625,
       "massimo_storico": 10978.2001953125,
       "data_massimo_storico": "2026-12-09",
       "serie_completa": true,
-      "giorno_precedente": 10948.689867567535,
+      "giorno_precedente": 10948.630195214075,
       "data_giorno_precedente": "2026-12-30",
-      "da_giorno_precedente_pct": 0.06,
-      "da_inizio_anno_pct": 10.31,
-      "dal_massimo_anno_pct": -0.21,
-      "dal_massimo_storico_pct": -0.21,
+      "da_giorno_precedente_pct": 0.05,
+      "da_inizio_anno_pct": 10.3,
+      "dal_massimo_anno_pct": -0.22,
+      "dal_massimo_storico_pct": -0.22,
       "apertura": "08:00 ora di Londra",
       "diagnostica": {
         "ultime_barre": {
@@ -607,7 +607,7 @@
             ],
             [
               "2026-12-31",
-              10955.0498
+              10954.1504
             ]
           ]
         },
@@ -616,8 +616,8 @@
           "CNBC": 10948.63
         },
         "variazione_giornaliera_per_fonte_pct": {
-          "Yahoo": 0.059,
-          "CNBC": 0.058
+          "Yahoo": 0.05,
+          "CNBC": 0.05
         }
       },
       "verifica": "singola",
@@ -637,21 +637,21 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 10955.0498046875
+            "valore": 10954.150390625
           },
           {
             "fonte": "CNBC",
-            "valore": 10954.93
+            "valore": 10954.15
           }
         ],
         "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 1.0005863568946527
+            "valore": 1.0005042083461584
           },
           {
             "fonte": "CNBC",
-            "valore": 1.0005754144582475
+            "valore": 1.0005041726681787
           }
         ],
         "inizio anno": [
@@ -789,16 +789,16 @@
       "da_quotazione": false,
       "inizio_anno": 8149.5,
       "massimo_anno": 8726.0302734375,
-      "attuale": 8359.599609375,
+      "attuale": 8377.919921875,
       "massimo_storico": 8726.0302734375,
       "data_massimo_storico": "2026-08-10",
       "serie_completa": true,
-      "giorno_precedente": 8405.009803626543,
+      "giorno_precedente": 8405.00996081119,
       "data_giorno_precedente": "2026-12-30",
-      "da_giorno_precedente_pct": -0.54,
-      "da_inizio_anno_pct": 2.58,
-      "dal_massimo_anno_pct": -4.2,
-      "dal_massimo_storico_pct": -4.2,
+      "da_giorno_precedente_pct": -0.32,
+      "da_inizio_anno_pct": 2.8,
+      "dal_massimo_anno_pct": -3.99,
+      "dal_massimo_storico_pct": -3.99,
       "apertura": "09:00 ora di Parigi",
       "diagnostica": {
         "ultime_barre": {
@@ -825,7 +825,7 @@
             ],
             [
               "2026-12-31",
-              8359.5996
+              8377.9199
             ]
           ]
         },
@@ -834,8 +834,8 @@
           "CNBC": 8405.01
         },
         "variazione_giornaliera_per_fonte_pct": {
-          "Yahoo": -0.54,
-          "CNBC": -0.54
+          "Yahoo": -0.322,
+          "CNBC": -0.322
         }
       },
       "verifica": "singola",
@@ -855,21 +855,21 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 8359.599609375
+            "valore": 8377.919921875
           },
           {
             "fonte": "CNBC",
-            "valore": 8359.6
+            "valore": 8377.92
           }
         ],
         "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 0.9945972234863492
+            "valore": 0.9967769130405556
           },
           {
             "fonte": "CNBC",
-            "valore": 0.9945972699616062
+            "valore": 0.996776922335607
           }
         ],
         "inizio anno": [
@@ -902,9 +902,9 @@
       "massimo_storico": 6551.22021484375,
       "data_massimo_storico": "2026-08-11",
       "serie_completa": true,
-      "giorno_precedente": 6327.2097290572865,
+      "giorno_precedente": 6321.847355020747,
       "data_giorno_precedente": "2026-12-30",
-      "da_giorno_precedente_pct": -0.25,
+      "da_giorno_precedente_pct": -0.17,
       "da_inizio_anno_pct": 8.89,
       "dal_massimo_anno_pct": -3.66,
       "dal_massimo_storico_pct": -3.66,
@@ -943,21 +943,18 @@
           "CNBC": 6311.32
         },
         "variazione_giornaliera_per_fonte_pct": {
-          "CNBC": -0.251
+          "CNBC": -0.167
         }
       },
-      "verifica": "discordanti",
+      "verifica": "singola",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
-      "avvisi": [
-        "le fonti non concordano su: prezzo attuale"
-      ],
+      "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
+      "avvisi": [],
       "note": [
         "Yahoo: chiusura precedente dichiarata vecchia (29/12), ignorata",
-        "prezzo attuale: fonti discordanti, usato Yahoo",
         "variazione giornaliera: una sola fonte (CNBC)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
@@ -972,13 +969,13 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 6295.47
+            "valore": 6300.81
           }
         ],
         "variazione giornaliera": [
           {
             "fonte": "CNBC",
-            "valore": 0.997488639460525
+            "valore": 0.9983347382164113
           }
         ],
         "inizio anno": [
