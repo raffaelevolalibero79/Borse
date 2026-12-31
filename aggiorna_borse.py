@@ -50,11 +50,16 @@ ORDINE DELLE SCHEDE
   si ferma e dice quale manca. UNICA ECCEZIONE: la pagina ETF, ordinata dal rendimento da inizio anno
   piu' alto al piu' basso.
 
-GIORNO PRECEDENTE
-  Con la serie completa si confronta con la chiusura del giorno prima e se ne scrive la data. Se nella
-  serie mancano giorni di borsa si usa la "chiusura precedente" dichiarata dalle fonti (Yahoo, CNBC) e la
-  scheda scrive "Rispetto alla chiusura precedente". Senza nemmeno quella, avviso arancione. In dati.json
-  la sezione "diagnostica" riporta le ultime barre di ogni fonte e le chiusure dichiarate.
+GIORNO PRECEDENTE E VARIAZIONE GIORNALIERA
+  Ogni fonte calcola la variazione con il PROPRIO prezzo attuale e la PROPRIA chiusura precedente dichiarata
+  (Yahoo "Previous close", CNBC): cosi' non si mescolano contratti diversi (per esempio i futures del Brent
+  quando scade il mese) ne' chiusure e prezzi di liquidazione (argento). Se le fonti concordano si usa la
+  media; se no si usa quella della fonte del prezzo mostrato e compare un avviso. Le chiusure dichiarate
+  "vecchie" (uguali a una barra piu' antica dell'ultima disponibile) si ignorano. La data del giorno
+  precedente si scrive quando la chiusura dichiarata coincide con l'ultima della serie (anche nei festivi);
+  altrimenti la scheda dice "Rispetto alla chiusura precedente". Senza chiusure dichiarate si usa la serie.
+  In dati.json la sezione "diagnostica" riporta le ultime barre, le chiusure dichiarate e la variazione di
+  ogni fonte.
 
 EURIBOR 3 MESI: serie GIORNALIERA della Banca di Finlandia (dati EMMI, pubblicati con un giorno di
   ritardo), confrontata con euribor-rates.eu sui giorni in comune.
@@ -519,15 +524,46 @@ def elabora(voce, fonti):
         data_precedente = data_piu_comune([d for _, d, _ in prec_giorno])
         precedente = consenso([(fn, v) for fn, d, v in prec_giorno if d == data_precedente], tol_prezzo)
         controlli["giorno precedente"] = precedente
-    # Se tra quel giorno e la data di riferimento mancano giorni di borsa, la serie ha buchi: si usano le
-    # chiusure precedenti dichiarate dalle fonti (Yahoo "Previous close", CNBC), senza indicare una data.
+    d_serie = data_precedente
+    v_serie = precedente["valore"] if precedente else None
+
+    # VARIAZIONE GIORNALIERA. Ogni fonte la calcola con il PROPRIO prezzo attuale e la PROPRIA chiusura precedente
+    # dichiarata (Yahoo "Previous close", CNBC): cosi' non si mescolano contratti diversi (per esempio i futures
+    # del Brent quando scade il mese) ne' chiusure e prezzi di liquidazione. Si scartano le chiusure dichiarate
+    # "vecchie" (uguali a una barra della serie piu' antica dell'ultima disponibile).
+    prezzi_fonti = dict(attuale["valori"])
+    dichiarate = [(fn, r["chiusura_precedente"]) for fn, r in fonti if valore_valido(r.get("chiusura_precedente"))]
+    valide = []
+    for fn, pv in dichiarate:
+        serie_fn = next((sr for f_, sr, _ in serie_fonti if f_ == fn), None)
+        if serie_fn:
+            barre = [(d, c) for d, c in serie_fn if d < data_rif]
+            if barre:
+                uguali = [d for d, c in barre if abs(c / pv - 1) <= 0.0001]
+                if uguali and max(uguali) < barre[-1][0]:
+                    note.append("%s: chiusura precedente dichiarata vecchia (%s), ignorata" % (fn, max(uguali).strftime("%d/%m")))
+                    continue
+        valide.append((fn, pv))
+    variazioni = [(fn, prezzi_fonti[fn] / pv - 1) for fn, pv in valide if fn in prezzi_fonti and pv > 0]
     buchi = (sum(1 for k in range(1, (data_rif - data_precedente).days)
                  if (data_precedente + timedelta(days=k)).weekday() < 5) if data_precedente else 99)
-    dichiarate = [(fn, r["chiusura_precedente"]) for fn, r in fonti if valore_valido(r.get("chiusura_precedente"))]
-    if buchi >= 1 and dichiarate:
-        precedente = consenso(dichiarate, tol_prezzo)
-        data_precedente = None
-        controlli["giorno precedente"] = precedente
+    if variazioni:
+        gruppo = []
+        for _, v in variazioni:
+            g = [(m, w) for m, w in variazioni if abs(w - v) <= 0.002]
+            if len(g) > len(gruppo):
+                gruppo = g
+        if len(gruppo) >= 2 or len(variazioni) == 1:
+            var = sum(w for _, w in gruppo) / len(gruppo)
+        else:
+            var = next((w for m, w in variazioni if m == attuale["fonte"]), variazioni[0][1])
+        controlli.pop("giorno precedente", None)
+        controlli["variazione giornaliera"] = consenso([(m, 1 + w) for m, w in variazioni], 0.002)
+        # La data si scrive solo se la chiusura dichiarata coincide con l'ultima della serie: i giorni "mancanti"
+        # sono allora festivi (per esempio il 25 dicembre).
+        confermata = v_serie and any(abs(pv / v_serie - 1) <= 0.0005 for _, pv in valide)
+        data_precedente = d_serie if confermata else None
+        precedente = {"valore": attuale["valore"] / (1 + var), "fonte": attuale["fonte"]}
         buchi = 0
 
     # inizio anno
@@ -640,6 +676,7 @@ def elabora(voce, fonti):
         "diagnostica": {
             "ultime_barre": {fn: [(d.isoformat(), round(c, 4)) for d, c in serie[-6:]] for fn, serie, _ in serie_fonti},
             "chiusura_precedente_dichiarata": {fn: v for fn, v in dichiarate},
+            "variazione_giornaliera_per_fonte_pct": {fn: round(w * 100, 3) for fn, w in variazioni},
         },
         "note": note,
         "dettagli": {k: [{"fonte": m, "valore": w} for m, w in c["valori"]] for k, c in controlli.items()},
