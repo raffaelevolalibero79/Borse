@@ -18,7 +18,7 @@
       "massimo_storico": 239.24000549316406,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 140.11000061035156,
+      "giorno_precedente": 140.11,
       "data_giorno_precedente": "2026-12-29",
       "da_giorno_precedente_pct": -2.46,
       "da_inizio_anno_pct": -26.72,
@@ -57,17 +57,23 @@
         "chiusura_precedente_dichiarata": {
           "Yahoo": 140.11,
           "CNBC": 136.67
+        },
+        "variazione_giornaliera_per_fonte_pct": {
+          "Yahoo": -2.455,
+          "CNBC": 0.0
         }
       },
-      "verifica": "singola",
+      "verifica": "discordanti",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [],
+      "avvisi": [
+        "le fonti non concordano su: variazione giornaliera"
+      ],
       "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
+        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -84,10 +90,14 @@
             "valore": 136.67
           }
         ],
-        "giorno precedente": [
+        "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 140.11000061035156
+            "valore": 0.9754478493251395
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 1.0
           }
         ],
         "inizio anno": [
@@ -120,7 +130,7 @@
       "massimo_storico": 157.0500030517578,
       "data_massimo_storico": "2026-12-24",
       "serie_completa": true,
-      "giorno_precedente": 150.33999633789062,
+      "giorno_precedente": 150.34,
       "data_giorno_precedente": "2026-12-29",
       "da_giorno_precedente_pct": 2.02,
       "da_inizio_anno_pct": 57.84,
@@ -159,17 +169,23 @@
         "chiusura_precedente_dichiarata": {
           "Yahoo": 150.34,
           "CNBC": 153.37
+        },
+        "variazione_giornaliera_per_fonte_pct": {
+          "Yahoo": 2.015,
+          "CNBC": 0.0
         }
       },
-      "verifica": "singola",
+      "verifica": "discordanti",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [],
+      "avvisi": [
+        "le fonti non concordano su: variazione giornaliera"
+      ],
       "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
+        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -186,10 +202,14 @@
             "valore": 153.37
           }
         ],
-        "giorno precedente": [
+        "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 150.33999633789062
+            "valore": 1.0201542844032692
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 1.0
           }
         ],
         "inizio anno": [
@@ -261,17 +281,23 @@
         "chiusura_precedente_dichiarata": {
           "Yahoo": 154.5,
           "CNBC": 151.0
+        },
+        "variazione_giornaliera_per_fonte_pct": {
+          "Yahoo": -2.265,
+          "CNBC": 0.0
         }
       },
-      "verifica": "singola",
+      "verifica": "discordanti",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [],
+      "avvisi": [
+        "le fonti non concordano su: variazione giornaliera"
+      ],
       "note": [
-        "giorno precedente: una sola fonte (Yahoo)",
+        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -288,10 +314,14 @@
             "valore": 151.0
           }
         ],
-        "giorno precedente": [
+        "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 154.5
+            "valore": 0.9773462783171522
+          },
+          {
+            "fonte": "CNBC",
+            "valore": 1.0
           }
         ],
         "inizio anno": [
