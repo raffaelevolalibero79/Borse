@@ -56,7 +56,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 140.11,
-          "CNBC": 140.11
+          "CNBC": 136.67
         }
       },
       "verifica": "singola",
@@ -158,7 +158,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 150.34,
-          "CNBC": 150.34
+          "CNBC": 153.37
         }
       },
       "verifica": "singola",
@@ -260,7 +260,7 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 154.5,
-          "CNBC": 154.5
+          "CNBC": 151.0
         }
       },
       "verifica": "singola",
