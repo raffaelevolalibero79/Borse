@@ -10,28 +10,24 @@
   "indici": [
     {
       "indice": "Fineco AM Passive Underlyings 9",
-      "data": "2026-12-29",
+      "data": "2026-12-30",
       "da_quotazione": false,
       "inizio_anno": 114.125,
       "massimo_anno": 133.50900268554688,
-      "attuale": 131.48500061035156,
+      "attuale": 131.26499938964844,
       "massimo_storico": 133.50900268554688,
       "data_massimo_storico": "2026-10-07",
       "serie_completa": true,
-      "giorno_precedente": 131.013,
-      "data_giorno_precedente": "2026-12-28",
-      "da_giorno_precedente_pct": 0.36,
-      "da_inizio_anno_pct": 15.21,
-      "dal_massimo_anno_pct": -1.52,
-      "dal_massimo_storico_pct": -1.52,
+      "giorno_precedente": 131.48500061035156,
+      "data_giorno_precedente": "2026-12-29",
+      "da_giorno_precedente_pct": -0.17,
+      "da_inizio_anno_pct": 15.02,
+      "dal_massimo_anno_pct": -1.68,
+      "dal_massimo_storico_pct": -1.68,
       "apertura": "valore (NAV) pubblicato una volta al giorno, senza orario di apertura",
       "diagnostica": {
         "ultime_barre": {
           "Yahoo": [
-            [
-              "2026-12-16",
-              123.979
-            ],
             [
               "2026-12-21",
               129.621
@@ -51,25 +47,30 @@
             [
               "2026-12-29",
               131.485
+            ],
+            [
+              "2026-12-30",
+              131.265
             ]
           ]
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 131.013
         },
-        "variazione_giornaliera_per_fonte_pct": {
-          "Yahoo": 0.36
-        }
+        "variazione_giornaliera_per_fonte_pct": {}
       },
       "verifica": "singola",
       "fonti": [
         "Yahoo",
         "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 2 (Yahoo, Borsa Italiana), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "variazione giornaliera: una sola fonte (Yahoo)",
+        "Borsa Italiana ferma al 29/12 (non confrontata)",
+        "Yahoo: chiusura precedente dichiarata vecchia (28/12), ignorata",
+        "prezzo attuale: una sola fonte (Yahoo)",
+        "giorno precedente: una sola fonte (Yahoo)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -79,17 +80,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 131.48500061035156
-          },
-          {
-            "fonte": "Borsa Italiana",
-            "valore": 131.485
+            "valore": 131.26499938964844
           }
         ],
-        "variazione giornaliera": [
+        "giorno precedente": [
           {
             "fonte": "Yahoo",
-            "valore": 1.0036027005743824
+            "valore": 131.48500061035156
           }
         ],
         "inizio anno": [
