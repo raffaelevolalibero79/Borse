@@ -6,7 +6,9 @@
     "CNBC"
   ],
   "fonti_non_attive": [],
-  "non_disponibili": [],
+  "non_disponibili": [
+    "MOEX (Russia)"
+  ],
   "indici": [
     {
       "indice": "S&P 500 (USA)",
@@ -1416,102 +1418,6 @@
           {
             "fonte": "Yahoo",
             "valore": 26328.55078125
-          }
-        ]
-      }
-    },
-    {
-      "indice": "MOEX (Russia)",
-      "data": "2026-12-30",
-      "da_quotazione": true,
-      "inizio_anno": 2297.2,
-      "massimo_anno": 2303.04,
-      "attuale": 2181.17,
-      "massimo_storico": 2303.04,
-      "data_massimo_storico": "2026-12-03",
-      "serie_completa": false,
-      "giorno_precedente": 2161.74,
-      "data_giorno_precedente": "2026-12-29",
-      "da_giorno_precedente_pct": 0.9,
-      "da_inizio_anno_pct": -5.05,
-      "dal_massimo_anno_pct": -5.29,
-      "dal_massimo_storico_pct": -5.29,
-      "apertura": "09:50 ora di Mosca",
-      "diagnostica": {
-        "ultime_barre": {
-          "MOEX": [
-            [
-              "2026-12-23",
-              2192.48
-            ],
-            [
-              "2026-12-24",
-              2177.26
-            ],
-            [
-              "2026-12-25",
-              2204.91
-            ],
-            [
-              "2026-12-28",
-              2159.5
-            ],
-            [
-              "2026-12-29",
-              2161.74
-            ],
-            [
-              "2026-12-30",
-              2181.17
-            ]
-          ]
-        },
-        "chiusura_precedente_dichiarata": {},
-        "variazione_giornaliera_per_fonte_pct": {}
-      },
-      "verifica": "singola",
-      "fonti": [
-        "MOEX"
-      ],
-      "fonti_usate": "prezzo 1 (MOEX), storico 1 (MOEX)",
-      "avvisi": [
-        "connessione a MOEX senza verifica del certificato di sicurezza"
-      ],
-      "note": [
-        "una sola fonte (MOEX)"
-      ],
-      "fonti_senza_dati": [
-        "Yahoo (download fallito: HTTP Error 404: Not Found)"
-      ],
-      "dettagli": {
-        "prezzo attuale": [
-          {
-            "fonte": "MOEX",
-            "valore": 2181.17
-          }
-        ],
-        "giorno precedente": [
-          {
-            "fonte": "MOEX",
-            "valore": 2161.74
-          }
-        ],
-        "inizio anno": [
-          {
-            "fonte": "MOEX",
-            "valore": 2297.2
-          }
-        ],
-        "massimo annuale": [
-          {
-            "fonte": "MOEX",
-            "valore": 2303.04
-          }
-        ],
-        "massimo storico": [
-          {
-            "fonte": "MOEX",
-            "valore": 2303.04
           }
         ]
       }
