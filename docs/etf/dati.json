@@ -18,7 +18,7 @@
       "massimo_storico": 133.50900268554688,
       "data_massimo_storico": "2026-10-07",
       "serie_completa": true,
-      "giorno_precedente": 131.48500061035156,
+      "giorno_precedente": 131.485,
       "data_giorno_precedente": "2026-12-29",
       "da_giorno_precedente_pct": -0.17,
       "da_inizio_anno_pct": 15.02,
@@ -55,22 +55,21 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 131.013
+          "Yahoo": 131.485
         },
-        "variazione_giornaliera_per_fonte_pct": {}
+        "variazione_giornaliera_per_fonte_pct": {
+          "Yahoo": -0.167
+        }
       },
       "verifica": "singola",
       "fonti": [
         "Yahoo",
         "Borsa Italiana"
       ],
-      "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
+      "fonti_usate": "prezzo 2 (Yahoo, Borsa Italiana), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "Borsa Italiana ferma al 29/12 (non confrontata)",
-        "Yahoo: chiusura precedente dichiarata vecchia (28/12), ignorata",
-        "prezzo attuale: una sola fonte (Yahoo)",
-        "giorno precedente: una sola fonte (Yahoo)",
+        "variazione giornaliera: una sola fonte (Yahoo)",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -81,12 +80,16 @@
           {
             "fonte": "Yahoo",
             "valore": 131.26499938964844
+          },
+          {
+            "fonte": "Borsa Italiana",
+            "valore": 131.265
           }
         ],
-        "giorno precedente": [
+        "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 131.48500061035156
+            "valore": 0.9983268006970257
           }
         ],
         "inizio anno": [
@@ -595,7 +598,7 @@
       "da_quotazione": false,
       "inizio_anno": 73.0999984741211,
       "massimo_anno": 76.72200012207031,
-      "attuale": 68.18000030517578,
+      "attuale": 68.18,
       "massimo_storico": 86.74299621582031,
       "data_massimo_storico": "2024-12-06",
       "serie_completa": true,
@@ -656,13 +659,13 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 68.18000030517578
+            "valore": 68.18
           }
         ],
         "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 0.9907003822315575
+            "valore": 0.9907003777971521
           }
         ],
         "inizio anno": [
