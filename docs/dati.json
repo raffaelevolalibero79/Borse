@@ -6,9 +6,7 @@
     "CNBC"
   ],
   "fonti_non_attive": [],
-  "non_disponibili": [
-    "MOEX (Russia)"
-  ],
+  "non_disponibili": [],
   "indici": [
     {
       "indice": "S&P 500 (USA)",
@@ -20,7 +18,7 @@
       "massimo_storico": 7818.93017578125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 7331.44,
+      "giorno_precedente": 7331.439931021254,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": -0.9,
       "da_inizio_anno_pct": 6.14,
@@ -58,24 +56,21 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 7331.44,
-          "CNBC": 7265.61
+          "CNBC": 7331.44
         },
         "variazione_giornaliera_per_fonte_pct": {
           "Yahoo": -0.898,
-          "CNBC": 0.0
+          "CNBC": -0.898
         }
       },
-      "verifica": "discordanti",
+      "verifica": "singola",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [
-        "le fonti non concordano su: variazione giornaliera"
-      ],
+      "avvisi": [],
       "note": [
-        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -99,7 +94,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 1.0
+            "valore": 0.9910208635684122
           }
         ],
         "inizio anno": [
@@ -132,7 +127,7 @@
       "massimo_storico": 27599.7890625,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 24729.818,
+      "giorno_precedente": 24729.81947022191,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": -0.96,
       "da_inizio_anno_pct": 5.38,
@@ -170,24 +165,21 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 24729.818,
-          "CNBC": 24493.168
+          "CNBC": 24729.819
         },
         "variazione_giornaliera_per_fonte_pct": {
           "Yahoo": -0.957,
-          "CNBC": 0.0
+          "CNBC": -0.957
         }
       },
-      "verifica": "discordanti",
+      "verifica": "singola",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [
-        "le fonti non concordano su: variazione giornaliera"
-      ],
+      "avvisi": [],
       "note": [
-        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -211,7 +203,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 1.0
+            "valore": 0.9904305405551089
           }
         ],
         "inizio anno": [
@@ -244,7 +236,7 @@
       "massimo_storico": 31224.470703125,
       "data_massimo_storico": "2026-10-06",
       "serie_completa": true,
-      "giorno_precedente": 27555.184,
+      "giorno_precedente": 27555.182678833207,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": -1.06,
       "da_inizio_anno_pct": 7.98,
@@ -282,24 +274,21 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 27555.184,
-          "CNBC": 27264.361
+          "CNBC": 27555.183
         },
         "variazione_giornaliera_per_fonte_pct": {
           "Yahoo": -1.055,
-          "CNBC": 0.0
+          "CNBC": -1.055
         }
       },
-      "verifica": "discordanti",
+      "verifica": "singola",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [
-        "le fonti non concordano su: variazione giornaliera"
-      ],
+      "avvisi": [],
       "note": [
-        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -323,7 +312,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 1.0
+            "valore": 0.989445833112413
           }
         ],
         "inizio anno": [
@@ -356,7 +345,7 @@
       "massimo_storico": 54349.12109375,
       "data_massimo_storico": "2026-08-05",
       "serie_completa": true,
-      "giorno_precedente": 49962.5,
+      "giorno_precedente": 49962.50563057442,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": -0.88,
       "da_inizio_anno_pct": 3.03,
@@ -394,24 +383,21 @@
         },
         "chiusura_precedente_dichiarata": {
           "Yahoo": 49962.5,
-          "CNBC": 49520.78
+          "CNBC": 49962.51
         },
         "variazione_giornaliera_per_fonte_pct": {
           "Yahoo": -0.884,
-          "CNBC": 0.0
+          "CNBC": -0.884
         }
       },
-      "verifica": "discordanti",
+      "verifica": "singola",
       "fonti": [
         "Yahoo",
         "CNBC"
       ],
       "fonti_usate": "prezzo 2 (Yahoo, CNBC), storico 1 (Yahoo)",
-      "avvisi": [
-        "le fonti non concordano su: variazione giornaliera"
-      ],
+      "avvisi": [],
       "note": [
-        "variazione giornaliera: fonti discordanti, usato Yahoo",
         "inizio anno: una sola fonte (Yahoo)",
         "massimo annuale: una sola fonte (Yahoo)",
         "massimo storico: una sola fonte (Yahoo)"
@@ -435,7 +421,7 @@
           },
           {
             "fonte": "CNBC",
-            "valore": 1.0
+            "valore": 0.9911587708463806
           }
         ],
         "inizio anno": [
@@ -1418,6 +1404,102 @@
           {
             "fonte": "Yahoo",
             "valore": 26328.55078125
+          }
+        ]
+      }
+    },
+    {
+      "indice": "MOEX (Russia)",
+      "data": "2026-12-30",
+      "da_quotazione": true,
+      "inizio_anno": 2297.2,
+      "massimo_anno": 2303.04,
+      "attuale": 2181.17,
+      "massimo_storico": 2303.04,
+      "data_massimo_storico": "2026-12-03",
+      "serie_completa": false,
+      "giorno_precedente": 2161.74,
+      "data_giorno_precedente": "2026-12-29",
+      "da_giorno_precedente_pct": 0.9,
+      "da_inizio_anno_pct": -5.05,
+      "dal_massimo_anno_pct": -5.29,
+      "dal_massimo_storico_pct": -5.29,
+      "apertura": "09:50 ora di Mosca",
+      "diagnostica": {
+        "ultime_barre": {
+          "MOEX": [
+            [
+              "2026-12-23",
+              2192.48
+            ],
+            [
+              "2026-12-24",
+              2177.26
+            ],
+            [
+              "2026-12-25",
+              2204.91
+            ],
+            [
+              "2026-12-28",
+              2159.5
+            ],
+            [
+              "2026-12-29",
+              2161.74
+            ],
+            [
+              "2026-12-30",
+              2181.17
+            ]
+          ]
+        },
+        "chiusura_precedente_dichiarata": {},
+        "variazione_giornaliera_per_fonte_pct": {}
+      },
+      "verifica": "singola",
+      "fonti": [
+        "MOEX"
+      ],
+      "fonti_usate": "prezzo 1 (MOEX), storico 1 (MOEX)",
+      "avvisi": [
+        "connessione a MOEX senza verifica del certificato di sicurezza"
+      ],
+      "note": [
+        "una sola fonte (MOEX)"
+      ],
+      "fonti_senza_dati": [
+        "Yahoo (download fallito: HTTP Error 404: Not Found)"
+      ],
+      "dettagli": {
+        "prezzo attuale": [
+          {
+            "fonte": "MOEX",
+            "valore": 2181.17
+          }
+        ],
+        "giorno precedente": [
+          {
+            "fonte": "MOEX",
+            "valore": 2161.74
+          }
+        ],
+        "inizio anno": [
+          {
+            "fonte": "MOEX",
+            "valore": 2297.2
+          }
+        ],
+        "massimo annuale": [
+          {
+            "fonte": "MOEX",
+            "valore": 2303.04
+          }
+        ],
+        "massimo storico": [
+          {
+            "fonte": "MOEX",
+            "valore": 2303.04
           }
         ]
       }
