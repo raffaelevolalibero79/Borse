@@ -1330,17 +1330,17 @@
       "data": "2027-01-01",
       "da_quotazione": false,
       "inizio_anno": 25309.900390625,
-      "massimo_anno": 25270.0,
-      "attuale": 25270.0,
+      "massimo_anno": 25275.5,
+      "attuale": 25275.5,
       "massimo_storico": 26328.55078125,
       "data_massimo_storico": "2026-01-02",
       "serie_completa": true,
       "giorno_precedente": 25309.900390625,
       "data_giorno_precedente": "2026-12-31",
-      "da_giorno_precedente_pct": -0.16,
-      "da_inizio_anno_pct": -0.16,
+      "da_giorno_precedente_pct": -0.14,
+      "da_inizio_anno_pct": -0.14,
       "dal_massimo_anno_pct": 0.0,
-      "dal_massimo_storico_pct": -4.02,
+      "dal_massimo_storico_pct": -4.0,
       "apertura": "09:15 ora di Mumbai",
       "diagnostica": {
         "ultime_barre": {
@@ -1367,7 +1367,7 @@
             ],
             [
               "2027-01-01",
-              25270.0
+              25275.5
             ]
           ]
         },
@@ -1391,7 +1391,7 @@
         "prezzo attuale": [
           {
             "fonte": "Yahoo",
-            "valore": 25270.0
+            "valore": 25275.5
           }
         ],
         "giorno precedente": [
@@ -1409,7 +1409,7 @@
         "massimo annuale": [
           {
             "fonte": "Yahoo",
-            "valore": 25270.0
+            "valore": 25275.5
           }
         ],
         "massimo storico": [
