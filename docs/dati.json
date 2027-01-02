@@ -1105,7 +1105,7 @@
       "massimo_storico": 33154.12109375,
       "data_massimo_storico": "2018-01-26",
       "serie_completa": true,
-      "giorno_precedente": 22723.80523386261,
+      "giorno_precedente": 22723.810233863813,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": 0.22,
       "da_inizio_anno_pct": -11.15,
@@ -1142,7 +1142,7 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 22723.8,
+          "Yahoo": 22723.81,
           "CNBC": 22723.81
         },
         "variazione_giornaliera_per_fonte_pct": {
@@ -1177,7 +1177,7 @@
         "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 1.0021862746877723
+            "valore": 1.0021858336586162
           },
           {
             "fonte": "CNBC",
@@ -1214,7 +1214,7 @@
       "massimo_storico": 6092.05712890625,
       "data_massimo_storico": "2007-10-16",
       "serie_completa": true,
-      "giorno_precedente": 3583.5694622030087,
+      "giorno_precedente": 3583.568762203082,
       "data_giorno_precedente": "2026-12-30",
       "da_giorno_precedente_pct": 0.76,
       "da_inizio_anno_pct": -9.02,
@@ -1251,7 +1251,7 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 3583.57,
+          "Yahoo": 3583.5686,
           "CNBC": 3583.569
         },
         "variazione_giornaliera_per_fonte_pct": {
@@ -1286,7 +1286,7 @@
         "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 1.0076465434826514
+            "valore": 1.0076469371419665
           },
           {
             "fonte": "CNBC",
@@ -1323,7 +1323,7 @@
       "massimo_storico": 26328.55078125,
       "data_massimo_storico": "2026-01-02",
       "serie_completa": true,
-      "giorno_precedente": 25309.900390625,
+      "giorno_precedente": 25309.9,
       "data_giorno_precedente": "2026-12-31",
       "da_giorno_precedente_pct": -0.14,
       "da_inizio_anno_pct": -0.14,
@@ -1360,9 +1360,11 @@
           ]
         },
         "chiusura_precedente_dichiarata": {
-          "Yahoo": 25078.7
+          "Yahoo": 25309.9
         },
-        "variazione_giornaliera_per_fonte_pct": {}
+        "variazione_giornaliera_per_fonte_pct": {
+          "Yahoo": -0.136
+        }
       },
       "verifica": "singola",
       "fonti": [
@@ -1371,7 +1373,6 @@
       "fonti_usate": "prezzo 1 (Yahoo), storico 1 (Yahoo)",
       "avvisi": [],
       "note": [
-        "Yahoo: chiusura precedente dichiarata vecchia (30/12), ignorata",
         "una sola fonte (Yahoo)"
       ],
       "fonti_senza_dati": [],
@@ -1382,10 +1383,10 @@
             "valore": 25275.5
           }
         ],
-        "giorno precedente": [
+        "variazione giornaliera": [
           {
             "fonte": "Yahoo",
-            "valore": 25309.900390625
+            "valore": 0.9986408480476019
           }
         ],
         "inizio anno": [
